@@ -1,0 +1,34 @@
+{
+  "status": "template",
+  "required_metrics": ["SacreBLEU", "chrF++"],
+  "tokenization": {
+    "spec_policy": "Use a consistent Moses tokenizer across language directions",
+    "implementation": null,
+    "configuration": null,
+    "normalization": null
+  },
+  "record_metric_versions_and_signatures": true,
+  "prediction_fields": [
+    "sample_id",
+    "source",
+    "reference",
+    "prediction",
+    "experiment_id",
+    "model_name",
+    "checkpoint"
+  ],
+  "error_analysis": {
+    "required_test_outputs": 100,
+    "sampling_seed": null,
+    "allow_multiple_error_labels": true,
+    "labels": [
+      "CORRECT",
+      "MISTRANSLATION",
+      "OMISSION",
+      "UNSUPPORTED_ADDITION",
+      "ENTITY_ERROR",
+      "NUMBER_OR_TIME_ERROR",
+      "OTHER"
+    ]
+  }
+}

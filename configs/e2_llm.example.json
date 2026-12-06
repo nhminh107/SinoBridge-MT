@@ -1,0 +1,30 @@
+{
+  "status": "template",
+  "experiment_id": "e2_llm",
+  "run_id": null,
+  "model": null,
+  "model_revision": null,
+  "spec_recommendation": "Qwen3-8B-Instruct with 4-bit QLoRA; model choice is flexible",
+  "adaptation": {
+    "method": "qlora",
+    "quantization_bits": 4,
+    "backend": null
+  },
+  "dataset": "configs/data.json",
+  "prompt_template": null,
+  "training_configuration": {},
+  "decoding_configuration": {},
+  "checkpoint": null,
+  "output_dirs": {
+    "processed_data": "artifacts/processed/e2_llm",
+    "checkpoint": "checkpoint/e2_llm",
+    "predictions": "predictions/e2_llm",
+    "metrics": "metrics/e2_llm",
+    "logs": "logs/e2_llm"
+  },
+  "pending": [
+    "Verify the exact base model repository and revision",
+    "Choose Unsloth or PEFT and record compatible library versions",
+    "Set prompt, adapter parameters, training and decoding configuration"
+  ]
+}

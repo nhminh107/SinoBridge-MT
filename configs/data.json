@@ -1,0 +1,33 @@
+{
+  "dataset_name": "Dai Viet Su ky toan thu",
+  "direction": "zh-vi",
+  "paths_relative_to": "project_root",
+  "csv_columns": ["cn", "vi"],
+  "encoding": "utf-8",
+  "preserve_original_files": true,
+  "frozen_splits": true,
+  "splits": {
+    "train": {
+      "source": "../SN08/zh-vi/train/DVSKTT_self_aligned_cn_sv_vi_20240927_cleaned_official.no_punct.line.train.cn",
+      "reference": "../SN08/zh-vi/train/DVSKTT_self_aligned_cn_sv_vi_20240927_cleaned_official.no_punct.line.train.vi",
+      "csv": "data/original/train.csv",
+      "expected_pairs": 19218
+    },
+    "dev": {
+      "source": "../SN08/zh-vi/dev/DVSKTT_manually_aligned_sent_cleaned_gold_eval.20240829.no_punct.val.cn",
+      "reference": "../SN08/zh-vi/dev/DVSKTT_manually_aligned_sent_cleaned_gold_eval.20240829.no_punct.val.vi",
+      "csv": "data/original/dev.csv",
+      "expected_pairs": 510
+    },
+    "test": {
+      "source": "../SN08/zh-vi/test/DVSKTT_manually_aligned_sent_cleaned_gold_eval.20240829.no_punct.test.cn",
+      "reference": "../SN08/zh-vi/test/DVSKTT_manually_aligned_sent_cleaned_gold_eval.20240829.no_punct.test.vi",
+      "csv": "data/original/test.csv",
+      "expected_pairs": 510
+    }
+  },
+  "knowledge": {
+    "original": "../SN08/zh-vi/knowledge.json",
+    "variants_dir": "artifacts/knowledge_variants"
+  }
+}

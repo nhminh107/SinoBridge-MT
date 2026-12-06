@@ -1,0 +1,29 @@
+{
+  "status": "template",
+  "experiment_id": "e3_knowledge_v2",
+  "run_id": null,
+  "optional": true,
+  "baseline_experiment_id": "e1_fairseq",
+  "framework": "fairseq",
+  "model": null,
+  "dataset": "configs/data.json",
+  "knowledge_resource": "../SN08/zh-vi/knowledge.json",
+  "provided_integration_code": null,
+  "knowledge_configuration": {},
+  "training_configuration": {},
+  "decoding_configuration": {},
+  "checkpoint": null,
+  "output_dirs": {
+    "processed_data": "artifacts/processed/e3_knowledge_v2",
+    "checkpoint": "checkpoint/e3_knowledge_v2",
+    "predictions": "predictions/e3_knowledge_v2",
+    "metrics": "metrics/e3_knowledge_v2",
+    "logs": "logs/e3_knowledge_v2"
+  },
+  "pending": [
+    "Obtain and inspect the provided knowledge_v2 integration code and configuration",
+    "Keep the original knowledge file unchanged",
+    "Check contextual sense selection; primary_target is not translation ground truth",
+    "Complete E1 and E2 before claiming the E3 bonus"
+  ]
+}

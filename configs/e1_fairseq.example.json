@@ -1,0 +1,24 @@
+{
+  "status": "template",
+  "experiment_id": "e1_fairseq",
+  "run_id": null,
+  "framework": "fairseq",
+  "model": null,
+  "initialization": null,
+  "dataset": "configs/data.json",
+  "preprocessing_configuration": {},
+  "training_configuration": {},
+  "decoding_configuration": {},
+  "checkpoint": null,
+  "output_dirs": {
+    "processed_data": "artifacts/processed/e1_fairseq",
+    "checkpoint": "checkpoint/e1_fairseq",
+    "predictions": "predictions/e1_fairseq",
+    "metrics": "metrics/e1_fairseq",
+    "logs": "logs/e1_fairseq"
+  },
+  "pending": [
+    "Obtain the reference paper or approved Fairseq configuration",
+    "Confirm architecture, initialization, framework versions, preprocessing and hyperparameters"
+  ]
+}

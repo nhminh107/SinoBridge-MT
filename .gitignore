@@ -221,3 +221,54 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+data/*
+
+# SinoBridge experiment artifacts
+# Local environments and Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Private corpus copies, derived data, and generated experiment artifacts
+data/**
+artifacts/**
+!artifacts/**/
+!artifacts/README.md
+!artifacts/**/.gitkeep
+predictions/**
+!predictions/**/
+!predictions/README.md
+!predictions/**/.gitkeep
+metrics/**
+!metrics/**/
+!metrics/README.md
+!metrics/**/.gitkeep
+checkpoint/**
+!checkpoint/**/
+!checkpoint/README.md
+!checkpoint/**/.gitkeep
+logs/**
+!logs/**/
+!logs/**/.gitkeep
+error_analysis/annotations/**
+!error_analysis/annotations/**/
+!error_analysis/annotations/**/.gitkeep
+error_analysis/summaries/**
+!error_analysis/summaries/**/
+!error_analysis/summaries/**/.gitkeep
+
+# Model weights accidentally saved outside checkpoint/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+wandb/
+runs/
