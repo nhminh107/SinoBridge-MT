@@ -239,31 +239,6 @@ __pycache__/
 
 # Private corpus copies, derived data, and generated experiment artifacts
 data/**
-artifacts/**
-!artifacts/**/
-!artifacts/README.md
-!artifacts/**/.gitkeep
-predictions/**
-!predictions/**/
-!predictions/README.md
-!predictions/**/.gitkeep
-metrics/**
-!metrics/**/
-!metrics/README.md
-!metrics/**/.gitkeep
-checkpoint/**
-!checkpoint/**/
-!checkpoint/README.md
-!checkpoint/**/.gitkeep
-logs/**
-!logs/**/
-!logs/**/.gitkeep
-error_analysis/annotations/**
-!error_analysis/annotations/**/
-!error_analysis/annotations/**/.gitkeep
-error_analysis/summaries/**
-!error_analysis/summaries/**/
-!error_analysis/summaries/**/.gitkeep
 
 # Model weights accidentally saved outside checkpoint/
 *.pt

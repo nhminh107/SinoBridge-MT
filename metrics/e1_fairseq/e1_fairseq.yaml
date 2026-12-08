@@ -1,0 +1,94 @@
+experiment_id: e1_fairseq
+run_id: null
+status: incomplete
+source_notebook: code/fairseq/fairseq_baseline_notebook.ipynb
+
+dataset:
+  name: Dai Viet Su ky toan thu
+  direction: cn-vi
+  source: Kaggle original dataset referenced by the notebook
+  split_counts_from_preprocess_log:
+    train: 19218
+    dev: 510
+    test: 510
+
+preprocessing_observed:
+  sentencepiece:
+    training_splits: [train]
+    input_languages: [cn, vi]
+    model_type: unigram
+    requested_vocab_size: 16000
+    actual_vocab_size: 13529
+    character_coverage: 1.0
+    hard_vocab_limit: false
+    model_path_in_kaggle: /kaggle/working/spm.model
+  fairseq:
+    version_from_install_log: 0.12.2
+    source_lang: cn
+    target_lang: vi
+    joined_dictionary: true
+    dataset_impl: mmap
+    result: completed
+    data_bin_path_in_kaggle: /kaggle/working/data-bin
+
+training:
+  architecture_in_notebook: transformer_iwslt_de_en
+  initialization: from_scratch
+  configuration_in_retry_cell:
+    share_all_embeddings: true
+    optimizer: adam
+    adam_betas: [0.9, 0.98]
+    learning_rate: 0.0005
+    lr_scheduler: inverse_sqrt
+    warmup_updates: 400
+    dropout: 0.3
+    criterion: label_smoothed_cross_entropy
+    label_smoothing: 0.1
+    max_tokens: 2048
+    update_freq: 2
+    max_epoch: 20
+    patience: 5
+    fp16: true
+    ddp_backend: legacy_ddp
+    seed: 42
+    num_workers: 2
+  previous_attempt:
+    status: failed
+    error: gradients inconsistent between workers
+    crash_checkpoint_path_in_kaggle: /kaggle/working/checkpoints/crash.pt
+  retry_with_legacy_ddp:
+    status: completion_not_recorded_in_notebook
+  selected_checkpoint: null
+
+decoding:
+  notebook_configuration:
+    split: test
+    beam: 5
+    max_tokens: 2048
+    checkpoint_path_in_kaggle: /kaggle/working/checkpoints/checkpoint_best.pt
+  status: no_generation_output_recorded
+  predictions_path: null
+  predictions_checksum: null
+
+evaluation:
+  split: test
+  expected_pairs: 510
+  moses_tokenizer_policy: required_by_project_specification_v1.3
+  moses_tokenizer_implementation: null
+  normalization: null
+  sacrebleu:
+    score: null
+    library_version_used_for_scoring: null
+    signature: null
+  chrfpp:
+    score: null
+    library_version_used_for_scoring: null
+    signature: null
+  status: not_run_in_notebook
+
+pending:
+  - Verify that the retry training finished and select a valid checkpoint on dev.
+  - Generate and save all test predictions in original sample order.
+  - Score the predictions with consistent Moses tokenization and record metric signatures.
+  - The saved training cell references DATA_BIN, while the notebook defines BIN_DIR.
+  - The generation cell reads /kaggle/working/test.cn, while encoding writes /kaggle/working/encoded/test.cn.
