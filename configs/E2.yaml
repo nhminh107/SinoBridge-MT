@@ -1,0 +1,23 @@
+experiment_id: e2_llm
+run_id: qwen3_8b_qlora_01
+model: Qwen/Qwen3-8B
+revision: b968826d9c46dd6066d109eabc6255188de91218
+seed: 42
+prompt: "Dịch câu Hán cổ sau sang tiếng Việt. Chỉ trả về bản dịch."
+# Điền đường dẫn CSV nhóm #3 bàn giao, tính từ thư mục gốc của repo.
+splits:
+  train: artifacts/processed/e2_llm/train.csv
+  dev: artifacts/processed/e2_llm/dev.csv
+  test: artifacts/processed/e2_llm/test.csv
+training:
+  max_length: 1024
+  epochs: 2
+  learning_rate: 0.0002
+  gradient_accumulation_steps: 8
+  batch_size: 1
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+decoding:
+  max_new_tokens: 256
+  do_sample: false

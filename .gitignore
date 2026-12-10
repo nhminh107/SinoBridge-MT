@@ -259,6 +259,9 @@ logs/**
 !logs/**/
 !logs/**/.gitkeep
 error_analysis/annotations/**
+error_analysis/samples.jsonl
+error_analysis/annotations_*.jsonl
+error_analysis/annotations_*.csv
 !error_analysis/annotations/**/
 !error_analysis/annotations/**/.gitkeep
 error_analysis/summaries/**

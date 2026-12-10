@@ -1,0 +1,7 @@
+# Môi trường GPU Linux cần PyTorch có CUDA trước khi cài các gói này.
+transformers==4.56.2
+peft==0.17.1
+accelerate==1.10.1
+bitsandbytes==0.47.0
+PyYAML==6.0.2
+matplotlib>=3.8,<4

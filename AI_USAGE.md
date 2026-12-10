@@ -21,6 +21,7 @@ Ghi thêm từng lần dùng AI có ảnh hưởng đến code, dữ liệu ho�
 
 | Công việc | Nội dung AI hỗ trợ | Người phụ trách | Cách kiểm tra thực tế |
 | --- | --- | --- | --- |
+| Issue #2 | Codex triển khai công cụ gán nhãn HTML/CSS/JavaScript với SQLite, notebook QLoRA, cấu hình E2 và kiểm thử với dữ liệu tự tạo. | ngochai06 | Kiểm thử ghép ID, xuất CSV/JSONL, lưu và mở lại nhãn, đọc split và mask loss. Đã kiểm tra giao diện desktop và di động trên Edge. Đã nạp cấu hình notebook. Huấn luyện, inference và đánh giá trên corpus thật còn chờ dữ liệu bàn giao. |
 
 Nhóm chịu trách nhiệm hiểu code, kiểm tra kết quả và giải thích phương pháp.
 Chỉ báo cáo các thí nghiệm thực sự đã chạy; trích dẫn phải được kiểm tra từ nguồn.
