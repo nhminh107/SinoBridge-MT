@@ -1,0 +1,4 @@
+matplotlib==3.10.8
+sacrebleu==2.6.0
+sacremoses==0.1.1
+ipykernel==7.4.0

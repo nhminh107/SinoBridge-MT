@@ -18,3 +18,14 @@ train để thay thế ID dòng gốc. Cấu hình và bản ghi run xác địn
 
 Predictions chứa source/reference thuộc core dataset nên được loại trừ khỏi
 Git; chỉ chia sẻ trong phạm vi được phép. Chưa có predictions thực nghiệm.
+
+## Kiểm định cho SN08
+
+Bộ chấm nhận đường dẫn JSONL bất kỳ, gồm cả `predictions/E1.jsonl` và
+`predictions/E2.jsonl` theo issue của hai thí nghiệm. Mỗi run cần đủ ID của
+split, mỗi ID xuất hiện một lần. `source` và `reference` phải khớp nguyên
+văn với split gốc theo ID. Bộ chấm sắp lại theo thứ tự gốc trước khi tính
+điểm. `experiment_id`, `model_name` và `checkpoint` thống nhất trong
+mỗi file. Bản dịch là một dòng text đã detokenize. Một output rỗng có thể
+được ghi bằng chuỗi rỗng để chấm trên toàn split và được đếm riêng trong
+metrics. Xem [cách chạy](../metrics/README.md).
