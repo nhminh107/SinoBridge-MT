@@ -1,0 +1,72 @@
+{
+  "experiment_id": "e1_fairseq",
+  "run_id": "baseline3",
+  "split": "test",
+  "sample_count": 510,
+  "blank_predictions": 0,
+  "model_name": "unknown",
+  "checkpoint": "unknown",
+  "predictions": {
+    "path": "/home/nhminh/AI_Project/SinoBridge-MT/code/fairseq/output/baseline3.vi",
+    "sha256": "b838a4c6c14c05342cc464afe9fe221646591bf8e16d5fbb0b2fa28e8bce26b0",
+    "format": "text_one_prediction_per_line",
+    "alignment": "original_test_line_order",
+    "scored_jsonl_sha256": "6c1dc45ae1347684f9064b9569fc5d75f239f6478ac40a30933616649a00546e"
+  },
+  "original_files": {
+    "source": {
+      "name": "DVSKTT_manually_aligned_sent_cleaned_gold_eval.20240829.no_punct.test.cn",
+      "sha256": "79e2a7b8bc5c808f4fb14775ba7fecb5215c8827e5c6a23d6553ac64e02f9052",
+      "lines": 510
+    },
+    "reference": {
+      "name": "DVSKTT_manually_aligned_sent_cleaned_gold_eval.20240829.no_punct.test.vi",
+      "sha256": "26fd46122eabfd9ed93dcdee77b40315bad2682da57a7cfaf30675227fe36548",
+      "lines": 510
+    }
+  },
+  "protocol": {
+    "normalization": "none",
+    "sacrebleu_version": "2.6.0",
+    "bleu": {
+      "configuration": {
+        "tokenize": "none",
+        "lowercase": false,
+        "smooth_method": "exp",
+        "effective_order": false,
+        "max_ngram_order": 4
+      },
+      "signature": "nrefs:1|case:mixed|eff:no|tok:none|smooth:exp|version:2.6.0"
+    },
+    "moses": {
+      "implementation": "sacremoses.MosesTokenizer",
+      "version": "0.1.1",
+      "lang": "vi",
+      "configuration": {
+        "aggressive_dash_splits": false,
+        "escape": false,
+        "return_str": true
+      }
+    },
+    "chrfpp": {
+      "configuration": {
+        "char_order": 6,
+        "word_order": 2,
+        "beta": 2,
+        "lowercase": false,
+        "whitespace": false,
+        "eps_smoothing": false
+      },
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0"
+    }
+  },
+  "scores": {
+    "sacrebleu": 36.192613317657425,
+    "chrfpp": 54.25854243921542
+  },
+  "evaluation_source": {
+    "git_commit": "67c047f2902b34e731dc7e96b72b2221acfb79aa",
+    "path": "code/evaluation/evaluate.py",
+    "sha256": "e6bcb23760e48c1d108633f1fd7b18f8edb53ff193c7d838f726428dde170236"
+  }
+}
