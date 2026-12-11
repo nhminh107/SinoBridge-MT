@@ -239,6 +239,7 @@ __pycache__/
 
 # Private corpus copies, derived data, and generated experiment artifacts
 data/**
+predictions/**/*.jsonl
 
 # Model weights accidentally saved outside checkpoint/
 *.pt

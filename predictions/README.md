@@ -13,8 +13,22 @@ Mỗi dòng là một JSON object có đủ các trường bắt buộc:
 | `model_name` | Tên kiến trúc/model repository thực tế |
 | `checkpoint` | Đường dẫn hoặc định danh checkpoint thực tế |
 
+Các bản xuất E1 tại `e1_fairseq/baseline{1,2,3}/test.jsonl` có thêm `run_id`
+và `checkpoint_path`. Trường `checkpoint` giữ nguyên link notebook Kaggle
+trong `checkpoint/e1_fairseq/baseline{1,2,3}.txt`; `checkpoint_path` chỉ file
+được cell generation lựa chọn trong môi trường Kaggle:
+
+- baseline1: `/kaggle/working/checkpoints/checkpoint_best.pt`.
+- baseline2/3: `/kaggle/working/checkpoints_paper/checkpoint_best.pt`.
+
+Các link này là nơi lưu notebook/output do người dùng cung cấp; việc xuất
+JSONL không xác minh quyền tải hoặc checksum của trọng số trên Kaggle.
+`model_name` lấy tên kiến trúc `transformer_iwslt_de_en` từ notebook.
+Source/reference lấy từ test gốc; prediction lấy nguyên từng dòng trong
+`code/fairseq/output/baseline{1,2,3}.vi`, không chuẩn hóa hoặc sửa bản dịch.
+
 Giữ cùng thứ tự test giữa các thí nghiệm. Không lấy số thứ tự sau khi lọc
 train để thay thế ID dòng gốc. Cấu hình và bản ghi run xác định thêm `run_id`.
 
-Predictions chứa source/reference thuộc core dataset nên được loại trừ khỏi
-Git; chỉ chia sẻ trong phạm vi được phép. Chưa có predictions thực nghiệm.
+Predictions chứa source/reference thuộc core dataset nên các file JSONL được
+loại trừ khỏi Git; chỉ chia sẻ trong phạm vi được phép.

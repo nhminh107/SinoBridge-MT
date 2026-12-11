@@ -4,12 +4,12 @@
   "split": "test",
   "sample_count": 510,
   "blank_predictions": 0,
-  "model_name": "unknown",
-  "checkpoint": "unknown",
+  "model_name": "transformer_iwslt_de_en",
+  "checkpoint": "https://www.kaggle.com/code/nhminh107/fairseq-baseline3-notebook",
   "predictions": {
-    "path": "/home/nhminh/AI_Project/SinoBridge-MT/code/fairseq/output/baseline3.vi",
-    "sha256": "b838a4c6c14c05342cc464afe9fe221646591bf8e16d5fbb0b2fa28e8bce26b0",
-    "format": "text_one_prediction_per_line",
+    "path": "predictions/e1_fairseq/baseline3/test.jsonl",
+    "sha256": "207f9fb76d544c2a7939fc1344f8d86b37f5ca5e53891d2d066761cb7359816c",
+    "format": "jsonl",
     "alignment": "original_test_line_order",
     "scored_jsonl_sha256": "6c1dc45ae1347684f9064b9569fc5d75f239f6478ac40a30933616649a00546e"
   },
@@ -68,5 +68,12 @@
     "git_commit": "67c047f2902b34e731dc7e96b72b2221acfb79aa",
     "path": "code/evaluation/evaluate.py",
     "sha256": "e6bcb23760e48c1d108633f1fd7b18f8edb53ff193c7d838f726428dde170236"
+  },
+  "paths_relative_to": "project_root",
+  "prediction_export": {
+    "source_path": "code/fairseq/output/baseline3.vi",
+    "source_sha256": "b838a4c6c14c05342cc464afe9fe221646591bf8e16d5fbb0b2fa28e8bce26b0",
+    "content_check": "all_510_predictions_match_source_in_original_test_line_order",
+    "scores_recomputed": false
   }
 }
