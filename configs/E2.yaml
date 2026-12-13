@@ -4,17 +4,20 @@ model: Qwen/Qwen3-8B
 revision: b968826d9c46dd6066d109eabc6255188de91218
 seed: 42
 prompt: "Dịch câu Hán cổ sau sang tiếng Việt. Chỉ trả về bản dịch."
-# Điền đường dẫn CSV nhóm #3 bàn giao, tính từ thư mục gốc của repo.
+dataset:
+  repo: SinoBridge/sn08-data
+  revision: 24cba0747463a7a47f7ce3e1a0a6314a5a8e1e8f
+  version: v1
 splits:
-  train: artifacts/processed/e2_llm/train.csv
-  dev: artifacts/processed/e2_llm/dev.csv
-  test: artifacts/processed/e2_llm/test.csv
+  train: train.jsonl
+  dev: dev.jsonl
+  test: test.cn
 training:
   max_length: 1024
   epochs: 2
   learning_rate: 0.0002
-  gradient_accumulation_steps: 8
-  batch_size: 1
+  gradient_accumulation_steps: 4
+  batch_size: 2
   lora_r: 16
   lora_alpha: 32
   lora_dropout: 0.05

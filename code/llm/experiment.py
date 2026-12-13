@@ -17,7 +17,7 @@ from llm.data import encode_pair, prompt_ids
 def load_base(cfg):
     if not torch.cuda.is_available():
         raise RuntimeError("E2 cần môi trường PyTorch có CUDA.")
-    dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+    dtype = torch.bfloat16 if torch.cuda.is_bf16_supported(including_emulation=False) else torch.float16
     quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                                bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=dtype)
     model = AutoModelForCausalLM.from_pretrained(cfg["model"], revision=cfg["revision"],
@@ -41,11 +41,15 @@ def train(cfg, train_rows, dev_rows, root):
     train_data = [encode_pair(tokenizer, cfg, r) for r in train_rows]
     dev_data = [encode_pair(tokenizer, cfg, r) for r in dev_rows]
     base.config.use_cache = False
+    embedding_dtype = base.get_input_embeddings().weight.dtype
     base = prepare_model_for_kbit_training(base)
+    # PEFT promotes these large frozen matrices too. Keep normalization in fp32.
+    base.get_input_embeddings().to(dtype=embedding_dtype)
+    base.get_output_embeddings().to(dtype=embedding_dtype)
     model = get_peft_model(base, LoraConfig(task_type="CAUSAL_LM", r=settings["lora_r"],
                            lora_alpha=settings["lora_alpha"], lora_dropout=settings["lora_dropout"],
                            target_modules="all-linear"))
-    bf16 = torch.cuda.is_bf16_supported()
+    bf16 = torch.cuda.is_bf16_supported(including_emulation=False)
     args = TrainingArguments(
         output_dir=str(checkpoint / "steps"), num_train_epochs=settings["epochs"],
         per_device_train_batch_size=settings["batch_size"], per_device_eval_batch_size=1,
@@ -83,10 +87,12 @@ def train(cfg, train_rows, dev_rows, root):
     return checkpoint / "adapter"
 
 
-def predict(cfg, rows, root):
+def predict(cfg, rows, root, *, split="test"):
+    if split not in ("dev", "test"):
+        raise ValueError("Chọn dev hoặc test cho inference.")
     run = Path(cfg["experiment_id"]) / cfg["run_id"]
     adapter = Path("checkpoint") / run / "adapter"
-    target = root / "predictions" / run / "test.jsonl"
+    target = root / "predictions" / run / f"{split}.jsonl"
     if not (root / adapter / "adapter_config.json").is_file():
         raise FileNotFoundError(f"Thiếu adapter tại {adapter}.")
     manifest = json.loads((root / "logs" / run / "run.json").read_text(encoding="utf-8"))
@@ -108,6 +114,9 @@ def predict(cfg, rows, root):
                 translation = tokenizer.decode(output[0, len(tokens):], skip_special_tokens=True).strip()
                 record = dict(row, prediction=translation, experiment_id=cfg["experiment_id"],
                               model_name=cfg["model"], checkpoint=adapter.as_posix())
+                if isinstance(cfg.get("dataset"), dict):
+                    record["dataset_version"] = cfg["dataset"]["version"]
+                    record["dataset_revision"] = cfg["dataset"]["revision"]
                 out.write(json.dumps(record, ensure_ascii=False) + "\n")
         temporary.replace(target)
     finally:

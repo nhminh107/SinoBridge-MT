@@ -1,11 +1,44 @@
-"""Read the private CSV handoff and construct Qwen translation examples."""
+"""Read the SN08 handoff or a legacy CSV and construct Qwen translation examples."""
 
 import csv
+import hashlib
 import json
 from pathlib import Path
 
 
+def read_handoff(root, config, split):
+    dataset = config["dataset"]
+    base = root / "data/sn08-data" / dataset["revision"] / "processed" / dataset["version"]
+    manifest = json.loads((base / "manifest.json").read_text(encoding="utf-8"))
+
+    def lines(name):
+        content = (base / name).read_bytes()
+        if hashlib.sha256(content).hexdigest() != manifest["files"][name]:
+            raise ValueError(f"Checksum không khớp manifest: {name}")
+        # Split on file newlines only; retain Unicode line separators inside text.
+        return content.decode("utf-8-sig").rstrip("\n").split("\n")
+
+    source = lines(config["splits"][split])
+    if split == "test":
+        ids = lines("test.ids")
+        rows = [dict(sample_id=i.rstrip("\r"), source=s.rstrip("\r"))
+                for i, s in zip(ids, source, strict=True)]
+        fields = ("sample_id", "source")
+    else:
+        fields = ("sample_id", "source", "reference")
+        rows = [{k: obj[k] for k in fields} for obj in map(json.loads, source)]
+    if len(rows) != manifest["processed_counts"][split]:
+        raise ValueError(f"{split}: số dòng khác manifest.")
+    if any(not isinstance(r[k], str) or not r[k].strip() for r in rows for k in fields):
+        raise ValueError(f"{split}: phát hiện giá trị rỗng hoặc sai kiểu.")
+    if len({r["sample_id"] for r in rows}) != len(rows):
+        raise ValueError(f"{split}: trùng sample_id.")
+    return rows
+
+
 def read_split(root, config, split):
+    if "dataset" in config and isinstance(config["dataset"], dict):
+        return read_handoff(root, config, split)
     path = root / config["splits"][split]
     if not path.is_file():
         raise FileNotFoundError(f"Thiếu {path}. Điền đường dẫn CSV từ issue #3 trong configs/E2.yaml.")

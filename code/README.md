@@ -11,9 +11,12 @@
 [Notebook E2](llm_finetuning.ipynb) dùng [cấu hình QLoRA](../configs/E2.yaml)
 và mã trong `llm/`. Môi trường GPU Linux cần PyTorch CUDA và
 `python -m pip install -r code/llm/requirements.txt`. Mở notebook trong
-môi trường riêng tư, điền đường dẫn CSV vào cấu hình và chạy từ trên xuống.
-CSV đã xử lý cần các cột `sample_id,cn,vi`; dev và test giữ đủ 510 dòng
-đúng thứ tự bàn giao. Cấu hình ban đầu là điểm xuất phát để thử trên dev.
+môi trường riêng tư từ thư mục repo có quyền ghi. Notebook nạp snapshot của
+`SinoBridge/sn08-data` theo revision trong cấu hình. Trên máy mới, cung cấp
+quyền đọc qua `hf auth login` hoặc biến môi trường `HF_TOKEN`.
+Train/dev đọc từ JSONL, test chỉ đọc câu nguồn và ID. Kiểm tra checksum với
+manifest trước khi dùng từng split. Để `SMOKE = True` cho lần thử 32/8.
+Khi nhóm chốt dữ liệu, chọn revision tương ứng và chạy đầy đủ với `SMOKE = False`.
 Bước huấn luyện ghi adapter, training log và biểu đồ loss theo run ID.
 
 Công cụ gán nhãn chạy độc lập trên CPU. Xem
