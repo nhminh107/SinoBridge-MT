@@ -87,12 +87,12 @@ def train(cfg, train_rows, dev_rows, root):
     return checkpoint / "adapter"
 
 
-def predict(cfg, rows, root, *, split="test"):
+def predict(cfg, rows, root, *, split="test", target=None):
     if split not in ("dev", "test"):
         raise ValueError("Chọn dev hoặc test cho inference.")
     run = Path(cfg["experiment_id"]) / cfg["run_id"]
     adapter = Path("checkpoint") / run / "adapter"
-    target = root / "predictions" / run / f"{split}.jsonl"
+    target = target or root / "predictions" / run / f"{split}.jsonl"
     if not (root / adapter / "adapter_config.json").is_file():
         raise FileNotFoundError(f"Thiếu adapter tại {adapter}.")
     manifest = json.loads((root / "logs" / run / "run.json").read_text(encoding="utf-8"))

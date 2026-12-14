@@ -1,0 +1,75 @@
+{
+  "configuration": {
+    "experiment_id": "e2_llm",
+    "seed": 42,
+    "prompt": "Dịch câu Hán cổ sau sang tiếng Việt. Chỉ trả về bản dịch.",
+    "dataset": {
+      "repo": "SinoBridge/sn08-data",
+      "revision": "24cba0747463a7a47f7ce3e1a0a6314a5a8e1e8f",
+      "version": "v1"
+    },
+    "splits": {
+      "test": "test.cn"
+    },
+    "decoding": {
+      "max_new_tokens": 256,
+      "do_sample": false
+    },
+    "run_id": "llama31_8b_instruct_zero_shot_01",
+    "model": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+    "revision": "f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  },
+  "mode": "zero-shot",
+  "adapter": null,
+  "checkpoint": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit@f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+  "batch_size": 16,
+  "eos_token_id": [
+    128001,
+    128008,
+    128009
+  ],
+  "input_sha256": "03d2302b8a03a6eb79aa31d98bb2132496b8af7d19f4d05123e6b8eeab6d85a5",
+  "test_count": 510,
+  "generation_seconds": 428.062073874,
+  "gpu": "Tesla T4",
+  "quantization": "NF4 double quant",
+  "compute_dtype": "torch.float16",
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.56.2",
+    "bitsandbytes": "0.51.0",
+    "accelerate": "1.10.1"
+  },
+  "predictions_sha256": "399dc741844fb85b984d15db70515238ce0468f2571a37d0b3bc7d9cb1733a16",
+  "empty": 0,
+  "multiline": 18,
+  "scoring_export": {
+    "source_sha256": "399dc741844fb85b984d15db70515238ce0468f2571a37d0b3bc7d9cb1733a16",
+    "scored_sha256": "d6ed7db68a04a194381f7379d02de723a3a46b6e740e945ac909f24bd1fa519d",
+    "reference": "verified SN08 v1 test.vi",
+    "line_breaks_to_spaces": [
+      "test_000071",
+      "test_000140",
+      "test_000145",
+      "test_000245",
+      "test_000259",
+      "test_000288",
+      "test_000299",
+      "test_000308",
+      "test_000334",
+      "test_000354",
+      "test_000387",
+      "test_000403",
+      "test_000435",
+      "test_000451",
+      "test_000454",
+      "test_000455",
+      "test_000473",
+      "test_000503"
+    ],
+    "raw_scores": {
+      "sacrebleu": 3.302736855394913,
+      "chrfpp": 24.301635286768466
+    }
+  }
+}

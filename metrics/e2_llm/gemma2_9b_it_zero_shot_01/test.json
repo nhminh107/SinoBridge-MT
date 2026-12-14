@@ -1,0 +1,73 @@
+{
+  "experiment_id": "e2_llm",
+  "run_id": "gemma2_9b_it_zero_shot_01",
+  "split": "test",
+  "sample_count": 510,
+  "blank_predictions": 0,
+  "model_name": "unsloth/gemma-2-9b-it-bnb-4bit",
+  "checkpoint": "unsloth/gemma-2-9b-it-bnb-4bit@27b027bcbb6b1861b02551d5c699d5d07f29610a",
+  "predictions": {
+    "path": "predictions/e2_llm/gemma2_9b_it_zero_shot_01/test.jsonl",
+    "sha256": "9ba5052f71cf8a3edaa36f81601a8af72348bf4754e652cf4787cd690cb40a4d"
+  },
+  "original_files": {
+    "source": {
+      "name": "DVSKTT_manually_aligned_sent_cleaned_gold_eval.20240829.no_punct.test.cn",
+      "sha256": "79e2a7b8bc5c808f4fb14775ba7fecb5215c8827e5c6a23d6553ac64e02f9052",
+      "lines": 510
+    },
+    "reference": {
+      "name": "DVSKTT_manually_aligned_sent_cleaned_gold_eval.20240829.no_punct.test.vi",
+      "sha256": "26fd46122eabfd9ed93dcdee77b40315bad2682da57a7cfaf30675227fe36548",
+      "lines": 510
+    }
+  },
+  "protocol": {
+    "normalization": "none",
+    "sacrebleu_version": "2.6.0",
+    "bleu": {
+      "configuration": {
+        "tokenize": "none",
+        "lowercase": false,
+        "smooth_method": "exp",
+        "effective_order": false,
+        "max_ngram_order": 4
+      },
+      "signature": "nrefs:1|case:mixed|eff:no|tok:none|smooth:exp|version:2.6.0"
+    },
+    "moses": {
+      "implementation": "sacremoses.MosesTokenizer",
+      "version": "0.1.1",
+      "lang": "vi",
+      "configuration": {
+        "aggressive_dash_splits": false,
+        "escape": false,
+        "return_str": true
+      }
+    },
+    "chrfpp": {
+      "configuration": {
+        "char_order": 6,
+        "word_order": 2,
+        "beta": 2,
+        "lowercase": false,
+        "whitespace": false,
+        "eps_smoothing": false
+      },
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0"
+    }
+  },
+  "scores": {
+    "sacrebleu": 5.373106791838954,
+    "chrfpp": 29.080992597688905
+  },
+  "paths_relative_to": "project_root",
+  "prediction_export": {
+    "raw_sha256": "5c5b60394838d3f527c9785ab27b73cc134af54be5359c0990e6c0773d10c079",
+    "line_breaks_to_spaces": [
+      "test_000166",
+      "test_000380",
+      "test_000483"
+    ]
+  }
+}

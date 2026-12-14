@@ -7,5 +7,5 @@ quyền truy cập phù hợp trong bản ghi thí nghiệm tại `docs/`.
 - E2: giữ adapter, cấu hình adapter, model nền/revision, tokenizer và prompt.
 - Ghi tiêu chí chọn checkpoint trên dev, phiên bản thư viện và cách inference.
 
-Weights được loại trừ khỏi Git bằng `.gitignore`. Các thư mục hiện chưa có
-checkpoint; không dùng đường dẫn thư mục làm bằng chứng đã huấn luyện.
+Weights được loại trừ khỏi Git bằng `.gitignore`. Xem [liên kết E1](e1_fairseq/)
+và [hướng dẫn tải, kiểm tra và nạp adapter E2](e2_llm/README.md).

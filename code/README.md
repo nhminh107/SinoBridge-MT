@@ -8,16 +8,11 @@
 | `knowledge_v2/` | Tích hợp E3 theo code/config chính thức được cấp |
 | `evaluation/` | Xuất predictions, tính metrics và tổng hợp error analysis dùng chung |
 
-[Notebook E2](llm_finetuning.ipynb) dùng [cấu hình QLoRA](../configs/E2.yaml)
-và mã trong `llm/`. Môi trường GPU Linux cần PyTorch CUDA và
-`python -m pip install -r code/llm/requirements.txt`. Mở notebook trong
-môi trường riêng tư từ thư mục repo có quyền ghi. Notebook nạp snapshot của
-`SinoBridge/sn08-data` theo revision trong cấu hình. Trên máy mới, cung cấp
-quyền đọc qua `hf auth login` hoặc biến môi trường `HF_TOKEN`.
-Train/dev đọc từ JSONL, test chỉ đọc câu nguồn và ID. Kiểm tra checksum với
-manifest trước khi dùng từng split. Để `SMOKE = True` cho lần thử 32/8.
-Khi nhóm chốt dữ liệu, chọn revision tương ứng và chạy đầy đủ với `SMOKE = False`.
-Bước huấn luyện ghi adapter, training log và biểu đồ loss theo run ID.
+[Fine-tuning E2](llm_finetuning.ipynb) dùng [cấu hình QLoRA](../configs/E2.yaml).
+[Benchmark zero-shot](llm_benchmark.ipynb) dùng [ba model nền](../configs/E2_zero_shot.yaml).
+Cả hai notebook kiểm tra dữ liệu v1, sinh từ câu nguồn rồi ghép tham chiếu
+và chấm bằng bộ đánh giá chung. Xem [cách chạy trên Kaggle hoặc Linux,
+khôi phục checkpoint và chấm lại trên CPU](../docs/E2.md).
 
 Công cụ gán nhãn chạy độc lập trên CPU. Xem
 [hướng dẫn chạy và xuất kết quả](error_analysis_tool/README.md).

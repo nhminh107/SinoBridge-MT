@@ -5,3 +5,5 @@ accelerate==1.10.1
 bitsandbytes==0.51.0
 PyYAML==6.0.2
 matplotlib>=3.8,<4
+sacrebleu==2.6.0
+sacremoses==0.1.1
