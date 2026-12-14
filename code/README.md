@@ -8,8 +8,9 @@
 | `knowledge_v2/` | Tích hợp E3 theo code/config chính thức được cấp |
 | `evaluation/` | Xuất predictions, tính metrics và tổng hợp error analysis dùng chung |
 
-Các thư mục hiện chỉ được giữ bằng `.gitkeep`; chưa có mã huấn luyện.
-Đặt phần xử lý tái sử dụng ở đây; notebooks gọi lại code này.
+Các notebook của issue 3 là `data_analysis.ipynb`, `data_preprocessing.ipynb`
+và `evaluation.ipynb`. Chúng gọi lại mã trong `preprocessing/` và
+`evaluation/`. Xem cách chạy trong [DATASET.md](../DATASET.md).
 Giữ `sample_id` gắn với split và số dòng gốc, kể cả khi có lọc train.
 Không dùng riêng `sense_id` làm khóa duy nhất cho knowledge; dùng
 `(entry_id, sense_id)` khi nối với canonical entries.
