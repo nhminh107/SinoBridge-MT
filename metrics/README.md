@@ -10,26 +10,14 @@ Mỗi kết quả cần ghi:
 
 COMET/xCOMET-lite là tùy chọn và cần kiểm tra coverage theo đặc tả.
 Không điền điểm giả hoặc dùng số 0 thay cho thí nghiệm chưa chạy.
-Các thư mục hiện chưa có kết quả đánh giá.
 
-## Chấm và so sánh cho SN08
+Các JSON của E1 dùng `paths_relative_to: "project_root"`. Mọi đường dẫn file
+trong các bản ghi này được tính từ thư mục gốc SinoBridge-MT, ví dụ
+`predictions/e1_fairseq/baseline1/test.jsonl`, không phụ thuộc thư mục chứa
+JSON hay thư mục hiện hành khi đọc. Link checkpoint Kaggle giữ nguyên URL.
 
-Thiết lập môi trường và `SN08_DATASET_ROOT` theo [DATASET.md](../DATASET.md).
-Chấm mỗi run sau khi có JSONL chứa bản dịch thực tế.
-
-```bash
-python code/evaluation/evaluate.py score predictions/E1.jsonl --experiment-id e1_fairseq --run-id official
-python code/evaluation/evaluate.py score predictions/E2.jsonl --experiment-id e2_llm --run-id official
-python code/evaluation/evaluate.py compare metrics/e1_fairseq/official/test.json metrics/e2_llm/official/test.json --output metrics/comparison_test.csv
-```
-
-Mặc định chấm test. Thêm `--split dev` cho các run chọn cấu hình. Lệnh
-`compare` kiểm tra các kết quả có cùng split, checksum của dữ liệu gốc
-và protocol trước khi xuất bảng.
-
-BLEU dùng `sacremoses.MosesTokenizer(lang="vi")` cho cả bản dịch và câu
-tham chiếu, sau đó dùng SacreBLEU với `tokenize="none"` để chấm chuỗi đã
-tokenize. chrF++ chấm chuỗi gốc với `char_order=6`, `word_order=2` và
-`beta=2`. Cả hai giữ nguyên hoa/thường. JSON ghi phiên bản thư viện,
-cấu hình, signature, số mẫu, checkpoint và SHA-256 của JSONL.
-[Sacremoses](https://github.com/hplt-project/sacremoses) · [SacreBLEU](https://github.com/mjpost/sacrebleu).
+`predictions.sha256` là checksum của JSONL hiện tại;
+`predictions.scored_jsonl_sha256` giữ checksum JSONL của lần chấm đã ghi nhận.
+`prediction_export` lưu đường dẫn/checksum file `.vi` dùng để xuất JSONL.
+Các bản xuất hiện tại đã đối chiếu đủ 510 bản dịch theo thứ tự; nội dung dịch
+giữ nguyên và điểm số chưa được tính lại (`scores_recomputed: false`).
