@@ -1,0 +1,166 @@
+experiment_id: e1_fairseq
+run_id: baseline3
+status: evaluation_completed_training_logs_not_recorded
+source_notebook: code/fairseq/fairseq_baseline3_notebook.ipynb
+source_notebook_sha256: c1f5c55333f775f440046cf116da90100c9b625bdc4d3d013cc3ff7aae1fb3c0
+
+dataset:
+  name: Dai Viet Su ky toan thu
+  direction: cn-vi
+  source: Kaggle processed dataset referenced by the notebook
+  version: processed_v1
+  path_in_kaggle: /kaggle/input/datasets/nhminh107/data-sn08-processed/processed_v1
+  split_counts_from_preprocess_log:
+    train: null
+    dev: null
+    test: null
+  test_pairs_from_local_evaluation: 510
+
+environment_configuration:
+  fairseq_python_requested: "3.10"
+  pip_version: "24.0"
+  numpy_version: 1.26.4
+  torch_version: 2.14.1
+  torchaudio_version: 2.11.1
+  fairseq_version: 0.12.2
+  fairseq_compatibility_patch: disable_fused_encoder_fastpath
+  compatibility_smoke_test: defined_but_no_output_recorded
+
+preprocessing_observed:
+  status: configured_without_execution_log
+  sentencepiece:
+    training_splits: [train]
+    input_languages: [cn, vi]
+    model_type: bpe
+    requested_vocab_size: 16000
+    actual_vocab_size: null
+    character_coverage: 1.0
+    hard_vocab_limit: false
+    num_threads: 8
+    bos_id: 0
+    pad_id: 1
+    eos_id: 2
+    unk_id: 3
+    model_path_in_kaggle: /kaggle/working/spm.model
+  fairseq:
+    version_requested: 0.12.2
+    version_from_install_log: null
+    source_lang: cn
+    target_lang: vi
+    joined_dictionary: true
+    dictionary_path_in_kaggle: /kaggle/working/dict.shared.txt
+    dictionary_size_from_log: null
+    dataset_impl: mmap
+    workers: 4
+    result: not_recorded_in_notebook
+    data_bin_path_in_kaggle: /kaggle/working/data-bin
+
+training:
+  architecture_in_notebook: transformer_iwslt_de_en
+  initialization: null
+  configuration_in_training_cell:
+    share_all_embeddings: true
+    encoder_embed_dim: 512
+    decoder_embed_dim: 512
+    encoder_ffn_embed_dim: 1024
+    decoder_ffn_embed_dim: 1024
+    encoder_attention_heads: 2
+    decoder_attention_heads: 2
+    encoder_layers: 5
+    decoder_layers: 5
+    dropout: 0.3
+    attention_dropout: 0.0
+    activation_dropout: 0.3
+    encoder_layerdrop: 0.0
+    decoder_layerdrop: 0.2
+    criterion: label_smoothed_cross_entropy
+    label_smoothing: 0.5
+    optimizer: adam
+    adam_betas: [0.9, 0.98]
+    learning_rate: 0.0005
+    lr_scheduler: inverse_sqrt
+    warmup_updates: 4000
+    max_tokens: 2048
+    update_freq: 1
+    max_epoch: 100
+    patience: 10
+    fp16: true
+    ddp_backend: legacy_ddp
+    seed: 42
+    num_workers: 2
+    save_dir: /kaggle/working/checkpoints_paper
+    no_epoch_checkpoints: true
+  observed_result:
+    status: not_recorded_in_notebook
+    completed_epochs: null
+    num_updates: null
+    training_seconds: null
+  selected_checkpoint: null
+  checkpoint_download_link: null
+
+decoding:
+  notebook_configuration:
+    split: test
+    beam: 5
+    max_tokens: 2048
+    checkpoint_path_in_kaggle: /kaggle/working/checkpoints_paper/checkpoint_best.pt
+  generation_defaults_from_log: null
+  detokenization: sentencepiece_decode
+  checkpoint_loading_environment:
+    TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD: "1"
+  status: configured_without_execution_log
+  generated_sentences: null
+  generated_tokens_from_fairseq_log: null
+  generation_seconds: null
+  predictions_path: /kaggle/working/test_predictions.vi
+  predictions_checksum: null
+  local_predictions_path: code/fairseq/output/baseline3.vi
+  local_predictions_sha256: b838a4c6c14c05342cc464afe9fe221646591bf8e16d5fbb0b2fa28e8bce26b0
+  local_predictions_match_notebook_output: not_verified
+
+evaluation:
+  split: test
+  expected_pairs: 510
+  evaluated_pairs: 510
+  blank_predictions: 0
+  metrics_path: metrics/e1_fairseq/baseline3/test.json
+  predictions_path: code/fairseq/output/baseline3.vi
+  prediction_order: original_test_line_order
+  moses_tokenizer_policy: required_by_project_specification_v1.3
+  moses_tokenizer_implementation: sacremoses.MosesTokenizer
+  moses_tokenizer_version: 0.1.1
+  moses_tokenizer_configuration:
+    lang: vi
+    aggressive_dash_splits: false
+    escape: false
+    return_str: true
+  normalization: none
+  sacrebleu:
+    score: 36.192613317657425
+    library_version_used_for_scoring: 2.6.0
+    configuration:
+      tokenize: none
+      lowercase: false
+      smooth_method: exp
+      effective_order: false
+      max_ngram_order: 4
+    signature: "nrefs:1|case:mixed|eff:no|tok:none|smooth:exp|version:2.6.0"
+  chrfpp:
+    score: 54.25854243921542
+    library_version_used_for_scoring: 2.6.0
+    configuration:
+      char_order: 6
+      word_order: 2
+      beta: 2
+      lowercase: false
+      whitespace: false
+      eps_smoothing: false
+    signature: "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0"
+  status: completed_for_local_predictions_outside_notebook
+  model_and_checkpoint_identity_in_metrics: unknown
+
+pending:
+  - Preserve execution logs to verify preprocessing, training completion and checkpoint selection.
+  - Record an accessible checkpoint link and preserve the SentencePiece model and shared dictionary.
+  - Verify that local baseline3.vi is the output of this notebook run; the notebook has no prediction checksum.
+  - Complete the required manual analysis of 100 test outputs.

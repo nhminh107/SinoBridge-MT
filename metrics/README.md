@@ -10,4 +10,14 @@ Mỗi kết quả cần ghi:
 
 COMET/xCOMET-lite là tùy chọn và cần kiểm tra coverage theo đặc tả.
 Không điền điểm giả hoặc dùng số 0 thay cho thí nghiệm chưa chạy.
-Các thư mục hiện chưa có kết quả đánh giá.
+
+Các JSON của E1 dùng `paths_relative_to: "project_root"`. Mọi đường dẫn file
+trong các bản ghi này được tính từ thư mục gốc SinoBridge-MT, ví dụ
+`predictions/e1_fairseq/baseline1/test.jsonl`, không phụ thuộc thư mục chứa
+JSON hay thư mục hiện hành khi đọc. Link checkpoint Kaggle giữ nguyên URL.
+
+`predictions.sha256` là checksum của JSONL hiện tại;
+`predictions.scored_jsonl_sha256` giữ checksum JSONL của lần chấm đã ghi nhận.
+`prediction_export` lưu đường dẫn/checksum file `.vi` dùng để xuất JSONL.
+Các bản xuất hiện tại đã đối chiếu đủ 510 bản dịch theo thứ tự; nội dung dịch
+giữ nguyên và điểm số chưa được tính lại (`scores_recomputed: false`).

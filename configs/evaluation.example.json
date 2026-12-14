@@ -1,11 +1,19 @@
 {
-  "status": "template",
-  "required_metrics": ["SacreBLEU", "chrF++"],
+  "status": "implemented_for_sn08",
+  "required_metrics": [
+    "SacreBLEU",
+    "chrF++"
+  ],
   "tokenization": {
     "spec_policy": "Use a consistent Moses tokenizer across language directions",
-    "implementation": null,
-    "configuration": null,
-    "normalization": null
+    "implementation": "sacremoses.MosesTokenizer",
+    "configuration": {
+      "lang": "vi",
+      "aggressive_dash_splits": false,
+      "escape": false,
+      "sacrebleu_internal_tokenizer": "none"
+    },
+    "normalization": "none"
   },
   "record_metric_versions_and_signatures": true,
   "prediction_fields": [
