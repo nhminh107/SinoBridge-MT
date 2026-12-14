@@ -1,7 +1,8 @@
 experiment_id: e1_fairseq
-run_id: baseline2
+run_id: baseline1
 status: training_and_generation_completed
-source_notebook: code/fairseq/fairseq_baseline2_notebook.ipynb
+source_notebook: code/fairseq/fairseq_baseline_notebook.ipynb
+source_notebook_sha256: 1e30f2be1d763ac953f4139f63f0d4b91e4701bc86a0f67c6a554e2df3e06201
 
 dataset:
   name: Dai Viet Su ky toan thu
@@ -28,9 +29,9 @@ preprocessing_observed:
   sentencepiece:
     training_splits: [train]
     input_languages: [cn, vi]
-    model_type: bpe
+    model_type: unigram
     requested_vocab_size: 16000
-    actual_vocab_size: 16000
+    actual_vocab_size: 13433
     character_coverage: 1.0
     hard_vocab_limit: false
     num_threads: 8
@@ -45,7 +46,7 @@ preprocessing_observed:
     target_lang: vi
     joined_dictionary: true
     dictionary_path_in_kaggle: /kaggle/working/dict.shared.txt
-    dictionary_size_from_log: 16000
+    dictionary_size_from_log: 13433
     dataset_impl: mmap
     workers: 4
     result: completed
@@ -56,26 +57,14 @@ training:
   initialization: from_scratch
   configuration_in_training_cell:
     share_all_embeddings: true
-    encoder_embed_dim: 512
-    decoder_embed_dim: 512
-    encoder_ffn_embed_dim: 1024
-    decoder_ffn_embed_dim: 1024
-    encoder_attention_heads: 2
-    decoder_attention_heads: 2
-    encoder_layers: 5
-    decoder_layers: 5
-    dropout: 0.3
-    attention_dropout: 0.0
-    activation_dropout: 0.3
-    encoder_layerdrop: 0.0
-    decoder_layerdrop: 0.2
-    criterion: label_smoothed_cross_entropy
-    label_smoothing: 0.5
     optimizer: adam
     adam_betas: [0.9, 0.98]
     learning_rate: 0.0005
     lr_scheduler: inverse_sqrt
     warmup_updates: 400
+    dropout: 0.3
+    criterion: label_smoothed_cross_entropy
+    label_smoothing: 0.1
     max_tokens: 2048
     update_freq: 2
     max_epoch: 20
@@ -84,32 +73,46 @@ training:
     ddp_backend: legacy_ddp
     seed: 42
     num_workers: 2
-    save_dir: /kaggle/working/checkpoints_paper
+    save_dir: /kaggle/working/checkpoints
+  resolved_model_from_training_log:
+    encoder_embed_dim: 512
+    decoder_embed_dim: 512
+    encoder_ffn_embed_dim: 1024
+    decoder_ffn_embed_dim: 1024
+    encoder_attention_heads: 4
+    decoder_attention_heads: 4
+    encoder_layers: 6
+    decoder_layers: 6
+    attention_dropout: 0.0
+    activation_dropout: 0.0
+    encoder_layerdrop: 0
+    decoder_layerdrop: 0
   observed_result:
     status: completed
     completed_epochs: 20
-    num_updates: 1359
-    training_seconds: 287.7
-    final_train_loss: 10.647
-    final_train_nll_loss: 6.286
-    final_train_perplexity: 78.06
-    final_valid_loss: 10.702
-    final_valid_nll_loss: 5.785
-    final_valid_perplexity: 55.14
-    best_valid_loss: 10.702
+    num_updates: 1339
+    training_seconds: 324.1
+    final_train_loss: 5.303
+    final_train_nll_loss: 3.947
+    final_train_perplexity: 15.42
+    final_valid_loss: 5.882
+    final_valid_nll_loss: 4.416
+    final_valid_perplexity: 21.35
+    best_valid_loss: 5.882
   checkpoint_selection:
     metric: loss
     split: dev
     maximize: false
-  selected_checkpoint: /kaggle/working/checkpoints_paper/checkpoint_best.pt
-  checkpoint_download_link: null
+  selected_checkpoint: /kaggle/working/checkpoints/checkpoint_best.pt
+  checkpoint_download_link: https://drive.google.com/drive/folders/1BzCBoadol3a-li1eokKQ4L6RqfZzm11X
+  checkpoint_sha256: e5d0de52dd87c7ffdf3ee2d543ca5955446c6b8b94a5011270b479cadae485ad
 
 decoding:
   notebook_configuration:
     split: test
     beam: 5
     max_tokens: 2048
-    checkpoint_path_in_kaggle: /kaggle/working/checkpoints_paper/checkpoint_best.pt
+    checkpoint_path_in_kaggle: /kaggle/working/checkpoints/checkpoint_best.pt
   generation_defaults_from_log:
     seed: 1
     nbest: 1
@@ -122,12 +125,12 @@ decoding:
     TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD: "1"
   status: completed_in_notebook
   generated_sentences: 510
-  generated_tokens_from_fairseq_log: 29009
-  generation_seconds: 26.2
+  generated_tokens_from_fairseq_log: 11168
+  generation_seconds: 12.7
   predictions_path: /kaggle/working/test_predictions.vi
   predictions_checksum: null
-  local_predictions_path: code/fairseq/output/baseline2.vi
-  local_predictions_sha256: 273cf32a1c01007d3bd5eb17d7e313a71f4d408cb45a0fad23b0ae84d4948248
+  local_predictions_path: code/fairseq/output/baseline1.vi
+  local_predictions_sha256: 12899e53d2d7adf5f4977ca51ac3b9a38cdc53bd79991bcd5f706d825aac588a
   local_predictions_match_notebook_output: not_verified
 
 evaluation:
@@ -135,8 +138,8 @@ evaluation:
   expected_pairs: 510
   evaluated_pairs: 510
   blank_predictions: 0
-  metrics_path: metrics/e1_fairseq/baseline2/test.json
-  predictions_path: code/fairseq/output/baseline2.vi
+  metrics_path: metrics/e1_fairseq/baseline1/test.json
+  predictions_path: code/fairseq/output/baseline1.vi
   prediction_order: original_test_line_order
   moses_tokenizer_policy: required_by_project_specification_v1.3
   moses_tokenizer_implementation: sacremoses.MosesTokenizer
@@ -148,7 +151,7 @@ evaluation:
     return_str: true
   normalization: none
   sacrebleu:
-    score: 5.34408772935354
+    score: 24.001832053035294
     library_version_used_for_scoring: 2.6.0
     configuration:
       tokenize: none
@@ -158,7 +161,7 @@ evaluation:
       max_ngram_order: 4
     signature: "nrefs:1|case:mixed|eff:no|tok:none|smooth:exp|version:2.6.0"
   chrfpp:
-    score: 25.39036744092903
+    score: 43.877497167330574
     library_version_used_for_scoring: 2.6.0
     configuration:
       char_order: 6
@@ -172,6 +175,5 @@ evaluation:
   model_and_checkpoint_identity_in_metrics: unknown
 
 pending:
-  - Record an accessible checkpoint link and preserve the SentencePiece model and shared dictionary.
-  - Verify that local baseline2.vi is the output of this notebook run; the notebook has no prediction checksum.
+  - Verify that local baseline1.vi is the output of this notebook run; the notebook has no prediction checksum.
   - Complete the required manual analysis of 100 test outputs.

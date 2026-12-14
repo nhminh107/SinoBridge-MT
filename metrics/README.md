@@ -14,7 +14,7 @@ Không điền điểm giả hoặc dùng số 0 thay cho thí nghiệm chưa ch
 Các JSON của E1 dùng `paths_relative_to: "project_root"`. Mọi đường dẫn file
 trong các bản ghi này được tính từ thư mục gốc SinoBridge-MT, ví dụ
 `predictions/e1_fairseq/baseline1/test.jsonl`, không phụ thuộc thư mục chứa
-JSON hay thư mục hiện hành khi đọc. Link checkpoint Kaggle giữ nguyên URL.
+JSON hay thư mục hiện hành khi đọc. Trường `checkpoint` trỏ đến bộ file của run ghi trong `checkpoint/e1_fairseq/`.
 
 `predictions.sha256` là checksum của JSONL hiện tại;
 `predictions.scored_jsonl_sha256` giữ checksum JSONL của lần chấm đã ghi nhận.

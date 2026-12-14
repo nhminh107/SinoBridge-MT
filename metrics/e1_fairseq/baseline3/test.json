@@ -5,10 +5,10 @@
   "sample_count": 510,
   "blank_predictions": 0,
   "model_name": "transformer_iwslt_de_en",
-  "checkpoint": "https://www.kaggle.com/code/nhminh107/fairseq-baseline3-notebook",
+  "checkpoint": "https://drive.google.com/drive/folders/1tv4tzNseeDAyUAYwmmoE508fkzuxfbBD",
   "predictions": {
     "path": "predictions/e1_fairseq/baseline3/test.jsonl",
-    "sha256": "207f9fb76d544c2a7939fc1344f8d86b37f5ca5e53891d2d066761cb7359816c",
+    "sha256": "ad543df3f1c9b928bd196fbda7fec1b7dbea3225526ab5521b7d16631f3fb6dd",
     "format": "jsonl",
     "alignment": "original_test_line_order",
     "scored_jsonl_sha256": "6c1dc45ae1347684f9064b9569fc5d75f239f6478ac40a30933616649a00546e"
