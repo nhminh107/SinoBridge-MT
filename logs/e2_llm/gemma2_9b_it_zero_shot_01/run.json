@@ -1,0 +1,59 @@
+{
+  "configuration": {
+    "experiment_id": "e2_llm",
+    "seed": 42,
+    "prompt": "Dịch câu Hán cổ sau sang tiếng Việt. Chỉ trả về bản dịch.",
+    "dataset": {
+      "repo": "SinoBridge/sn08-data",
+      "revision": "24cba0747463a7a47f7ce3e1a0a6314a5a8e1e8f",
+      "version": "v1"
+    },
+    "splits": {
+      "test": "test.cn"
+    },
+    "decoding": {
+      "max_new_tokens": 256,
+      "do_sample": false
+    },
+    "run_id": "gemma2_9b_it_zero_shot_01",
+    "model": "unsloth/gemma-2-9b-it-bnb-4bit",
+    "revision": "27b027bcbb6b1861b02551d5c699d5d07f29610a"
+  },
+  "mode": "zero-shot",
+  "adapter": null,
+  "checkpoint": "unsloth/gemma-2-9b-it-bnb-4bit@27b027bcbb6b1861b02551d5c699d5d07f29610a",
+  "batch_size": 16,
+  "eos_token_id": [
+    1,
+    107
+  ],
+  "input_sha256": "03d2302b8a03a6eb79aa31d98bb2132496b8af7d19f4d05123e6b8eeab6d85a5",
+  "test_count": 510,
+  "generation_seconds": 245.45731453999997,
+  "gpu": "Tesla T4",
+  "quantization": "NF4 double quant",
+  "compute_dtype": "torch.float16",
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.56.2",
+    "bitsandbytes": "0.51.0",
+    "accelerate": "1.10.1"
+  },
+  "predictions_sha256": "5c5b60394838d3f527c9785ab27b73cc134af54be5359c0990e6c0773d10c079",
+  "empty": 0,
+  "multiline": 3,
+  "scoring_export": {
+    "source_sha256": "5c5b60394838d3f527c9785ab27b73cc134af54be5359c0990e6c0773d10c079",
+    "scored_sha256": "9ba5052f71cf8a3edaa36f81601a8af72348bf4754e652cf4787cd690cb40a4d",
+    "reference": "verified SN08 v1 test.vi",
+    "line_breaks_to_spaces": [
+      "test_000166",
+      "test_000380",
+      "test_000483"
+    ],
+    "raw_scores": {
+      "sacrebleu": 5.373106791838954,
+      "chrfpp": 29.080992597688905
+    }
+  }
+}

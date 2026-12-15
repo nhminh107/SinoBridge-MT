@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#183e36"><title>Gán nhãn bản dịch · SinoBridge</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="/styles.css">
+  <script src="/landscape.js" defer></script><script src="/app.js" defer></script>
+</head>
+<body>
+  <aside id="rail">
+    <div class="brand"><span class="seal" aria-hidden="true">橋</span><span>SinoBridge</span>
+      <button class="mobile close-rail" aria-label="Đóng điều hướng">×</button></div>
+    <nav aria-label="Không gian làm việc">
+      <button id="workspace" class="nav active"><i class="ico grid-icon"></i>Bàn gán nhãn</button>
+      <button id="import" class="nav"><i class="ico folder-icon"></i>Nguồn dữ liệu</button>
+      <button id="export" class="nav"><i class="ico download-icon">↓</i>Xuất đánh giá</button>
+    </nav>
+    <div class="queue">
+      <div class="rail-heading">Danh sách câu <span id="queue-count"></span></div>
+      <input id="search" type="search" placeholder="Tìm mã câu…" aria-label="Tìm mã câu">
+      <div id="sample-list" aria-label="Danh sách câu"></div>
+    </div>
+    <div class="profile"><div class="avatar" aria-hidden="true">✎</div><label>Người gán nhãn
+      <input id="reviewer" placeholder="Nhập tên của bạn" autocomplete="off"></label></div>
+  </aside>
+  <button id="scrim" aria-label="Đóng điều hướng" hidden></button>
+  <main>
+    <header class="topbar"><div><button id="menu" class="mobile" aria-label="Mở điều hướng">☰</button>
+      <b>SN08</b><span class="slash">/</span> Hán cổ <span aria-hidden="true">→</span> Tiếng Việt</div>
+      <span class="local"><i></i> Cục bộ</span></header>
+    <div class="content">
+      <section class="heading"><div><div class="kicker"><span class="rule"></span> PHÂN TÍCH LỖI</div>
+        <h1>Gán nhãn bản dịch</h1></div>
+        <div class="pager"><button id="previous" aria-label="Câu trước">←</button>
+          <span id="position">…</span><button id="next" aria-label="Câu sau">→</button></div></section>
+      <div id="error" role="alert" hidden></div>
+      <article class="manuscript">
+        <canvas id="mountains" aria-hidden="true"></canvas>
+        <div class="manuscript-text"><div class="paper-label"><span class="red-square"></span>Nguyên văn Hán cổ</div>
+          <div id="source" lang="zh">…</div>
+          <div class="paper-label reference-label">Bản tham chiếu</div><p id="reference"></p></div>
+        <span class="paper-stamp" aria-hidden="true">漢<br>越</span>
+      </article>
+      <section class="reviews"><div class="section-title"><h2>Đánh giá theo mô hình</h2>
+        <span id="dataset-name">Bộ mẫu minh họa</span></div>
+        <div id="cards"></div></section>
+      <footer><label for="progress">Tiến độ gán nhãn</label><progress id="progress" value="0" max="1"></progress><span id="progress-text"></span></footer>
+    </div>
+  </main>
+  <dialog id="data-dialog"><form method="dialog" class="dialog-top"><h2>Nguồn dữ liệu</h2><button aria-label="Đóng">×</button></form>
+    <form id="data-form"><label class="field">Tệp predictions JSONL<input id="files" type="file" accept=".jsonl" multiple></label>
+      <p id="file-hint" class="hint">Mỗi mô hình dùng một tệp có cùng danh sách sample_id.</p>
+      <label class="check"><input id="sample100" type="checkbox" checked> Chọn 100 câu chung khi bộ dữ liệu có đủ mẫu</label>
+      <label class="field">Seed chọn mẫu<input id="seed" type="number" value="42" step="1" required></label>
+      <p class="dialog-error" role="alert"></p><div class="actions"><button type="button" id="demo" class="secondary">Dùng bộ minh họa</button>
+      <button class="primary">Áp dụng</button></div></form></dialog>
+  <dialog id="export-dialog"><form method="dialog" class="dialog-top"><h2>Xuất đánh giá</h2><button aria-label="Đóng">×</button></form>
+    <label class="field">Định dạng<select id="format"><option value="jsonl">JSONL</option><option value="csv">CSV</option></select></label>
+    <p class="hint" id="export-hint"></p><div id="downloads"></div><button class="secondary" id="ids">Tải danh sách ID</button>
+    <p class="dialog-error" role="alert"></p></dialog>
+  <div id="toast" role="status" hidden></div>
+  <template id="card-template"><article class="card"><div class="model-head">
+    <span class="model-icon"></span><div><div class="model-caption">MÔ HÌNH DỊCH</div><h3></h3></div><span class="state"></span></div>
+    <div class="output"><span>Bản dịch dự đoán</span><p></p></div>
+    <fieldset><legend>Nhãn đánh giá</legend><div class="tags"></div></fieldset>
+    <label class="note">Ghi chú <span>(tùy chọn)</span><textarea rows="2" placeholder="Giải thích lựa chọn của bạn…"></textarea></label>
+    <button class="save primary"><span aria-hidden="true">✓</span> Lưu đánh giá</button>
+  </article></template>
+</body></html>

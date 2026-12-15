@@ -21,3 +21,26 @@ JSON hay thư mục hiện hành khi đọc. Link checkpoint Kaggle giữ nguyê
 `prediction_export` lưu đường dẫn/checksum file `.vi` dùng để xuất JSONL.
 Các bản xuất hiện tại đã đối chiếu đủ 510 bản dịch theo thứ tự; nội dung dịch
 giữ nguyên và điểm số chưa được tính lại (`scores_recomputed: false`).
+
+## So sánh E2 và E1 trên SN08 v1
+
+Các JSON E2 ghi `predictions.path` tính từ thư mục gốc của bản xuất,
+SHA-256 của JSONL đã ghép, SHA-256 bản thô và ID có xuống dòng được thay
+bằng khoảng trắng. Xem [bản ghi E2](../docs/E2.md), [bảng LLM](e2_llm/sn08_v1_llm_comparison.csv)
+và [bảng E1–E2](sn08_v1_e1_e2_comparison.csv).
+
+Để tạo lại hai bảng từ các JSON đã lưu, chạy từ thư mục gốc trong Bash.
+Bộ chấm từ chối các kết quả khác corpus, split hay giao thức.
+
+```bash
+q=metrics/e2_llm/qwen3_8b_qlora_01/test.json
+z=metrics/e2_llm/qwen3_8b_zero_shot_01/test.json
+g=metrics/e2_llm/gemma2_9b_it_zero_shot_01/test.json
+l=metrics/e2_llm/llama31_8b_instruct_zero_shot_01/test.json
+e=metrics/e1_fairseq
+python code/evaluation/evaluate.py compare "$z" "$g" "$l" "$q" \
+  --output artifacts/processed/e2_llm/sn08_v1_llm_comparison.csv
+python code/evaluation/evaluate.py compare "$q" "$e/baseline3/test.json" \
+  "$e/baseline1/test.json" "$z" "$g" "$e/baseline2/test.json" "$l" \
+  --output artifacts/processed/e2_llm/sn08_v1_e1_e2_comparison.csv
+```

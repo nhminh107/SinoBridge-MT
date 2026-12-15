@@ -31,7 +31,13 @@ Giữ cùng thứ tự test giữa các thí nghiệm. Không lấy số thứ t
 train để thay thế ID dòng gốc. Cấu hình và bản ghi run xác định thêm `run_id`.
 
 Predictions chứa source/reference thuộc core dataset nên được loại trừ khỏi
-Git; chỉ chia sẻ trong phạm vi được phép. Chưa có predictions thực nghiệm.
+Git và chỉ chia sẻ trong phạm vi được phép.
+
+E2 có bốn bản xuất test v1, mỗi bản 510 dòng. Tệp `E2.jsonl` là bản sao
+của `e2_llm/qwen3_8b_qlora_01/test.jsonl` sau khi ghép tham chiếu.
+SHA-256 của bản đã chấm là `b7e5aaed72d72cd2ad516d6d9523ba414baa1a75471c4dec8f3d0a984429f7b1`.
+Các dòng có thêm `dataset_version` và `dataset_revision`.
+Xem [cách xuất và kiểm tra lại](../docs/E2.md).
 
 ## Kiểm định cho SN08
 
