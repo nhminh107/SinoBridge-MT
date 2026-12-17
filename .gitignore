@@ -243,6 +243,7 @@ artifacts/**
 !artifacts/**/
 !artifacts/README.md
 !artifacts/**/.gitkeep
+artifacts/processed/e3_knowledge_v2/hai/
 predictions/**
 !predictions/**/
 !predictions/README.md
