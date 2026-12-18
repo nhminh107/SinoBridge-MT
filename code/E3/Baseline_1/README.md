@@ -3,7 +3,13 @@
 Gia An · [Issue #9](https://github.com/nhminh107/SinoBridge-MT/issues/9) · 18/12/2026
 `experiment_id = e3_knowledge_v2` · `run_id = baseline_1_v1` · SN08 Hán cổ → tiếng Việt
 
-## Câu hỏi và kết quả
+## Kết quả cập nhật · V1–V6
+
+**V6** là phương án chọn trên dev. Trên test, V6 đạt **36,2270 SacreBLEU** và **54,2720 chrF++**, tăng lần lượt 0,0344 và 0,0134 điểm so với E1. V5 đạt BLEU cao hơn trên test. Mức tăng của cả hai còn nhỏ và chưa ổn định qua lấy mẫu lại.
+
+Xem [phương pháp, kết quả và lệnh tái lập V2–V6](RESEARCH.md). Các phần dưới đây ghi lại phiên bản V1 để làm đối chứng.
+
+## V1 · Câu hỏi và kết quả
 
 Khi Fairseq đã dịch đúng một âm của cụm hai chữ nhưng thiếu âm còn lại, liệu có thể dùng Knowledge_v2 để sửa đúng vị trí đó? Phương pháp chỉ đọc bản dịch đứng đầu. Nó có thể đưa vào một âm chưa có trong bản dịch mà không cần chạy lại Beam Search hay thay đổi trọng số Transformer.
 
