@@ -26,15 +26,13 @@ def sources(split):
     return list(zip(lines('ids'), lines('cn'), strict=True))
 
 
-def generate():
+def load_model():
     import argparse
     from types import SimpleNamespace
     import torch
     import sentencepiece as spm
     from fairseq.models.transformer import TransformerModel
     from fairseq.data import Dictionary
-    from fairseq.data.data_utils import collate_tokens
-    from fairseq.sequence_generator import SequenceGenerator
 
     torch.set_num_threads(4)
     torch.manual_seed(42)
@@ -54,6 +52,15 @@ def generate():
     for layer in model.encoder.layers:
         layer.can_use_fastpath = False
     model.eval()
+    return model, vocab, sp
+
+
+def generate():
+    import torch
+    from fairseq.data.data_utils import collate_tokens
+    from fairseq.sequence_generator import SequenceGenerator
+
+    model, vocab, sp = load_model()
     decoder = SequenceGenerator([model], vocab, beam_size=CFG['beam'])
     for split in ('dev', 'test'):
         rows = sources(split)
