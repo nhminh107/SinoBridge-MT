@@ -1,0 +1,305 @@
+{
+  "dev": [
+    {
+      "policy": null,
+      "changed": 0,
+      "edits": 0,
+      "sacrebleu": 36.31128316360399,
+      "chrfpp": 55.221537650887385
+    },
+    {
+      "policy": {
+        "mode": "plain",
+        "threshold": 0.3,
+        "anchors": 1
+      },
+      "changed": 252,
+      "edits": 380,
+      "sacrebleu": 33.85316412220649,
+      "chrfpp": 53.45684714316752
+    },
+    {
+      "policy": {
+        "mode": "plain",
+        "threshold": 0.3,
+        "anchors": 2
+      },
+      "changed": 131,
+      "edits": 162,
+      "sacrebleu": 35.05659336543577,
+      "chrfpp": 54.38458935613332
+    },
+    {
+      "policy": {
+        "mode": "plain",
+        "threshold": 0.5,
+        "anchors": 1
+      },
+      "changed": 133,
+      "edits": 158,
+      "sacrebleu": 35.34913171564918,
+      "chrfpp": 54.55974247649553
+    },
+    {
+      "policy": {
+        "mode": "plain",
+        "threshold": 0.5,
+        "anchors": 2
+      },
+      "changed": 54,
+      "edits": 58,
+      "sacrebleu": 35.8334569860939,
+      "chrfpp": 54.91249874012819
+    },
+    {
+      "policy": {
+        "mode": "plain",
+        "threshold": 0.75,
+        "anchors": 1
+      },
+      "changed": 23,
+      "edits": 23,
+      "sacrebleu": 36.1547024995879,
+      "chrfpp": 55.13382444128319
+    },
+    {
+      "policy": {
+        "mode": "plain",
+        "threshold": 0.75,
+        "anchors": 2
+      },
+      "changed": 5,
+      "edits": 5,
+      "sacrebleu": 36.28952869201927,
+      "chrfpp": 55.203555648444734
+    },
+    {
+      "policy": {
+        "mode": "plain",
+        "threshold": 0.9,
+        "anchors": 1
+      },
+      "changed": 1,
+      "edits": 1,
+      "sacrebleu": 36.31820480066227,
+      "chrfpp": 55.22843556973691
+    },
+    {
+      "policy": {
+        "mode": "plain",
+        "threshold": 0.9,
+        "anchors": 2
+      },
+      "changed": 1,
+      "edits": 1,
+      "sacrebleu": 36.31820480066227,
+      "chrfpp": 55.22843556973691
+    },
+    {
+      "policy": {
+        "mode": "repeat",
+        "threshold": 0.3,
+        "anchors": 1
+      },
+      "changed": 2,
+      "edits": 2,
+      "sacrebleu": 36.31128316360399,
+      "chrfpp": 55.22202668857338
+    },
+    {
+      "policy": {
+        "mode": "repeat",
+        "threshold": 0.3,
+        "anchors": 2
+      },
+      "changed": 1,
+      "edits": 1,
+      "sacrebleu": 36.31128316360399,
+      "chrfpp": 55.221420007861546
+    },
+    {
+      "policy": {
+        "mode": "repeat",
+        "threshold": 0.5,
+        "anchors": 1
+      },
+      "changed": 0,
+      "edits": 0,
+      "sacrebleu": 36.31128316360399,
+      "chrfpp": 55.221537650887385
+    },
+    {
+      "policy": {
+        "mode": "repeat",
+        "threshold": 0.5,
+        "anchors": 2
+      },
+      "changed": 0,
+      "edits": 0,
+      "sacrebleu": 36.31128316360399,
+      "chrfpp": 55.221537650887385
+    },
+    {
+      "policy": {
+        "mode": "repeat",
+        "threshold": 0.75,
+        "anchors": 1
+      },
+      "changed": 0,
+      "edits": 0,
+      "sacrebleu": 36.31128316360399,
+      "chrfpp": 55.221537650887385
+    },
+    {
+      "policy": {
+        "mode": "repeat",
+        "threshold": 0.75,
+        "anchors": 2
+      },
+      "changed": 0,
+      "edits": 0,
+      "sacrebleu": 36.31128316360399,
+      "chrfpp": 55.221537650887385
+    },
+    {
+      "policy": {
+        "mode": "repeat",
+        "threshold": 0.9,
+        "anchors": 1
+      },
+      "changed": 0,
+      "edits": 0,
+      "sacrebleu": 36.31128316360399,
+      "chrfpp": 55.221537650887385
+    },
+    {
+      "policy": {
+        "mode": "repeat",
+        "threshold": 0.9,
+        "anchors": 2
+      },
+      "changed": 0,
+      "edits": 0,
+      "sacrebleu": 36.31128316360399,
+      "chrfpp": 55.221537650887385
+    },
+    {
+      "policy": {
+        "mode": "pair",
+        "threshold": 0.3,
+        "anchors": 1
+      },
+      "changed": 12,
+      "edits": 13,
+      "sacrebleu": 36.358218945692464,
+      "chrfpp": 55.261482421301785
+    },
+    {
+      "policy": {
+        "mode": "pair",
+        "threshold": 0.3,
+        "anchors": 2
+      },
+      "changed": 7,
+      "edits": 7,
+      "sacrebleu": 36.34834022721775,
+      "chrfpp": 55.22101968622316
+    },
+    {
+      "policy": {
+        "mode": "pair",
+        "threshold": 0.5,
+        "anchors": 1
+      },
+      "changed": 6,
+      "edits": 6,
+      "sacrebleu": 36.343296216741095,
+      "chrfpp": 55.24266031706705
+    },
+    {
+      "policy": {
+        "mode": "pair",
+        "threshold": 0.5,
+        "anchors": 2
+      },
+      "changed": 3,
+      "edits": 3,
+      "sacrebleu": 36.34528050081414,
+      "chrfpp": 55.231749630961936
+    },
+    {
+      "policy": {
+        "mode": "pair",
+        "threshold": 0.75,
+        "anchors": 1
+      },
+      "changed": 0,
+      "edits": 0,
+      "sacrebleu": 36.31128316360399,
+      "chrfpp": 55.221537650887385
+    },
+    {
+      "policy": {
+        "mode": "pair",
+        "threshold": 0.75,
+        "anchors": 2
+      },
+      "changed": 0,
+      "edits": 0,
+      "sacrebleu": 36.31128316360399,
+      "chrfpp": 55.221537650887385
+    },
+    {
+      "policy": {
+        "mode": "pair",
+        "threshold": 0.9,
+        "anchors": 1
+      },
+      "changed": 0,
+      "edits": 0,
+      "sacrebleu": 36.31128316360399,
+      "chrfpp": 55.221537650887385
+    },
+    {
+      "policy": {
+        "mode": "pair",
+        "threshold": 0.9,
+        "anchors": 2
+      },
+      "changed": 0,
+      "edits": 0,
+      "sacrebleu": 36.31128316360399,
+      "chrfpp": 55.221537650887385
+    }
+  ],
+  "selected": {
+    "mode": "pair",
+    "threshold": 0.3,
+    "anchors": 1
+  },
+  "lexicon_size": 3448,
+  "pair_count": 6593,
+  "test_control": {
+    "policy": null,
+    "changed": 0,
+    "edits": 0,
+    "sacrebleu": 36.192613317657425,
+    "chrfpp": 54.25854243921542
+  },
+  "test_e3": {
+    "policy": {
+      "mode": "pair",
+      "threshold": 0.3,
+      "anchors": 1
+    },
+    "changed": 5,
+    "edits": 5,
+    "sacrebleu": 36.21274137798197,
+    "chrfpp": 54.260718823720424
+  },
+  "sha256": {
+    "config.json": "b23dcc8841210cbd6ce73c7c99d5d8bff679c9faf3c089daf2beb9043672fbfc",
+    "dev.json": "7d3c9e1763603f868c137d1d7aa100aac90f3652d7555d46038d68cc5be8aef3",
+    "test.json": "07def5270e941d64a4ed961535e6c601abf092fc60217a33af1f836256fbb1c3"
+  }
+}
