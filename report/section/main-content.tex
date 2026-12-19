@@ -1,0 +1,148 @@
+\chapter{Giới thiệu}
+
+\section{Bối cảnh đề tài}
+Đề tài SN08 tập trung vào bài toán dịch tự động văn bản lịch sử từ chữ Hán
+sang tiếng Việt. Trong sử liệu, một sai sót khi dịch tên người, chức tước
+hay niên hiệu có thể khiến người đọc hiểu sai ai đã tham gia một sự kiện
+hoặc sự kiện đó diễn ra vào thời điểm nào.
+
+\section{Mục tiêu}
+Nhóm so sánh mô hình dịch máy xây dựng bằng Fairseq (E1) với mô hình
+ngôn ngữ lớn được tinh chỉnh cho văn bản lịch sử (E2). Trong thí nghiệm
+E3, nhóm kiểm tra liệu việc tra cứu các ví dụ từ tập huấn luyện và
+\texttt{knowledge\_v2} trong quá trình dịch có giúp mô hình E1 chọn từ
+phù hợp hơn với ngữ cảnh hay không.
+
+\section{Phạm vi}
+Đồ án sử dụng ngữ liệu song ngữ Hán--Việt của bộ \textit{Đại Việt sử ký toàn thư}.
+Nhóm giữ nguyên cách chia dữ liệu được cung cấp và đánh giá cả ba thí nghiệm
+trên cùng tập kiểm thử bằng SacreBLEU, chrF++ và phân tích lỗi thủ công.
+
+\chapter{Baseline E1}
+
+\section{Yêu cầu}
+E1 xây dựng mô hình dịch Hán--Việt bằng Fairseq làm mốc cho E2 và E3.
+Nhóm huấn luyện từ đầu trên 17.622 cặp câu và chọn checkpoint có loss
+thấp nhất trên 510 câu của tập phát triển.
+
+\section{Cấu hình huấn luyện}
+Ba cấu hình đều dùng Transformer, Adam với tốc độ học $5\times10^{-4}$,
+dropout 0,3, seed 42 và tối đa 2.048 token mỗi GPU. Khi dịch, nhóm dùng
+beam search với độ rộng 5.
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Các tham số chính của ba cấu hình Fairseq}
+  \begin{tabularx}{\linewidth}{@{}Xccc@{}}
+    \toprule
+    \textbf{Tham số} & \textbf{B1} & \textbf{B2} & \textbf{B3} \\
+    \midrule
+    Tệp trong \texttt{configs/e1\_fairseq/} &
+      \texttt{baseline1.yaml} & \texttt{baseline2.yaml} & \texttt{baseline3.yaml} \\
+    SentencePiece (số mục từ) & Unigram (13.433) & BPE (16.000) & BPE (16.000) \\
+    Số lớp encoder / decoder & 6 / 6 & 5 / 5 & 5 / 5 \\
+    Số đầu chú ý mỗi lớp & 4 & 2 & 2 \\
+    Label smoothing & 0,1 & 0,5 & 0,5 \\
+    Số bước warmup & 400 & 400 & 4.000 \\
+    Số bước tích lũy gradient & 2 & 2 & 1 \\
+    Số epoch đã chạy / tối đa & 20 / 20 & 20 / 20 & 90 / 100 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Kết quả đánh giá và checkpoint}
+Trên 510 câu kiểm thử, nhóm tính SacreBLEU sau khi tách từ bằng Moses
+và chrF++ trên văn bản gốc. Mỗi liên kết gồm trọng số, mô hình SentencePiece và từ điển.
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Kết quả trên tập kiểm thử của \textit{Đại Việt sử ký toàn thư}}
+  \begin{tabular*}{0.9\linewidth}{@{\extracolsep{\fill}}lrrl@{}}
+    \toprule
+    \textbf{Cấu hình} & \textbf{SacreBLEU} & \textbf{chrF++} & \textbf{Checkpoint} \\
+    \midrule
+    B1 & 24,00 & 43,88 & \href{https://drive.google.com/drive/folders/1BzCBoadol3a-li1eokKQ4L6RqfZzm11X}{Tải B1} \\
+    B2 & 5,34 & 25,39 & \href{https://drive.google.com/drive/folders/1YBImyabdxVbKAYBfAiIxVfMR1hl_n-lf}{Tải B2} \\
+    \textbf{B3} & \textbf{36,19} & \textbf{54,26} & \href{https://drive.google.com/drive/folders/1tv4tzNseeDAyUAYwmmoE508fkzuxfbBD}{Tải B3} \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+B3 dẫn đầu, hơn B1 12,19 điểm SacreBLEU và 10,38 điểm chrF++.
+Checkpoint tốt nhất của B3 ở epoch 80, trước khi huấn luyện dừng ở epoch 90.
+
+\chapter{Baseline E2}
+
+\section{Yêu cầu}
+E2 yêu cầu tinh chỉnh mô hình ngôn ngữ lớn để dịch sử liệu Hán cổ sang tiếng Việt
+và so sánh kết quả với mô hình chưa tinh chỉnh cùng baseline Fairseq của E1.
+
+\section{Cấu hình huấn luyện}
+Nhóm tinh chỉnh Qwen3-8B trên 17.622 cặp câu bằng QLoRA, giữ cố định
+trọng số nền ở 4 bit và chỉ cập nhật các tham số LoRA.
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Cấu hình tinh chỉnh và sinh bản dịch của Qwen3-8B}
+  \begin{tabularx}{0.95\linewidth}{@{}lX@{}}
+    \toprule
+    \textbf{Tham số} & \textbf{Giá trị} \\
+    \midrule
+    LoRA & $r=16$, $\alpha=32$, dropout 0,05 \\
+    Bộ tối ưu và tốc độ học & Paged AdamW 8 bit, $2\times10^{-4}$ \\
+    Huấn luyện & 2 epoch, batch 2, tích lũy gradient 4 bước, seed 42 \\
+    Độ dài chuỗi huấn luyện & Tối đa 1.024 token \\
+    Sinh bản dịch & Tối đa 256 token mới, không lấy mẫu ngẫu nhiên \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Cấu hình trên nhánh \texttt{hai} gồm
+\href{https://github.com/nhminh107/SinoBridge-MT/blob/463adc818173e5083ddcddef09f04751c872dce4/configs/E2.yaml}{\texttt{configs/E2.yaml}}
+và
+\href{https://github.com/nhminh107/SinoBridge-MT/blob/463adc818173e5083ddcddef09f04751c872dce4/configs/E2_zero_shot.yaml}{\texttt{configs/E2\_zero\_shot.yaml}}.
+
+\section{Kết quả đánh giá và checkpoint}
+Ở chế độ zero-shot, mô hình chỉ nhận chỉ dẫn và câu nguồn, không kèm ví dụ.
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Kết quả trên cùng 510 câu kiểm thử với E1}
+  \begin{tabular*}{0.95\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+    \toprule
+    \textbf{Mô hình} & \textbf{Phương pháp} & \textbf{SacreBLEU} & \textbf{chrF++} \\
+    \midrule
+    Llama 3.1 8B Instruct & Zero-shot & 3,30 & 24,30 \\
+    Gemma 2 9B IT & Zero-shot & 5,37 & 29,08 \\
+    Qwen3-8B & Zero-shot & 5,60 & 28,29 \\
+    \textbf{Qwen3-8B} & \textbf{QLoRA} & \textbf{42,03} & \textbf{59,45} \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+Qwen3-8B sau tinh chỉnh vượt B3 của E1 lần lượt 5,84 điểm SacreBLEU và
+5,20 điểm chrF++. Nhóm chọn checkpoint ở bước 4.406 vì có loss thấp nhất
+trên tập phát triển. Bộ trọng số LoRA và tokenizer được lưu tại
+\href{https://www.kaggle.com/code/chuhai20/sinobridge-e2-qlora-v1-smoke?scriptVersionId=381555563}{Kaggle Output v7}.
+
+\chapter{Kết luận và hướng phát triển}
+
+\section{Kết luận}
+Tóm tắt những kết quả chính, mức độ hoàn thành mục tiêu và đóng góp của đồ án.
+
+\section{Hướng phát triển}
+Trình bày các hạn chế còn tồn tại và những hướng có thể tiếp tục cải tiến.
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\begin{thebibliography}{9}
+\bibitem{reference-key}
+Tên tác giả, \textit{Tên tài liệu tham khảo}, đơn vị xuất bản, năm.
+\end{thebibliography}
+
+\appendix
+
+\chapter{Phụ lục}
+Bổ sung hướng dẫn chi tiết, bảng kết quả đầy đủ hoặc các tài liệu hỗ trợ nếu cần.
+Nếu không dùng phụ lục, xóa từ lệnh \verb|\appendix| đến cuối tệp \texttt{main-content.tex}.

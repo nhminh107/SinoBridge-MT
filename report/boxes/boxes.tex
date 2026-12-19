@@ -1,0 +1,77 @@
+% Các hộp nội dung dùng chung. Gọi file này từ main.tex.
+\usepackage[most]{tcolorbox}
+
+\tcbset{
+  reportbox/.style={
+    enhanced,
+    breakable,
+    boxrule=0.7pt,
+    arc=2mm,
+    left=3mm,right=3mm,top=2mm,bottom=2mm,
+    before skip=10pt,after skip=10pt,
+    fonttitle=\bfseries\sffamily
+  }
+}
+
+% Hộp đơn giản: \begin{simplebox}[Tiêu đề] ... \end{simplebox}
+\newtcolorbox{simplebox}[1][]{
+  reportbox,
+  colback=SoftGray,
+  colframe=HCMUSDark!65,
+  title={#1},
+  borderline west={3pt}{0pt}{HCMUSBlue}
+}
+
+% Hộp ghi chú: \begin{notebox} ... \end{notebox}
+\newtcolorbox{notebox}[1][Ghi chú]{
+  reportbox,
+  colback=yellow!7,
+  colframe=NoteGold,
+  colbacktitle=NoteGold,
+  coltitle=white,
+  title={#1}
+}
+
+% Hộp công thức, tự đánh số theo chapter.
+\newtcolorbox[auto counter,number within=chapter]{formulabox}[2][]{
+  reportbox,
+  colback=green!4,
+  colframe=FormulaGreen,
+  colbacktitle=FormulaGreen,
+  coltitle=white,
+  title={Công thức~\thetcbcounter: #2},
+  label={#1}
+}
+
+% Hộp định nghĩa.
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[2][]{
+  reportbox,
+  colback=blue!3,
+  colframe=HCMUSBlue,
+  colbacktitle=HCMUSBlue,
+  coltitle=white,
+  title={Định nghĩa~\thetcbcounter: #2},
+  label={#1}
+}
+
+% Hộp cảnh báo.
+\newtcolorbox{warningbox}[1][Lưu ý quan trọng]{
+  reportbox,
+  colback=red!3,
+  colframe=red!65!black,
+  colbacktitle=red!65!black,
+  coltitle=white,
+  title={#1}
+}
+
+% Hộp mã giả / thuật toán ngắn.
+\newtcblisting{codebox}[1][Mã nguồn]{
+  reportbox,
+  listing only,
+  listing options={basicstyle=\ttfamily\small,breaklines=true},
+  colback=black!3,
+  colframe=black!65,
+  colbacktitle=black!65,
+  coltitle=white,
+  title={#1}
+}

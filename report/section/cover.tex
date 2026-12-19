@@ -1,0 +1,87 @@
+\begin{titlepage}
+  \thispagestyle{empty}
+
+  % Vẽ từ góc trên trái của trang để không phụ thuộc tọa độ trong tệp .aux.
+  \AddToHookNext{shipout/background}{%
+    \begin{tikzpicture}[overlay]
+      \draw[HCMUSBlue,line width=1.3pt]
+        (1.25cm,-1.25cm) rectangle (\paperwidth-1.25cm,-\paperheight+1.25cm);
+      \draw[HCMUSDark!45,line width=0.35pt]
+        (1.38cm,-1.38cm) rectangle (\paperwidth-1.38cm,-\paperheight+1.38cm);
+      \fill[HCMUSBlue]
+        (1.25cm,-1.25cm) rectangle (1.48cm,-\paperheight+1.25cm);
+    \end{tikzpicture}%
+  }
+
+  \centering
+  \vspace*{0.2cm}
+
+  % Tên đơn vị dùng TeX Gyre Termes -- kiểu serif trang trọng, hỗ trợ T5.
+  \begin{minipage}{0.84\textwidth}
+    \centering\fontfamily{qtm}\selectfont
+    {\fontsize{10.5}{13}\selectfont\bfseries\MakeUppercase{\UniversityName}\par}
+    \vspace{0.14cm}
+    {\fontsize{13.5}{16}\selectfont\bfseries\MakeUppercase{\SchoolName}\par}
+    \vspace{0.18cm}
+    {\fontsize{11}{13.5}\selectfont\bfseries\color{HCMUSBlue}
+      \MakeUppercase{\FacultyName}\par}
+  \end{minipage}
+
+  \vspace{0.35cm}
+  {\color{HCMUSBlue}\rule{0.82\textwidth}{0.9pt}\par}
+
+  % Logo đặt dưới đường phân cách để tạo một trục dọc cân đối.
+  \vspace{0.32cm}
+  \includegraphics[height=3.25cm]{khtn.png}
+
+  \vspace{0.38cm}
+  {\fontfamily{qtm}\selectfont\bfseries\color{HCMUSBlue}
+    \fontsize{13}{16}\selectfont\MakeUppercase{
+    \ReportType\ MÔN HỌC}\par}
+  \vspace{0.28cm}
+  {\fontfamily{qtm}\selectfont\color{HCMUSDark}\fontsize{12.5}{15}\selectfont
+    \textbf{\CourseName}\par}
+  {\color{HCMUSBlue}\rule{3.2cm}{2pt}\par}
+  \vspace{0.48cm}
+  \begin{minipage}{0.78\textwidth}
+    \centering
+    {\fontfamily{qtm}\selectfont\bfseries\fontsize{10}{12}\selectfont\color{HCMUSDark!70}
+      TÊN ĐỀ TÀI\par}
+    \vspace{0.38cm}
+    {\fontfamily{qtm}\selectfont\bfseries\fontsize{24}{30}\selectfont\color{HCMUSDark}
+      \MakeUppercase{\ReportTitle}\par}
+    \vspace{0.48cm}
+    {\color{HCMUSBlue}\rule{3.2cm}{2pt}\par}
+  \end{minipage}
+
+  \vspace{0.9cm}
+
+  % Khối thông tin căn hàng rõ ràng, không bị ngắt dòng nhãn.
+  \begin{tcolorbox}[
+    enhanced,
+    width=0.77\textwidth,
+    colback=HCMUSBlue!4,
+    colframe=HCMUSBlue!55,
+    boxrule=0.6pt,
+    arc=1mm,
+    left=5mm,right=5mm,top=4mm,bottom=4mm,
+    borderline west={3pt}{0pt}{HCMUSBlue}
+  ]
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \setstretch{1.1}
+    \setlength{\parskip}{0pt}
+    \begin{tabularx}{\linewidth}{@{}p{3.0cm}X@{}}
+      \textbf{Giảng viên} & \InstructorName \\
+      \textbf{Sinh viên} & \StudentInfo \\
+      \textbf{Lớp} & \ClassName \\
+      \textbf{Năm học} & \AcademicYear
+    \end{tabularx}
+  \end{tcolorbox}
+
+  \vspace{0.48cm}
+  {\sffamily\fontsize{10.5}{13}\selectfont\color{HCMUSDark}
+    \ReportPlace\enspace—\enspace\ReportDate\par}
+  \vfill
+\end{titlepage}
+\cleardoublepage
