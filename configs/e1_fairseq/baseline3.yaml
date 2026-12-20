@@ -1,8 +1,8 @@
 experiment_id: e1_fairseq
-run_id: baseline1
+run_id: baseline3
 status: training_and_generation_completed
-source_notebook: code/fairseq/fairseq_baseline_notebook.ipynb
-source_notebook_sha256: 1e30f2be1d763ac953f4139f63f0d4b91e4701bc86a0f67c6a554e2df3e06201
+source_notebook: code/fairseq/fairseq_baseline3_notebook.ipynb
+source_notebook_sha256: 08c9911df7aa8394f3a9d3a170e4052c1c822782b54db5aca6a8c9594ef87e62
 
 dataset:
   name: Dai Viet Su ky toan thu
@@ -14,24 +14,29 @@ dataset:
     train: 17622
     dev: 510
     test: 510
+  test_pairs_from_local_evaluation: 510
 
-environment_observed:
+environment_configuration:
+  fairseq_python_requested: "3.10"
   fairseq_python_version: 3.10.22
+  pip_version: "24.0"
   numpy_version: 1.26.4
   torch_version: 2.14.1
   torchaudio_version: 2.11.1
+  fairseq_version: 0.12.2
   gpu_model_from_training_log: Tesla T4
   training_devices: 2
   fairseq_compatibility_patch: disable_fused_encoder_fastpath
   compatibility_smoke_test: checkpoint_reload_and_beam_5_inference_passed
 
 preprocessing_observed:
+  status: completed
   sentencepiece:
     training_splits: [train]
     input_languages: [cn, vi]
-    model_type: unigram
+    model_type: bpe
     requested_vocab_size: 16000
-    actual_vocab_size: 13433
+    actual_vocab_size: 16000
     character_coverage: 1.0
     hard_vocab_limit: false
     num_threads: 8
@@ -41,12 +46,13 @@ preprocessing_observed:
     unk_id: 3
     model_path_in_kaggle: /kaggle/working/spm.model
   fairseq:
+    version_requested: 0.12.2
     version_from_install_log: 0.12.2
     source_lang: cn
     target_lang: vi
     joined_dictionary: true
     dictionary_path_in_kaggle: /kaggle/working/dict.shared.txt
-    dictionary_size_from_log: 13433
+    dictionary_size_from_log: 16000
     dataset_impl: mmap
     workers: 4
     result: completed
@@ -57,61 +63,65 @@ training:
   initialization: from_scratch
   configuration_in_training_cell:
     share_all_embeddings: true
-    optimizer: adam
-    adam_betas: [0.9, 0.98]
-    learning_rate: 0.0005
-    lr_scheduler: inverse_sqrt
-    warmup_updates: 400
-    dropout: 0.3
-    criterion: label_smoothed_cross_entropy
-    label_smoothing: 0.1
-    max_tokens: 2048
-    update_freq: 2
-    max_epoch: 20
-    patience: 5
-    fp16: true
-    ddp_backend: legacy_ddp
-    seed: 42
-    num_workers: 2
-    save_dir: /kaggle/working/checkpoints
-  resolved_model_from_training_log:
     encoder_embed_dim: 512
     decoder_embed_dim: 512
     encoder_ffn_embed_dim: 1024
     decoder_ffn_embed_dim: 1024
-    encoder_attention_heads: 4
-    decoder_attention_heads: 4
-    encoder_layers: 6
-    decoder_layers: 6
+    encoder_attention_heads: 2
+    decoder_attention_heads: 2
+    encoder_layers: 5
+    decoder_layers: 5
+    dropout: 0.3
     attention_dropout: 0.0
-    activation_dropout: 0.0
-    encoder_layerdrop: 0
-    decoder_layerdrop: 0
+    activation_dropout: 0.3
+    encoder_layerdrop: 0.0
+    decoder_layerdrop: 0.2
+    criterion: label_smoothed_cross_entropy
+    label_smoothing: 0.5
+    optimizer: adam
+    adam_betas: [0.9, 0.98]
+    learning_rate: 0.0005
+    lr_scheduler: inverse_sqrt
+    warmup_updates: 4000
+    max_tokens: 2048
+    update_freq: 1
+    max_epoch: 100
+    patience: 10
+    fp16: true
+    ddp_backend: legacy_ddp
+    seed: 42
+    num_workers: 2
+    save_dir: /kaggle/working/checkpoints_paper
+    no_epoch_checkpoints: true
   observed_result:
     status: completed
-    completed_epochs: 20
-    num_updates: 1339
-    training_seconds: 324.1
-    final_train_loss: 5.303
-    final_train_nll_loss: 3.947
-    final_train_perplexity: 15.42
-    final_valid_loss: 5.882
-    final_valid_nll_loss: 4.416
-    final_valid_perplexity: 21.35
-    best_valid_loss: 5.882
+    completed_epochs: 90
+    num_updates: 12147
+    training_seconds: 1585.3
+    final_train_loss: 9.008
+    final_train_nll_loss: 2.832
+    final_train_perplexity: 7.12
+    final_valid_loss: 10.015
+    final_valid_nll_loss: 4.058
+    final_valid_perplexity: 16.66
+    best_valid_loss: 9.967
+    early_stopping: true
   checkpoint_selection:
     metric: loss
     split: dev
     maximize: false
-  selected_checkpoint: /kaggle/working/checkpoints/checkpoint_best.pt
-  checkpoint_download_link: null
+    best_epoch: 80
+    best_num_updates: 10797
+  selected_checkpoint: /kaggle/working/checkpoints_paper/checkpoint_best.pt
+  checkpoint_download_link: https://drive.google.com/drive/folders/1tv4tzNseeDAyUAYwmmoE508fkzuxfbBD
+  checkpoint_sha256: 0a6367d28a1a40e755e8afe69ce28be35ef5763a63d0aaf4e631712dede39f29
 
 decoding:
   notebook_configuration:
     split: test
     beam: 5
     max_tokens: 2048
-    checkpoint_path_in_kaggle: /kaggle/working/checkpoints/checkpoint_best.pt
+    checkpoint_path_in_kaggle: /kaggle/working/checkpoints_paper/checkpoint_best.pt
   generation_defaults_from_log:
     seed: 1
     nbest: 1
@@ -124,12 +134,12 @@ decoding:
     TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD: "1"
   status: completed_in_notebook
   generated_sentences: 510
-  generated_tokens_from_fairseq_log: 11168
-  generation_seconds: 12.7
+  generated_tokens_from_fairseq_log: 10272
+  generation_seconds: 12.2
   predictions_path: /kaggle/working/test_predictions.vi
   predictions_checksum: null
-  local_predictions_path: code/fairseq/output/baseline1.vi
-  local_predictions_sha256: 12899e53d2d7adf5f4977ca51ac3b9a38cdc53bd79991bcd5f706d825aac588a
+  local_predictions_path: code/fairseq/output/baseline3.vi
+  local_predictions_sha256: b838a4c6c14c05342cc464afe9fe221646591bf8e16d5fbb0b2fa28e8bce26b0
   local_predictions_match_notebook_output: not_verified
 
 evaluation:
@@ -137,8 +147,8 @@ evaluation:
   expected_pairs: 510
   evaluated_pairs: 510
   blank_predictions: 0
-  metrics_path: metrics/e1_fairseq/baseline1/test.json
-  predictions_path: code/fairseq/output/baseline1.vi
+  metrics_path: metrics/e1_fairseq/baseline3/test.json
+  predictions_path: code/fairseq/output/baseline3.vi
   prediction_order: original_test_line_order
   moses_tokenizer_policy: required_by_project_specification_v1.3
   moses_tokenizer_implementation: sacremoses.MosesTokenizer
@@ -150,7 +160,7 @@ evaluation:
     return_str: true
   normalization: none
   sacrebleu:
-    score: 24.001832053035294
+    score: 36.192613317657425
     library_version_used_for_scoring: 2.6.0
     configuration:
       tokenize: none
@@ -160,7 +170,7 @@ evaluation:
       max_ngram_order: 4
     signature: "nrefs:1|case:mixed|eff:no|tok:none|smooth:exp|version:2.6.0"
   chrfpp:
-    score: 43.877497167330574
+    score: 54.25854243921542
     library_version_used_for_scoring: 2.6.0
     configuration:
       char_order: 6
@@ -171,9 +181,8 @@ evaluation:
       eps_smoothing: false
     signature: "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0"
   status: completed_for_local_predictions_outside_notebook
-  model_and_checkpoint_identity_in_metrics: unknown
+  model_and_checkpoint_identity_in_metrics: recorded_not_independently_verified
 
 pending:
-  - Record an accessible checkpoint link and preserve the SentencePiece model and shared dictionary.
-  - Verify that local baseline1.vi is the output of this notebook run; the notebook has no prediction checksum.
+  - Verify that local baseline3.vi is the output of this notebook run; the notebook log has no prediction checksum.
   - Complete the required manual analysis of 100 test outputs.

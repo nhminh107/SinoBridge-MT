@@ -1,0 +1,141 @@
+experiment_id: e3_knowledge_v2
+run_id: Baseline3
+model_name: Baseline3
+status: generation_and_evaluation_completed
+source_notebook: code/E3/Baseline3/Baseline3.ipynb
+# Hash of the local single-run notebook, not the original multi-run notebook.
+source_notebook_sha256: 2244cc95a9bf0739dfb7cd68f7971bbfd76dcdf9e1a0a986bbd177ca3b7ca485
+
+dataset:
+  name: Dai Viet Su ky toan thu
+  direction: cn-vi
+  source: configs/data.json
+  version: processed_v1
+  path_in_kaggle: /kaggle/input/datasets/nhminh107/data-e3-baseline/data/processed_v1
+  split_counts_from_preprocess_log:
+    train: 17622
+    dev: 510
+    test: 510
+  test_pairs_from_local_evaluation: 510
+
+environment_configuration:
+  fairseq_python_requested: "3.10"
+  fairseq_python_version: "3.10.22"
+  pip_version: "24.0"
+  numpy_version: "1.26.4"
+  torch_version: "2.5.1"
+  torchaudio_version: "2.5.1"
+  fairseq_version: "0.12.2"
+  sentencepiece_version: "0.2.3"
+  faiss_gpu_cu12_version: "1.10.0"
+  sacrebleu_version: "2.5.1"
+  sacremoses_version: "0.1.1"
+  gpu_model: Tesla T4
+  fairseq_compatibility_patch: disable_fused_encoder_fastpath
+
+preprocessing_observed:
+  status: completed
+  sentencepiece:
+    reused_from: configs/e1_fairseq/baseline3.yaml
+    model_type: bpe
+    actual_vocab_size: 16000
+    model_path_in_kaggle: /kaggle/input/models/nhminh107/fairseq-e1-baseline3/pytorch/default/1/Baseline3/spm.model
+  fairseq:
+    source_lang: cn
+    target_lang: vi
+    joined_dictionary: true
+    dictionary_path_in_kaggle: /kaggle/input/models/nhminh107/fairseq-e1-baseline3/pytorch/default/1/Baseline3/dict.shared.txt
+
+training:
+  architecture_in_notebook: transformer_iwslt_de_en
+  initialization: pretrained_e1_checkpoint
+  training_configuration: configs/e1_fairseq/baseline3.yaml
+  weights_frozen: true
+  observed_result:
+    status: no_additional_training
+  selected_checkpoint: /kaggle/input/models/nhminh107/fairseq-e1-baseline3/pytorch/default/1/Baseline3/checkpoint_best.pt
+  checkpoint_download_link: https://drive.google.com/drive/folders/1tv4tzNseeDAyUAYwmmoE508fkzuxfbBD
+  checkpoint_sha256: null  # The mounted checkpoint was not hashed during inference.
+
+retrieval:
+  split: train
+  teacher_forcing: true
+  batch_size: 32
+  key: decoder_features_before_output_projection
+  value: target_token_id
+  exclude_padding: true
+  include_eos: true
+  vectors: 385904
+  index: IndexFlatIP
+  gpu_device: 0
+  similarity: cosine
+  l2_normalize_keys_and_queries: true
+
+knowledge_configuration:
+  resource: data/processed_v1/knowledge.json
+  fields:
+    - pronunciation_lookup.pronunciations
+    - lexical_retrieval.entries[].target_term
+  candidate_processing: [strip, lowercase, sentencepiece, deduplicate, exclude_empty_and_unknown]
+  source_selection: highest_mean_cross_attention_last_layer_excluding_special_tokens
+  match: single_token_or_next_token_after_matching_prefix
+  reweighting: "exp(cosine / T) * (1 + beta * match)"
+
+decoding:
+  notebook_configuration:
+    split: test
+    beam: 5
+    batch_size: 32
+    checkpoint_path_in_kaggle: /kaggle/input/models/nhminh107/fairseq-e1-baseline3/pytorch/default/1/Baseline3/checkpoint_best.pt
+    k: 4
+    T: 0.05
+    weight: 0.2  # Lambda, the probability mass assigned to knowledge-weighted kNN.
+    beta: 1
+    seed: null  # No explicit decoding seed in the notebook.
+  parameter_selection_split: dev
+  detokenization: sentencepiece_decode
+  status: completed_in_notebook
+  generated_sentences: 510
+  predictions_path: /kaggle/working/predictions/e3_knowledge_v2/Baseline3/test.jsonl
+  local_predictions_path: predictions/e3_knowledge_v2/Baseline3/test.jsonl
+  local_predictions_sha256: 935d6142304e28e1651d700940618021c8a5bf4bc03da502bd17c627fb168019
+  local_predictions_match_notebook_output: translation_text_verified_after_metadata_rename
+
+evaluation:
+  split: test
+  expected_pairs: 510
+  evaluated_pairs: 510
+  blank_predictions: 0
+  metrics_path: metrics/e3_knowledge_v2/Baseline3/test.json
+  predictions_path: predictions/e3_knowledge_v2/Baseline3/test.jsonl
+  prediction_order: original_test_line_order
+  moses_tokenizer_policy: required_by_project_specification_v1.3
+  moses_tokenizer_implementation: sacremoses.MosesTokenizer
+  moses_tokenizer_version: "0.1.1"
+  moses_tokenizer_configuration:
+    lang: vi
+    aggressive_dash_splits: false
+    escape: false
+    return_str: true
+  normalization: none
+  sacrebleu:
+    library_version_used_for_scoring: "2.6.0"
+    configuration:
+      tokenize: none
+      lowercase: false
+      smooth_method: exp
+      effective_order: false
+      max_ngram_order: 4
+  chrfpp:
+    library_version_used_for_scoring: "2.6.0"
+    configuration:
+      char_order: 6
+      word_order: 2
+      beta: 2
+      lowercase: false
+      whitespace: false
+      eps_smoothing: false
+  status: completed_for_local_predictions_outside_notebook
+
+pending:
+  - Complete the manual analysis of 100 test outputs.

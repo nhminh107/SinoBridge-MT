@@ -1,0 +1,141 @@
+% !TEX program = pdflatex
+\documentclass[12pt,a4paper,oneside]{report}
+
+% Template báo cáo đồ án -- biên dịch bằng pdfLaTeX.
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{lmodern}
+
+\usepackage{graphicx}
+\graphicspath{{images/}}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage[protrusion=false]{microtype}
+\usepackage{indentfirst}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+% ---------- Thông tin báo cáo (chỉnh tại đây) ----------
+\newcommand{\UniversityName}{ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH}
+\newcommand{\SchoolName}{TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN}
+\newcommand{\FacultyName}{KHOA CÔNG NGHỆ THÔNG TIN}
+% Ví dụ đổi thành: \newcommand{\ReportType}{BÁO CÁO BÀI TẬP}
+\newcommand{\ReportType}{BÁO CÁO ĐỒ ÁN}
+\newcommand{\CourseName}{Nhập môn Xử Lý Ngôn Ngữ Tự Nhiên}
+\newcommand{\ReportTitle}{Báo cáo Đề tài SN08}
+\newcommand{\InstructorName}{%
+  GS TS Đinh Điền\newline
+  TS Nguyễn Hồng Bửu Long\newline
+  NCS Lương An Vinh}
+\newcommand{\StudentInfo}{%
+  Ngô Hoàng Minh - 24120381\newline
+  Đỗ Ngọc Hải - 24120300\newline
+  Ngô Văn An - 2312xxxx}
+\newcommand{\ClassName}{CQ2024/22}
+\newcommand{\AcademicYear}{2026 -- 2027}
+\newcommand{\ReportPlace}{TP. Hồ Chí Minh}
+\newcommand{\ReportDate}{tháng 12 năm 2026}
+
+% ---------- Màu sắc và định dạng chung ----------
+\definecolor{HCMUSBlue}{HTML}{005A9C}
+\definecolor{HCMUSDark}{HTML}{17324D}
+\definecolor{SoftGray}{HTML}{F3F5F7}
+\definecolor{NoteGold}{HTML}{B7791F}
+\definecolor{FormulaGreen}{HTML}{287D5A}
+
+\pdfstringdefDisableCommands{\def\newline{, }}
+\hypersetup{
+  unicode=true,
+  colorlinks=true,
+  linkcolor=HCMUSBlue,
+  citecolor=FormulaGreen,
+  urlcolor=HCMUSBlue,
+  pdftitle={\ReportTitle},
+  pdfauthor={\StudentInfo}
+}
+
+\setstretch{1.35}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0.25em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\titleformat{\chapter}[hang]
+  {\normalfont\bfseries\Large\color{HCMUSDark}}
+  {\thechapter.}{0.6em}{}
+\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
+\titleformat{\section}
+  {\normalfont\bfseries\large\color{HCMUSBlue}}
+  {\thesection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{HCMUSDark}\ReportType}
+\fancyhead[R]{\small\sffamily\bfseries\color{HCMUSDark}\CourseName}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.7pt}
+\renewcommand{\headrule}{%
+  \hbox to\headwidth{\color{HCMUSBlue}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\headheight}{25pt}
+
+% Giữ cùng header ở trang đầu mỗi chương (report mặc định dùng kiểu plain).
+\fancypagestyle{reportplain}{
+  \fancyhf{}
+  \fancyhead[L]{\small\sffamily\bfseries\color{HCMUSDark}\ReportType}
+  \fancyhead[R]{\small\sffamily\bfseries\color{HCMUSDark}\CourseName}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.7pt}
+  \renewcommand{\headrule}{%
+    \hbox to\headwidth{\color{HCMUSBlue}\leaders\hrule height \headrulewidth\hfill}}
+}
+\makeatletter
+\let\ps@plain\ps@reportplain
+\makeatother
+
+% Phần đầu tài liệu: không hiện header và đường kẻ, chỉ giữ số trang.
+\fancypagestyle{frontmatter}{
+  \fancyhf{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\input{boxes/boxes}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\input{section/cover}
+
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\pagestyle{frontmatter}
+\makeatletter
+\let\ps@plain\ps@frontmatter
+\makeatother
+\input{section/preface}
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Mục lục}
+% \tableofcontents mặc định gọi style `plain`; ánh xạ tạm sang frontmatter
+% để cả mục lục nhiều trang cũng không xuất hiện header.
+\tableofcontents
+
+\cleardoublepage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+\makeatletter
+\let\ps@plain\ps@reportplain
+\makeatother
+\input{section/main-content}
+
+\end{document}
