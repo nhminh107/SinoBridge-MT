@@ -1,0 +1,69 @@
+{
+  "experiment_id": "e2_llm",
+  "run_id": "qwen3_8b_qlora_01",
+  "split": "test",
+  "sample_count": 510,
+  "blank_predictions": 0,
+  "model_name": "Qwen/Qwen3-8B",
+  "checkpoint": "checkpoint/e2_llm/qwen3_8b_qlora_01/adapter",
+  "predictions": {
+    "path": "predictions/e2_llm/qwen3_8b_qlora_01/test.jsonl",
+    "sha256": "b7e5aaed72d72cd2ad516d6d9523ba414baa1a75471c4dec8f3d0a984429f7b1"
+  },
+  "original_files": {
+    "source": {
+      "name": "DVSKTT_manually_aligned_sent_cleaned_gold_eval.20240829.no_punct.test.cn",
+      "sha256": "79e2a7b8bc5c808f4fb14775ba7fecb5215c8827e5c6a23d6553ac64e02f9052",
+      "lines": 510
+    },
+    "reference": {
+      "name": "DVSKTT_manually_aligned_sent_cleaned_gold_eval.20240829.no_punct.test.vi",
+      "sha256": "26fd46122eabfd9ed93dcdee77b40315bad2682da57a7cfaf30675227fe36548",
+      "lines": 510
+    }
+  },
+  "protocol": {
+    "normalization": "none",
+    "sacrebleu_version": "2.6.0",
+    "bleu": {
+      "configuration": {
+        "tokenize": "none",
+        "lowercase": false,
+        "smooth_method": "exp",
+        "effective_order": false,
+        "max_ngram_order": 4
+      },
+      "signature": "nrefs:1|case:mixed|eff:no|tok:none|smooth:exp|version:2.6.0"
+    },
+    "moses": {
+      "implementation": "sacremoses.MosesTokenizer",
+      "version": "0.1.1",
+      "lang": "vi",
+      "configuration": {
+        "aggressive_dash_splits": false,
+        "escape": false,
+        "return_str": true
+      }
+    },
+    "chrfpp": {
+      "configuration": {
+        "char_order": 6,
+        "word_order": 2,
+        "beta": 2,
+        "lowercase": false,
+        "whitespace": false,
+        "eps_smoothing": false
+      },
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0"
+    }
+  },
+  "scores": {
+    "sacrebleu": 42.03236240805558,
+    "chrfpp": 59.45379651878764
+  },
+  "paths_relative_to": "project_root",
+  "prediction_export": {
+    "raw_sha256": "270bc408561fe548030c6595c84513b2d2bc31399ce56ff71e7bd81b3a79c7a9",
+    "line_breaks_to_spaces": []
+  }
+}

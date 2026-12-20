@@ -1,0 +1,50 @@
+{
+  "configuration": {
+    "experiment_id": "e2_llm",
+    "run_id": "qwen3_8b_zero_shot_01",
+    "model": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "seed": 42,
+    "prompt": "Dịch câu Hán cổ sau sang tiếng Việt. Chỉ trả về bản dịch.",
+    "dataset": {
+      "repo": "SinoBridge/sn08-data",
+      "revision": "24cba0747463a7a47f7ce3e1a0a6314a5a8e1e8f",
+      "version": "v1"
+    },
+    "splits": {
+      "test": "test.cn"
+    },
+    "decoding": {
+      "max_new_tokens": 256,
+      "do_sample": false
+    }
+  },
+  "mode": "zero-shot",
+  "adapter": null,
+  "checkpoint": "Qwen/Qwen3-8B@b968826d9c46dd6066d109eabc6255188de91218",
+  "batch_size": 16,
+  "enable_thinking": false,
+  "input_sha256": "03d2302b8a03a6eb79aa31d98bb2132496b8af7d19f4d05123e6b8eeab6d85a5",
+  "test_count": 510,
+  "generation_seconds": 355.232858554,
+  "gpu": "Tesla T4",
+  "quantization": "NF4 double quant",
+  "compute_dtype": "torch.float16",
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.56.2",
+    "bitsandbytes": "0.51.0",
+    "accelerate": "1.10.1"
+  },
+  "predictions_sha256": "86d87d75e37e5e24a296ac149a38b5163c8897955a2f1c6d217b8b020f7bbb1c",
+  "empty": 0,
+  "multiline": 1,
+  "scoring_export": {
+    "source_sha256": "86d87d75e37e5e24a296ac149a38b5163c8897955a2f1c6d217b8b020f7bbb1c",
+    "scored_sha256": "88be42de7b3eb74e200646980188bf9d5d291520cea95d9985395cfb04f72b5f",
+    "reference": "verified SN08 v1 test.vi",
+    "line_breaks_to_spaces": [
+      "test_000228"
+    ]
+  }
+}

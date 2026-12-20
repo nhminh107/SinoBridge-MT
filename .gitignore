@@ -239,7 +239,37 @@ __pycache__/
 
 # Private corpus copies, derived data, and generated experiment artifacts
 data/**
-predictions/**/*.jsonl
+artifacts/**
+!artifacts/**/
+!artifacts/README.md
+!artifacts/**/.gitkeep
+predictions/**
+!predictions/**/
+!predictions/README.md
+!predictions/**/.gitkeep
+metrics/e2_llm/**
+!metrics/e2_llm/**/
+!metrics/e2_llm/.gitkeep
+!metrics/e2_llm/*/test.json
+!metrics/e2_llm/sn08_v1_llm_comparison.csv
+checkpoint/e2_llm/*
+!checkpoint/e2_llm/.gitkeep
+!checkpoint/e2_llm/README.md
+logs/**
+!logs/**/
+!logs/**/.gitkeep
+!logs/e2_llm/*/run.json
+!logs/e2_llm/*/trainer_state.json
+!logs/e2_llm/*/loss.png
+error_analysis/annotations/**
+error_analysis/samples.jsonl
+error_analysis/annotations_*.jsonl
+error_analysis/annotations_*.csv
+!error_analysis/annotations/**/
+!error_analysis/annotations/**/.gitkeep
+error_analysis/summaries/**
+!error_analysis/summaries/**/
+!error_analysis/summaries/**/.gitkeep
 
 # Model weights accidentally saved outside checkpoint/
 *.pt

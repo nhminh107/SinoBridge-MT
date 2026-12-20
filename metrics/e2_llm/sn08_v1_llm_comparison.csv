@@ -1,0 +1,5 @@
+experiment_id,run_id,split,sample_count,blank_predictions,model_name,checkpoint,sacrebleu,chrfpp
+e2_llm,qwen3_8b_zero_shot_01,test,510,0,Qwen/Qwen3-8B,Qwen/Qwen3-8B@b968826d9c46dd6066d109eabc6255188de91218,5.5964,28.2903
+e2_llm,gemma2_9b_it_zero_shot_01,test,510,0,unsloth/gemma-2-9b-it-bnb-4bit,unsloth/gemma-2-9b-it-bnb-4bit@27b027bcbb6b1861b02551d5c699d5d07f29610a,5.3731,29.0810
+e2_llm,llama31_8b_instruct_zero_shot_01,test,510,0,unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit,unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit@f15c379fb32bb402fa06a7ae9aecb1febf4b79ec,3.3027,24.3016
+e2_llm,qwen3_8b_qlora_01,test,510,0,Qwen/Qwen3-8B,checkpoint/e2_llm/qwen3_8b_qlora_01/adapter,42.0324,59.4538

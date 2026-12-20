@@ -8,6 +8,17 @@
 | `knowledge_v2/` | Tích hợp E3 theo code/config chính thức được cấp |
 | `evaluation/` | Xuất predictions, tính metrics và tổng hợp error analysis dùng chung |
 
+[Fine-tuning E2](llm_finetuning.ipynb) dùng [cấu hình QLoRA](../configs/E2.yaml).
+[Benchmark zero-shot](llm_benchmark.ipynb) dùng [ba model nền](../configs/E2_zero_shot.yaml).
+Cả hai notebook kiểm tra dữ liệu v1, sinh từ câu nguồn rồi ghép tham chiếu
+và chấm bằng bộ đánh giá chung. Xem [cách chạy trên Kaggle hoặc Linux,
+khôi phục checkpoint và chấm lại trên CPU](../docs/E2.md).
+
+Công cụ gán nhãn chạy độc lập trên CPU. Xem
+[hướng dẫn chạy và xuất kết quả](error_analysis_tool/README.md).
+
+Đặt phần xử lý tái sử dụng ở đây; notebooks gọi lại code này.
+
 Các notebook của issue 3 là `data_analysis.ipynb`, `data_preprocessing.ipynb`
 và `evaluation.ipynb`. Chúng gọi lại mã trong `preprocessing/` và
 `evaluation/`. Xem cách chạy trong [DATASET.md](../DATASET.md).

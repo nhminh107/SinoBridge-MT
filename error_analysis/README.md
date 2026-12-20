@@ -20,8 +20,9 @@ Chỉ dùng `CORRECT` khi câu được đánh giá đúng; không ghép với n
 Phân biệt lỗi dịch, bỏ sót và thông tin tự thêm không có căn cứ từ nguồn.
 Thống kê riêng `ENTITY_ERROR` và `NUMBER_OR_TIME_ERROR` cho SN08.
 
-Đề xuất chọn một danh sách 100 `sample_id` dùng chung để đối chiếu E1/E2/E3,
-lưu seed và phương pháp chọn. Đặc tả chưa chốt 100 câu tính chung hay mỗi mô
-hình; xác nhận phạm vi annotation trước khi báo cáo.
+Theo issue #4, nhóm chọn cùng 100 `sample_id` cho E1 và E2, tổng cộng
+200 predictions, chia theo số bản dịch 67/67/66. Dùng
+[công cụ gán nhãn](../code/error_analysis_tool/README.md) để chọn mẫu có seed,
+lưu tiến độ và xuất tệp riêng cho từng mô hình.
 
 CSV mẫu chỉ có header; chưa có câu được chọn hoặc kết quả được gán nhãn.
