@@ -1,0 +1,22 @@
+{
+  "experiment_id": "e3_knowledge_v2",
+  "run_id": "baseline_2_v1",
+  "baseline_model": "transformer_iwslt_de_en",
+  "baseline_checkpoint": "https://drive.google.com/file/d/1TOV7AvER9sgU6EfAJwKXazxjArFi2v30/view",
+  "dataset_revision": "24cba0747463a7a47f7ce3e1a0a6314a5a8e1e8f",
+  "knowledge": {
+    "min_confidence": 0.8,
+    "min_support": 2,
+    "min_ratio": 0.35,
+    "max_target_words": 3
+  },
+  "decoding": {
+    "seed": 42,
+    "beam": 5,
+    "batch_size": 16,
+    "max_len_a": 0,
+    "max_len_b": 200,
+    "len_penalty": 1.0
+  },
+  "lambdas": [0, 0.025, 0.05, 0.1, 0.2, 0.4, 0.8]
+}

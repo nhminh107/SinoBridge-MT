@@ -1,0 +1,78 @@
+experiment_id: e3_knowledge_v2
+run_id: baseline_2_v1
+owner: ngochai06
+status: generation_and_evaluation_completed
+source_directory: code/E3/Baseline_2
+source_commit: 463adc818173e5083ddcddef09f04751c872dce4
+runtime_config: code/E3/Baseline_2/config.json
+dataset:
+  repo: SinoBridge/sn08-data
+  revision: 24cba0747463a7a47f7ce3e1a0a6314a5a8e1e8f
+  version: processed/v1
+  direction: cn-vi
+  counts:
+    train: 17622
+    dev: 510
+    test: 510
+  train_jsonl_sha256: d416bd12ae7eebbd61895569e92051aeea6f07079c76693673cca5174f17ec44
+environment:
+  platform: Kaggle
+  gpu: Tesla T4
+  python_requested: '3.10'
+  torch: 2.11.0+cu130
+  fairseq: 0.12.2
+  sentencepiece: 0.2.1
+  sacrebleu: 2.6.0
+  sacremoses: 0.1.1
+model_name: transformer_iwslt_de_en
+training:
+  initialization: e1_fairseq/baseline3
+  weights_frozen: true
+  additional_training: false
+  checkpoint: https://drive.google.com/file/d/1TOV7AvER9sgU6EfAJwKXazxjArFi2v30/view
+  input_sha256:
+    checkpoint_best.pt: 0a6367d28a1a40e755e8afe69ce28be35ef5763a63d0aaf4e631712dede39f29
+    dict.shared.txt: 6d87d8b5d92c9aa30a026e96ff5f6517ef10607ed250b922a47773ecbb88bbc4
+    spm.model: a620323d5351b716352e284762255014808d5e1e8a720c343d645ea8c5e71ae4
+decoding:
+  seed: 42
+  beam: 5
+  batch_size: 16
+  max_len_a: 0
+  max_len_b: 200
+  len_penalty: 1.0
+knowledge:
+  resource: https://drive.google.com/file/d/1PgfWiC2E2H8ex7n0FGZYSinqXEojX9Mw/view
+  sha256: 68dc862354581cd2559f771cfb881aa198addb6195aeb45cb756203bb91127d1
+  fit_split: train
+  min_confidence: 0.8
+  min_support: 2
+  min_ratio: 0.35
+  max_target_words: 3
+  cues_sha256: 56541c3995caf85c4935b8aa2a0dd5766a66cbfa2d051b47c07320b39362ea7a
+  single_character_cues: 2457
+  two_character_cues: 7948
+reranking:
+  score: fairseq_score + lambda * weighted_coverage
+  selection_split: dev
+  lambda_grid:
+  - 0
+  - 0.025
+  - 0.05
+  - 0.1
+  - 0.2
+  - 0.4
+  - 0.8
+  selection_order:
+  - max_sacrebleu
+  - max_chrfpp
+  - min_lambda
+  selected_lambda: 0.8
+  tie_break: first_in_fairseq_order
+evaluation:
+  script: code/evaluation/evaluate.py
+  split: test
+  baseline_metrics: metrics/e1_fairseq/baseline3_replay/test.json
+  test_metrics: metrics/e3_knowledge_v2/baseline_2_v1/test.json
+  selection_log: metrics/e3_knowledge_v2/baseline_2_v1/selection.json
+  comparison: metrics/e3_knowledge_v2/baseline_2_v1/comparison.csv

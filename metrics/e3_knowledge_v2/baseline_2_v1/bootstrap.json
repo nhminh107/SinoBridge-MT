@@ -1,0 +1,27 @@
+{
+  "method": "paired_percentile_bootstrap",
+  "unit": "test_sentence",
+  "delta": "baseline_2_v1 - baseline3_replay",
+  "sample_count": 510,
+  "resamples": 5000,
+  "rng": "numpy.random.default_rng",
+  "numpy_version": "2.5.5",
+  "seed": 42,
+  "confidence_level": 0.95,
+  "scores": {
+    "sacrebleu": {
+      "delta": 0.17915042508584378,
+      "interval": [
+        -0.1235496062597095,
+        0.470304373103388
+      ]
+    },
+    "chrfpp": {
+      "delta": 0.15526819290744243,
+      "interval": [
+        -0.05891112442522192,
+        0.36157367949975266
+      ]
+    }
+  }
+}

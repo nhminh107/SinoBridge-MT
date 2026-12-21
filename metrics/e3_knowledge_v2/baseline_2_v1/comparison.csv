@@ -1,0 +1,4 @@
+experiment_id,run_id,split,sample_count,blank_predictions,model_name,checkpoint,sacrebleu,chrfpp
+e1_fairseq,baseline3,test,510,0,transformer_iwslt_de_en,https://www.kaggle.com/code/nhminh107/fairseq-baseline3-notebook,36.1926,54.2585
+e1_fairseq,baseline3_replay,test,510,0,transformer_iwslt_de_en,https://drive.google.com/file/d/1TOV7AvER9sgU6EfAJwKXazxjArFi2v30/view,36.1926,54.2585
+e3_knowledge_v2,baseline_2_v1,test,510,0,transformer_iwslt_de_en,https://drive.google.com/file/d/1TOV7AvER9sgU6EfAJwKXazxjArFi2v30/view,36.3718,54.4138
