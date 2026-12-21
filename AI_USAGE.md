@@ -21,6 +21,7 @@ Ghi thêm từng lần dùng AI có ảnh hưởng đến code, dữ liệu ho�
 
 | Công việc | Nội dung AI hỗ trợ | Người phụ trách | Cách kiểm tra thực tế |
 | --- | --- | --- | --- |
+| [E3 Baseline_1](code/E3/Baseline_1/README.md) · Issue #9 | Codex hỗ trợ viết và kiểm thử mã hậu xử lý bằng Knowledge_v2, chuẩn bị notebook Kaggle và phân tích kết quả. | Ngô Gia An | Đối chiếu 510 dự đoán E1, kiểm tra lựa chọn trên dev và chấm V6 từ lần chạy Kaggle. V8 được chấm lại trên các ứng viên đã lưu. |
 | Issue #2 | Codex hỗ trợ triển khai công cụ gán nhãn HTML/CSS/JavaScript với SQLite, notebook QLoRA, cấu hình E2 và kiểm thử với dữ liệu tự tạo. | ngochai06 | Kiểm thử ghép ID, xuất CSV/JSONL, lưu và mở lại nhãn, đọc split và mask loss. Đã kiểm tra giao diện desktop và di động trên Edge. |
 | E2 trên SN08 v1 | Codex hỗ trợ cấu hình Kaggle, chạy QLoRA Qwen3-8B, sinh bản dịch và chạy zero-shot Qwen, Gemma, Llama. | ngochai06 | Đối chiếu revision, số cặp, log Trainer, dev loss và SHA-256 của adapter. Kiểm tra đầu vào zero-shot chỉ gồm ID và câu nguồn. |
 | Đánh giá E2 | Codex hỗ trợ chuẩn hóa notebook, viết mã ghép tham chiếu sau inference, chấm bằng bộ chấm chung và soạn [phân tích](docs/E2.md). | ngochai06 | Chấm lại 4 × 510 bản dịch thô đã lưu, kiểm tra JSONL theo byte, so điểm và tái lập hai bảng CSV. Kiểm thử CPU và kiểm tra cú pháp notebook. Chưa chạy lại phần GPU sau khi chuẩn hóa mã. |

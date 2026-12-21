@@ -1,0 +1,38 @@
+{
+  "beam": 5,
+  "batch_size": 24,
+  "sha256": {
+    "train.jsonl": "d416bd12ae7eebbd61895569e92051aeea6f07079c76693673cca5174f17ec44",
+    "dev.cn": "d9e2eb3a8668edfa8a0bb896dbeeb62e52f0ab6894fbddc3383ab22e21fcf285",
+    "dev.ids": "21406ba70eee20dcdda22d564a6e5ea36ef673fd83aba66934d948d1c873e414",
+    "test.cn": "798a50d5e3093cb7e06591701be07a1f62cd5c05e3e6fb729ed7b9ade239a7f0",
+    "test.ids": "4148a0dbf54bfc7b32c207fd69325d3b92a11790baf27b078959990a19461629",
+    "checkpoint_best.pt": "0a6367d28a1a40e755e8afe69ce28be35ef5763a63d0aaf4e631712dede39f29",
+    "dict.shared.txt": "6d87d8b5d92c9aa30a026e96ff5f6517ef10607ed250b922a47773ecbb88bbc4",
+    "spm.model": "a620323d5351b716352e284762255014808d5e1e8a720c343d645ea8c5e71ae4",
+    "knowledge.json": "68dc862354581cd2559f771cfb881aa198addb6195aeb45cb756203bb91127d1",
+    "dev.json": "7d3c9e1763603f868c137d1d7aa100aac90f3652d7555d46038d68cc5be8aef3",
+    "test.json": "07def5270e941d64a4ed961535e6c601abf092fc60217a33af1f836256fbb1c3"
+  },
+  "thresholds": [
+    0.3,
+    0.5,
+    0.75,
+    0.9
+  ],
+  "anchors": [
+    1,
+    2
+  ],
+  "checkpoint": "https://drive.google.com/file/d/1TOV7AvER9sgU6EfAJwKXazxjArFi2v30/view",
+  "modes": [
+    "plain",
+    "repeat",
+    "pair"
+  ],
+  "locked_policy": {
+    "mode": "pair",
+    "threshold": 0.3,
+    "anchors": 1
+  }
+}

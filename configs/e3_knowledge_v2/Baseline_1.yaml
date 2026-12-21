@@ -1,0 +1,92 @@
+experiment_id: e3_knowledge_v2
+run_id: Baseline_1
+model_name: transformer_iwslt_de_en
+status: generation_and_evaluation_completed
+source_notebook: code/E3/Baseline_1/E3_Baseline_1.ipynb
+# Hash of the bundled notebook with the private export step.
+source_notebook_sha256: 913317c0976f95db018434793949a6773c98f04f83ffe290bffc298a1ff8e5aa
+generation:
+  platform: Kaggle
+  version: https://www.kaggle.com/code/nggiaan/sn08-e3-baseline-1-gia-an?scriptVersionId=384841953
+  original_run_id: baseline_1_v6
+  original_predictions_sha256: 21e78b37b166b3ec34091f5559d261b1cb31b7b6a00f3aaf65a6cc6dd9c2b0d0
+  dev_lock_sha256: c05ba76282afccefc7094980f94930d113476b7639725ec912e768c07d9bb873
+  runtime_config: code/E3/Baseline_1/config.json
+
+dataset:
+  name: SinoBridge/sn08-data
+  revision: 24cba0747463a7a47f7ce3e1a0a6314a5a8e1e8f
+  direction: cn-vi
+  source: configs/data.json
+  version: processed_v1
+  split_counts: {train: 17622, dev: 510, test: 510}
+
+environment_configuration:
+  fairseq_python_version: "3.10.22"
+  pip_version: "24.0"
+  numpy_version: "1.26.4"
+  torch_version: "2.5.1"
+  torchaudio_version: "2.5.1"
+  fairseq_version: "0.12.2"
+  sentencepiece_version: "0.2.3"
+  sacrebleu_version: "2.6.0"
+  sacremoses_version: "0.1.1"
+  gpu_model: Tesla T4
+  fairseq_compatibility_patch: disable_fused_encoder_fastpath
+
+training:
+  initialization: pretrained_e1_checkpoint
+  training_configuration: https://github.com/nhminh107/SinoBridge-MT/blob/7bcd05135a2752cc6120a0acf58d2e1c0ed40007/configs/e1_fairseq/baseline3.yaml
+  weights_frozen: true
+  selected_checkpoint: checkpoint_best.pt
+  checkpoint_download_link: https://drive.google.com/drive/folders/1tv4tzNseeDAyUAYwmmoE508fkzuxfbBD
+  checkpoint_sha256: 0a6367d28a1a40e755e8afe69ce28be35ef5763a63d0aaf4e631712dede39f29
+  tokenizer: spm.model
+  dictionary: dict.shared.txt
+
+knowledge_configuration:
+  resource: knowledge.json
+  sha256: 68dc862354581cd2559f771cfb881aa198addb6195aeb45cb756203bb91127d1
+  fields: [pronunciation_lookup.pronunciations]
+  fit_split: train
+  method: top1_post_editing_with_fairseq_rescoring
+  phrase_lengths: [2, 3, 4]
+  parameter_selection_split: dev
+  variant: v6
+  maximum_original_token_probability: 0.25
+  maximum_mean_token_loss_increase: 0.15
+  support_for_bonus: 2
+  ratio_bonus_weight: 0.05
+  max_edits_per_sentence: 1
+
+decoding:
+  notebook_configuration: {split: test, beam: 5, batch_size: 24, seed: 42}
+  detokenization: sentencepiece_decode
+  generated_sentences: 510
+  changed_vs_e1: 55
+
+evaluation:
+  split: test
+  expected_pairs: 510
+  evaluated_pairs: 510
+  blank_predictions: 0
+  metrics_path: metrics/e3_knowledge_v2/Baseline_1/test.json
+  predictions_path: predictions/e3_knowledge_v2/Baseline_1/test.jsonl
+  predictions_sha256: ebef3070afc9633c321913e2baa879f59c9139789724ea48d8aaa7c25c9572b6
+  prediction_order: original_test_line_order
+  scorer: code/evaluation/evaluate.py
+  normalization: none
+  moses_tokenizer_configuration: {lang: vi, aggressive_dash_splits: false, escape: false, return_str: true}
+  sacrebleu:
+    library_version_used_for_scoring: "2.6.0"
+    configuration: {tokenize: none, lowercase: false, smooth_method: exp, effective_order: false, max_ngram_order: 4}
+  chrfpp:
+    library_version_used_for_scoring: "2.6.0"
+    configuration: {char_order: 6, word_order: 2, beta: 2, lowercase: false, whitespace: false, eps_smoothing: false}
+
+manual_review:
+  file: review.csv
+  selection: first_100_in_original_test_order
+  labels: [ENTITY_ERROR, NUMBER_OR_TIME_ERROR]
+  status: pending
+  sharing: restricted
