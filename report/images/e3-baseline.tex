@@ -1,0 +1,75 @@
+\begin{tikzpicture}[
+  x=1cm, y=0.94cm,
+  >=stealth,
+  font=\sffamily\scriptsize\linespread{1}\selectfont,
+  input/.style={
+    draw=HCMUSDark, fill=HCMUSDark!6, text=HCMUSDark,
+    rounded corners=3pt, thick, align=center,
+    minimum width=2.0cm, minimum height=0.85cm, inner sep=3pt
+  },
+  model/.style={
+    draw=HCMUSBlue, fill=HCMUSBlue!10, text=HCMUSDark,
+    rounded corners=4pt, very thick, align=center,
+    minimum width=2.1cm, minimum height=2.0cm, inner sep=4pt
+  },
+  module/.style={
+    draw=HCMUSBlue, fill=HCMUSBlue!6, text=HCMUSDark,
+    rounded corners=3pt, thick, align=center,
+    minimum width=2.5cm, minimum height=1.15cm, inner sep=3pt
+  },
+  knnbox/.style={
+    draw=FormulaGreen, fill=FormulaGreen!10, text=HCMUSDark,
+    rounded corners=3pt, thick, align=center,
+    minimum width=1.9cm, minimum height=1.25cm, inner sep=3pt
+  },
+  mixnode/.style={
+    draw=FormulaGreen, fill=FormulaGreen!15, text=HCMUSDark,
+    circle, very thick, align=center,
+    minimum size=0.95cm, inner sep=1pt
+  },
+  outbox/.style={
+    draw=HCMUSDark, fill=HCMUSBlue!15, text=HCMUSDark,
+    rounded corners=3pt, very thick, align=center,
+    minimum width=1.8cm, minimum height=1.0cm, inner sep=3pt
+  },
+  flow/.style={->, thick, draw=HCMUSDark},
+  mflow/.style={->, thick, draw=FormulaGreen},
+  lbl/.style={font=\sffamily\scriptsize, text=HCMUSDark, align=center}
+]
+
+  \node[input] (src) at (1.1, 4.4) {\textbf{Câu nguồn}};
+  \node[input] (pfx) at (1.1, 2.6) {\textbf{Tiền tố dịch}};
+
+  \node[model] (b3) at (3.7, 3.5) {\textbf{Fairseq B3}\\[2pt](đóng băng)};
+
+  \node[module] (faiss) at (7.5, 3.5) {\textbf{FAISS Top-4}\\[1pt]Kho ngữ cảnh};
+  \node[module] (kv2) at (7.5, 1.3) {\textbf{Knowledge V2}\\[1pt]Cách đọc và nghĩa};
+
+  \node[knnbox] (knn) at (10.35, 2.4) {\textbf{kNN có}\\\textbf{trọng số}};
+
+  \node[mixnode] (mix) at (12.25, 3.8) {\textbf{Trộn}};
+
+  \node[outbox] (beam) at (14.1, 3.8) {\textbf{Beam search}\\{Độ rộng 5}};
+
+  \draw[flow] (src.east) -- (2.38, 4.4) -- (2.38, 3.95) -- (2.65, 3.95);
+  \draw[flow] (pfx.east) -- (2.38, 2.6) -- (2.38, 3.05) -- (2.65, 3.05);
+
+  \draw[flow, draw=HCMUSBlue] (b3.north) -- (3.7, 5.65) -- (12.25, 5.65) -- (mix.north);
+  \node[lbl, text=HCMUSBlue] at (8.0, 5.95) {\textbf{Xác suất từ B3} ($P_{\mathrm{B3}}$)};
+  \node[lbl, text=HCMUSBlue, anchor=west] at (12.35, 4.95) {\textbf{80\%}};
+
+  \draw[flow] (b3.east) -- (faiss.west);
+  \node[lbl] at (5.49, 4.12) {Vector\\giải mã};
+
+  \draw[flow] (b3.south) -- (3.7, 1.3) -- (kv2.west);
+  \node[lbl] at (4.85, 1.65) {Chú ý chéo};
+
+  \draw[mflow] (faiss.east) -- (9.08, 3.5) -- (9.08, 2.75) -- (9.4, 2.75);
+  \draw[mflow] (kv2.east) -- (9.08, 1.3) -- (9.08, 2.05) -- (9.4, 2.05);
+
+  \draw[mflow] (knn.east) -- (12.25, 2.4) -- (mix.south);
+  \node[lbl, text=FormulaGreen, anchor=west] at (12.35, 2.8) {\textbf{20\%} ($P_{\mathrm{kNN}}$)};
+
+  \draw[flow] (mix.east) -- (beam.west);
+
+\end{tikzpicture}

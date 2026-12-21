@@ -1,22 +1,59 @@
 \chapter{Giới thiệu}
 
-\section{Bối cảnh đề tài}
-Đề tài SN08 tập trung vào bài toán dịch tự động văn bản lịch sử từ chữ Hán
-sang tiếng Việt. Trong sử liệu, một sai sót khi dịch tên người, chức tước
-hay niên hiệu có thể khiến người đọc hiểu sai ai đã tham gia một sự kiện
-hoặc sự kiện đó diễn ra vào thời điểm nào.
+Đề tài SN08 nghiên cứu bài toán dịch \textit{Đại Việt sử ký toàn thư} từ
+Hán cổ sang tiếng Việt. Trong sử liệu, chỉ cần dịch sai một chức tước
+hay niên hiệu, người đọc có thể nhầm người tham gia sự kiện hoặc thời điểm
+sự kiện diễn ra.
 
-\section{Mục tiêu}
-Nhóm so sánh mô hình dịch máy xây dựng bằng Fairseq (E1) với mô hình
-ngôn ngữ lớn được tinh chỉnh cho văn bản lịch sử (E2). Trong thí nghiệm
-E3, nhóm kiểm tra liệu việc tra cứu các ví dụ từ tập huấn luyện và
-\texttt{knowledge\_v2} trong quá trình dịch có giúp mô hình E1 chọn từ
-phù hợp hơn với ngữ cảnh hay không.
+Nhóm so sánh mô hình dịch Fairseq (E1) với Qwen3-8B được tinh chỉnh trên
+ngữ liệu lịch sử (E2). Ở E3, nhóm kiểm tra liệu việc tra cứu các ví dụ
+dịch và tri thức Hán--Việt từ Knowledge V2 có giúp E1 chọn từ phù hợp
+hơn với ngữ cảnh hay không. Cả ba hệ thống được đánh giá trên cùng
+510 câu kiểm thử bằng SacreBLEU và chrF++.
 
-\section{Phạm vi}
-Đồ án sử dụng ngữ liệu song ngữ Hán--Việt của bộ \textit{Đại Việt sử ký toàn thư}.
-Nhóm giữ nguyên cách chia dữ liệu được cung cấp và đánh giá cả ba thí nghiệm
-trên cùng tập kiểm thử bằng SacreBLEU, chrF++ và phân tích lỗi thủ công.
+% Chỉ chương dữ liệu nối tiếp phần giới thiệu trên cùng trang.
+\begingroup
+  \let\clearpage\relax
+  \titlespacing*{\chapter}{0pt}{1.2em}{0.6em}
+  \chapter{Xử lý dữ liệu}
+\endgroup
+
+Nhóm ghép từng dòng chữ Hán với dòng tiếng Việt cùng số thứ tự và dùng
+tên tập cùng số dòng gốc làm mã mẫu. Trước khi tách token, nhóm đo độ
+dài câu bằng số ký tự khác khoảng trắng ở phía chữ Hán và số đơn vị
+cách nhau bằng khoảng trắng ở phía tiếng Việt.
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Số cặp câu trước và sau xử lý cùng độ dài trung vị trên dữ liệu gốc.}
+  \begin{tabular*}{0.96\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{\textbf{Số cặp câu}} &
+      \multicolumn{2}{c}{\textbf{Độ dài trung vị}} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    \textbf{Tập} & Ban đầu & Sau xử lý & Ký tự Hán & Tiếng Việt (âm tiết) \\
+    \midrule
+    Huấn luyện & 19.218 & 17.622 & 15 & 17 \\
+    Phát triển & 510 & 510 & 14,5 & 17 \\
+    Kiểm thử & 510 & 510 & 14,5 & 17 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\textbf{Làm sạch dữ liệu.} Nhóm chuẩn hóa Unicode về NFC và thu gọn khoảng
+trắng trên tập huấn luyện. Với các cặp trùng cả hai phía, nhóm giữ lần
+xuất hiện đầu tiên và loại 1.596 bản sao (8,3\%). Sau khi chuẩn hóa để
+đối chiếu, không có câu nguồn hay câu đích nào trùng hoàn toàn giữa các tập.
+
+\textbf{Kiểm tra chất lượng.} Nhóm đánh dấu 660 cặp có độ dài hai phía
+chênh lệch bất thường, có nhiều bản dịch cho cùng câu nguồn hoặc chứa ký tự
+thay thế Unicode. Nhóm giữ các cặp này trong \texttt{processed\_v1} vì
+từng dấu hiệu trên chưa đủ để kết luận hai câu bị ghép sai.
+
+\textbf{Chuẩn bị đầu vào.} E1 học bộ tách token trên 17.622 cặp huấn luyện.
+E2 dùng các cặp này để tạo mẫu chỉ dẫn và câu trả lời. E3 dùng lại bộ tách
+token của B3 và chỉ xây kho FAISS từ tập huấn luyện. Nhóm giữ nguyên nội
+dung và thứ tự câu của tập phát triển và tập kiểm thử.
 
 \chapter{Baseline E1}
 
@@ -124,6 +161,136 @@ Qwen3-8B sau tinh chỉnh vượt B3 của E1 lần lượt 5,84 điểm SacreBL
 5,20 điểm chrF++. Nhóm chọn checkpoint ở bước 4.406 vì có loss thấp nhất
 trên tập phát triển. Bộ trọng số LoRA và tokenizer được lưu tại
 \href{https://www.kaggle.com/code/chuhai20/sinobridge-e2-qlora-v1-smoke?scriptVersionId=381555563}{Kaggle Output v7}.
+
+\chapter{E3: Fairseq Baseline + Knowledge V2}
+
+\section{Mục tiêu}
+E3 kiểm tra xem các ví dụ trong tập huấn luyện cùng cách đọc và nghĩa của
+chữ Hán có giúp B3 chọn từ sát với bản dịch tham chiếu hơn hay không.
+Nhóm giữ nguyên trọng số của checkpoint B3 ở E1, dùng lại SentencePiece BPE
+và từ điển chung. Điểm thay đổi nằm ở cách tính xác suất của token tiếp theo
+trong quá trình giải mã.
+
+\section{Tra cứu ngữ cảnh và tri thức Hán--Việt}
+\begin{figure}[htbp]
+  \centering
+  \input{images/e3-baseline}
+  \caption{Cách E3 chọn token tiếp theo cho mỗi giả thuyết trong beam search.}
+  \label{fig:e3-baseline}
+\end{figure}
+
+\textbf{Xây kho ngữ cảnh.} Nhóm đưa 17.622 cặp câu huấn luyện qua B3.
+Ở mỗi bước, bộ giải mã nhận phần đầu của bản dịch chuẩn
+(\textit{teacher forcing}). Nhóm lưu vector ngay trước lớp chiếu ra từ vựng
+làm khóa và ID của token đích kế tiếp làm giá trị. Sau khi bỏ các vị trí
+đệm và giữ token kết thúc câu, kho có 385.904 vector.
+
+\textbf{Tìm ví dụ tương tự.} Khi dịch, bộ giải mã dùng câu nguồn và phần
+câu tiếng Việt đã sinh để tạo vector truy vấn. Nhóm chuẩn hóa cả khóa và
+truy vấn theo chuẩn $L_2$ để chỉ mục \texttt{IndexFlatIP} của FAISS tìm
+bốn ngữ cảnh có độ tương đồng cosine cao nhất. Mỗi ngữ cảnh đề xuất
+token từng xuất hiện ở vị trí tiếp theo trong bản dịch chuẩn.
+
+\textbf{Tra Knowledge V2.} Nhóm lấy trung bình trọng số chú ý chéo
+(\textit{cross-attention}) của các đầu chú ý ở lớp giải mã cuối, loại các
+token đặc biệt rồi chọn token nguồn có trọng số cao nhất. Với từng chữ Hán
+trong token này, nhóm tra cách đọc và nghĩa ngắn trong \texttt{knowledge.json},
+sau đó mã hóa các ứng viên bằng SentencePiece.
+
+\clearpage
+\section{Tính xác suất khi giải mã}
+Với ứng viên gồm một token, E3 tăng trọng số cho các láng giềng có cùng
+ID với token đó. Với ứng viên gồm nhiều token, E3 kiểm tra xem phần cuối
+của bản dịch đã sinh có khớp với phần đầu ứng viên hay không. Nếu khớp,
+token tiếp theo của ứng viên được ưu tiên. Quy tắc này chỉ tác động đến
+các token có mặt trong bốn láng giềng.
+
+Gọi $s_i$ là độ tương đồng cosine của láng giềng thứ $i$, $v_i$ là ID
+token đích và $m_i$ bằng 1 nếu token khớp theo quy tắc trên, bằng 0 nếu
+không khớp. Nhóm cộng trọng số của các láng giềng cùng đề xuất token $w$
+rồi chuẩn hóa để thu được phân phối $P_{\mathrm{kNN}}$.
+\[
+  a_i = \exp(s_i/T)(1+\beta m_i), \qquad
+  P_{\mathrm{kNN}}(w) =
+  \frac{\sum_{i:v_i=w} a_i}{\sum_{i=1}^{4} a_i}.
+\]
+Dựa trên 510 câu phát triển, nhóm chọn $T=0{,}05$ và $\beta=1$. Mỗi láng giềng
+khớp được nhân đôi trọng số trước khi chuẩn hóa. Nếu không có láng giềng
+nào khớp, chỉ độ tương đồng quyết định trọng số. Nhóm dùng beam search
+với độ rộng 5 và phân phối xác suất
+\[
+  P_{\mathrm{E3}}(w) = 0{,}8\,P_{\mathrm{B3}}(w) + 0{,}2\,P_{\mathrm{kNN}}(w).
+\]
+
+\section{Kết quả trên tập kiểm thử}
+\begin{table}[htbp]
+  \centering\small
+  \caption{So sánh E1 và E3 trên cùng 510 câu với cùng checkpoint B3.}
+  \begin{tabular*}{0.95\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+    \toprule
+    \textbf{Cấu hình} & \textbf{SacreBLEU} & \textbf{chrF++} & \textbf{Câu khớp hoàn toàn} \\
+    \midrule
+    E1 (B3) & 36,1926 & 54,2585 & 48 \\
+    E3 (B3 + kNN + Knowledge V2) & 36,5208 & 54,2640 & 51 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+E3 dịch đủ 510 câu, trong đó 311 câu có bản dịch khác E1. Ở câu 72, E1 dịch
+“mùa xuân \textit{xây} đài động linh”, còn E3 dùng từ \textit{đắp}
+đúng như bản tham chiếu. Ở câu 185, E1 đã khớp toàn bộ câu tham chiếu,
+nhưng E3 lại thêm từ \textit{điều} vào cụm “đắp đê ở phường cơ xá”,
+tạo thành “đắp đê điều ở phường cơ xá”.
+
+So với E1, E3 tăng 0,3282 điểm SacreBLEU và 0,0055 điểm chrF++.
+Mức chênh lệch này phản ánh tác động chung của tra cứu kNN và Knowledge V2.
+Để xác định đóng góp riêng của Knowledge V2, cần so sánh thêm với cấu hình
+chỉ dùng kNN. Nhóm chưa hoàn tất phân tích lỗi thủ công trên 100 câu.
+
+\chapter{Đánh giá}
+
+\section{Quy trình chấm điểm}
+Bộ chấm kiểm tra mã mẫu bị thiếu hoặc lặp, đối chiếu câu nguồn và bản
+tham chiếu với dữ liệu gốc rồi sắp bản dịch theo thứ tự ban đầu.
+Cả ba cấu hình dưới đây đều dịch đủ 510 câu, mỗi câu có một bản tham chiếu.
+
+\textbf{SacreBLEU} đo độ trùng khớp của các chuỗi từ một đến bốn token và
+phạt bản dịch quá ngắn. Nhóm tách token của bản dịch và câu tham chiếu
+bằng Moses tiếng Việt (\texttt{sacremoses} 0.1.1), rồi chấm bằng SacreBLEU
+2.6.0 với \texttt{tokenize=none}.
+
+\textbf{chrF++} đo độ chính xác và độ bao phủ trên văn bản trước khi tách
+bằng Moses, xét chuỗi dài đến sáu ký tự hoặc hai từ. Nhóm dùng $\beta=2$
+để ưu tiên độ bao phủ. Cả hai chỉ số đều phân biệt chữ hoa và chữ thường.
+
+\section{So sánh các hệ thống}
+\begin{table}[htbp]
+  \centering\small
+  \caption{Kết quả của cấu hình tốt nhất trong từng thí nghiệm trên tập kiểm thử.}
+  \begin{tabular*}{0.96\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+    \toprule
+    \textbf{Thí nghiệm} & \textbf{Cấu hình} & \textbf{SacreBLEU} & \textbf{chrF++} \\
+    \midrule
+    E1 & Fairseq B3 & 36,1926 & 54,2585 \\
+    E2 & Qwen3-8B tinh chỉnh bằng QLoRA & \textbf{42,0324} & \textbf{59,4538} \\
+    E3 & Fairseq B3 + kNN + Knowledge V2 & 36,5208 & 54,2640 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+Qwen3-8B sau tinh chỉnh dẫn đầu, hơn E3 khoảng 5,51 điểm SacreBLEU và
+5,19 điểm chrF++. So với chính Qwen3-8B ở chế độ zero-shot, mức tăng
+là 36,44 điểm SacreBLEU.
+
+\section{Đối chiếu bản dịch theo từng câu}
+Khi tính chrF++ riêng cho từng câu, E3 đạt điểm cao hơn E1 ở 166 câu,
+thấp hơn ở 143 câu và bằng nhau ở 201 câu. Trong 201 câu bằng điểm,
+199 câu có bản dịch giống hệt nhau. Điểm toàn tập được tính từ số lần
+khớp của các chuỗi trên cả tập, không phải trung bình điểm từng câu.
+
+Một bản dịch có thể khớp gần hết câu tham chiếu nhưng vẫn sai tên người
+hoặc niên hiệu. Nhóm chưa hoàn tất gán nhãn 100 câu nên chưa thể kết luận
+hệ thống nào ít mắc lỗi thực thể, số liệu hoặc thời gian hơn.
 
 \chapter{Kết luận và hướng phát triển}
 
