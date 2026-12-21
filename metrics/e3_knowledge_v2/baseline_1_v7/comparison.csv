@@ -1,6 +1,0 @@
-owner,run_id,source,split,sample_count,blank_predictions,sacrebleu,delta_bleu,chrfpp,delta_chrfpp,changed_vs_e1
-E1,baseline3,main@7bcd051,test,510,0,36.1926,0.0000,54.2585,0.0000,0
-Gia An,Baseline_1,Kaggle 384841953 V6,test,510,0,36.2270,0.0344,54.2720,0.0134,55
-Gia An,baseline_1_v7,E1 beam replay V7,test,510,0,36.2763,0.0837,54.4032,0.1447,259
-Hải,baseline_2_v1,independent replay hai@463adc8,test,510,0,36.3718,0.1792,54.4138,0.1553,106
-Minh,Baseline3,main@7bcd051,test,510,0,36.5208,0.3282,54.2640,0.0055,
