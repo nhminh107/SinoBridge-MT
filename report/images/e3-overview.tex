@@ -1,0 +1,21 @@
+\begin{tikzpicture}[
+  >=stealth, font=\sffamily\scriptsize\linespread{1}\selectfont,
+  box/.style={draw=HCMUSBlue, fill=HCMUSBlue!6, text=HCMUSDark,
+    rounded corners=3pt, thick, align=center, minimum height=1.05cm,
+    minimum width=3.15cm, inner sep=3pt},
+  knowledge/.style={box, draw=FormulaGreen, fill=FormulaGreen!10},
+  flow/.style={->, thick, draw=HCMUSDark}
+]
+  \node[box,minimum width=2.3cm] (b) at (0,0) {\textbf{Fairseq B3}\\Trọng số cố định};
+  \node[box] (beam) at (4,0.85) {\textbf{E3-Rerank}\\Sinh 5 bản dịch};
+  \node[knowledge] (rank) at (8,0.85) {Xếp hạng lại theo\\gợi ý Hán--Việt};
+  \node[knowledge] (mix) at (4,-0.85) {\textbf{E3-kNN}\\Điều chỉnh xác suất};
+  \node[box] (search) at (8,-0.85) {Chọn giả thuyết ở\\từng bước giải mã};
+  \node[box,minimum width=2.3cm] (out) at (12,0) {\textbf{Đánh giá}\\510 câu kiểm thử};
+  \draw[flow] (b.east) -- (1.8,0) |- (beam.west);
+  \draw[flow] (b.east) -- (1.8,0) |- (mix.west);
+  \draw[flow] (beam) -- (rank);
+  \draw[flow] (mix) -- (search);
+  \draw[flow] (rank.east) -| (10.15,0) -- (out.west);
+  \draw[flow] (search.east) -| (10.15,0) -- (out.west);
+\end{tikzpicture}
