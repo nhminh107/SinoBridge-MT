@@ -1,0 +1,256 @@
+{
+  "code": {
+    "consensus.py": "b39b67a0d71c70ae88b341e327c98a2329026219a151f5ca23a44ddaf2f2ca35",
+    "experiment_v7.py": "1fba0fa1a56fa07c9487645c40871c118d90ac804796019e8e2bbf1ae1e75851",
+    "research.py": "ee46451764edbb095c877aae40cf6fc5cd5c68c395cd970e04997cb56addf68e",
+    "confidence.py": "749daf1fd246deae1d32c4272bbf60fc9809f063c44573bdf1ed1c81047f4e75",
+    "generate.py": "af0e7e45d475200ed1f39d68e49283632e81659972a8a5d201a34de98c1aaa3c",
+    "config.json": "b23dcc8841210cbd6ce73c7c99d5d8bff679c9faf3c089daf2beb9043672fbfc",
+    "candidates.py": "5b19423e73cbd7630b3952c5e05ed5b936292c43622e6d17d61fd1dbd5f3a595",
+    "postedit.py": "997ea7b5b9115a98f27c8d816e67335894b972c5dbfba0deff617ddfeaa2ae92",
+    "run.py": "f1b15de9cdd5ada184feb8cb2b788b2db980897b877afe3b42db23227731b98f",
+    "../../evaluation/evaluate.py": "e6bcb23760e48c1d108633f1fd7b18f8edb53ff193c7d838f726428dde170236",
+    "../../preprocessing/dataset.py": "abfb6e7e64cb408f0fe40fb32724adb6a4a320cef899fd6bbfa3f54dc9044c53"
+  },
+  "inputs": {
+    "beam_sha256": "8c9ea9027b40f333adcfb83cf63bc2f4af7b6a568bd57c3d7a8d5d9b5a6b233e",
+    "edits_sha256": "97a0a42fc571d120253350591643665d07cd4fc5159969b489bc7cef2fec4eca"
+  },
+  "trials": [
+    {
+      "policy": {
+        "consensus": 0,
+        "coverage": 0,
+        "edits": 0
+      },
+      "changed": 0,
+      "sacrebleu": 36.31128316360399,
+      "chrfpp": 55.221537650887385
+    },
+    {
+      "policy": {
+        "consensus": 0,
+        "coverage": 0,
+        "edits": 1
+      },
+      "changed": 61,
+      "sacrebleu": 36.547394279157366,
+      "chrfpp": 55.40440200112921
+    },
+    {
+      "policy": {
+        "consensus": 0,
+        "coverage": 0,
+        "edits": 3
+      },
+      "changed": 61,
+      "sacrebleu": 36.54824416381356,
+      "chrfpp": 55.4063839744005
+    },
+    {
+      "policy": {
+        "consensus": 5,
+        "coverage": 0,
+        "edits": 0
+      },
+      "changed": 228,
+      "sacrebleu": 36.96994272813243,
+      "chrfpp": 55.72909737523424
+    },
+    {
+      "policy": {
+        "consensus": 5,
+        "coverage": 3,
+        "edits": 0
+      },
+      "changed": 245,
+      "sacrebleu": 37.091785405838266,
+      "chrfpp": 55.86960960566467
+    },
+    {
+      "policy": {
+        "consensus": 4,
+        "coverage": 0,
+        "edits": 1
+      },
+      "changed": 243,
+      "sacrebleu": 37.141899279815206,
+      "chrfpp": 55.864134143455026
+    },
+    {
+      "policy": {
+        "consensus": 4,
+        "coverage": 0,
+        "edits": 3
+      },
+      "changed": 243,
+      "sacrebleu": 37.14275299022783,
+      "chrfpp": 55.8657410363608
+    },
+    {
+      "policy": {
+        "consensus": 4,
+        "coverage": 2,
+        "edits": 1
+      },
+      "changed": 254,
+      "sacrebleu": 37.254230819271015,
+      "chrfpp": 55.97796368858101
+    },
+    {
+      "policy": {
+        "consensus": 4,
+        "coverage": 2,
+        "edits": 3
+      },
+      "changed": 254,
+      "sacrebleu": 37.25508648493152,
+      "chrfpp": 55.979568421131766
+    },
+    {
+      "policy": {
+        "consensus": 4,
+        "coverage": 3,
+        "edits": 1
+      },
+      "changed": 260,
+      "sacrebleu": 37.23153247632255,
+      "chrfpp": 56.01183728605521
+    },
+    {
+      "policy": {
+        "consensus": 4,
+        "coverage": 3,
+        "edits": 3
+      },
+      "changed": 260,
+      "sacrebleu": 37.232388295991676,
+      "chrfpp": 56.01344157548462
+    },
+    {
+      "policy": {
+        "consensus": 5,
+        "coverage": 0,
+        "edits": 1
+      },
+      "changed": 258,
+      "sacrebleu": 37.140106521938456,
+      "chrfpp": 55.86842247418341
+    },
+    {
+      "policy": {
+        "consensus": 5,
+        "coverage": 0,
+        "edits": 3
+      },
+      "changed": 258,
+      "sacrebleu": 37.14096153022714,
+      "chrfpp": 55.8700287235258
+    },
+    {
+      "policy": {
+        "consensus": 5,
+        "coverage": 2,
+        "edits": 1
+      },
+      "changed": 267,
+      "sacrebleu": 37.20728133706462,
+      "chrfpp": 55.96678393932456
+    },
+    {
+      "policy": {
+        "consensus": 5,
+        "coverage": 2,
+        "edits": 3
+      },
+      "changed": 267,
+      "sacrebleu": 37.20813645548928,
+      "chrfpp": 55.96838849451533
+    },
+    {
+      "policy": {
+        "consensus": 5,
+        "coverage": 3,
+        "edits": 1
+      },
+      "changed": 271,
+      "sacrebleu": 37.2836421758205,
+      "chrfpp": 56.02055459372256
+    },
+    {
+      "policy": {
+        "consensus": 5,
+        "coverage": 3,
+        "edits": 3
+      },
+      "changed": 271,
+      "sacrebleu": 37.28449800125716,
+      "chrfpp": 56.02215828222724
+    },
+    {
+      "policy": {
+        "consensus": 6,
+        "coverage": 0,
+        "edits": 1
+      },
+      "changed": 270,
+      "sacrebleu": 37.08424636298766,
+      "chrfpp": 55.84539671504102
+    },
+    {
+      "policy": {
+        "consensus": 6,
+        "coverage": 0,
+        "edits": 3
+      },
+      "changed": 270,
+      "sacrebleu": 37.08510268676652,
+      "chrfpp": 55.84700231021855
+    },
+    {
+      "policy": {
+        "consensus": 6,
+        "coverage": 2,
+        "edits": 1
+      },
+      "changed": 278,
+      "sacrebleu": 37.15239689550426,
+      "chrfpp": 55.93496498414705
+    },
+    {
+      "policy": {
+        "consensus": 6,
+        "coverage": 2,
+        "edits": 3
+      },
+      "changed": 278,
+      "sacrebleu": 37.153253478661235,
+      "chrfpp": 55.936569093255564
+    },
+    {
+      "policy": {
+        "consensus": 6,
+        "coverage": 3,
+        "edits": 1
+      },
+      "changed": 282,
+      "sacrebleu": 37.215773103284704,
+      "chrfpp": 55.98201760681072
+    },
+    {
+      "policy": {
+        "consensus": 6,
+        "coverage": 3,
+        "edits": 3
+      },
+      "changed": 282,
+      "sacrebleu": 37.21663022514274,
+      "chrfpp": 55.98362086170432
+    }
+  ],
+  "chosen": {
+    "consensus": 5,
+    "coverage": 3,
+    "edits": 3
+  }
+}

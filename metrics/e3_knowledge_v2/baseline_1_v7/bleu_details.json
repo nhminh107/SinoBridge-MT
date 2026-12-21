@@ -1,0 +1,50 @@
+{
+  "e1_fairseq/baseline3_replay_an": {
+    "bleu": 36.192613317657425,
+    "brevity_penalty": 0.9234908887217492,
+    "system_tokens": 9762,
+    "reference_tokens": 10539,
+    "precisions_percent": [
+      68.47981970907601,
+      44.89840034587116,
+      31.64035689773507,
+      24.250151791135398
+    ]
+  },
+  "e3_knowledge_v2/baseline_1_v6": {
+    "bleu": 36.22701924982551,
+    "brevity_penalty": 0.9241034969460432,
+    "system_tokens": 9768,
+    "reference_tokens": 10539,
+    "precisions_percent": [
+      68.43775593775594,
+      44.880103694102395,
+      31.652949245541837,
+      24.293168304817378
+    ]
+  },
+  "e3_knowledge_v2/baseline_1_v7_no_edits": {
+    "bleu": 36.255661013165025,
+    "brevity_penalty": 0.9563770566138464,
+    "system_tokens": 10089,
+    "reference_tokens": 10539,
+    "precisions_percent": [
+      66.94419664981663,
+      43.51184883599541,
+      30.521556952254933,
+      23.230553608969867
+    ]
+  },
+  "e3_knowledge_v2/baseline_1_v7": {
+    "bleu": 36.27626368805812,
+    "brevity_penalty": 0.9566740808416144,
+    "system_tokens": 10092,
+    "reference_tokens": 10539,
+    "precisions_percent": [
+      66.884661117717,
+      43.45648090169067,
+      30.522486772486772,
+      23.3041447752481
+    ]
+  }
+}

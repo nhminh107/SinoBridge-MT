@@ -2,13 +2,17 @@
 
 **Câu hỏi.** Liệu tra cứu cả cụm chữ và xét độ tự tin của Fairseq có giúp sửa được nhiều câu hơn mà vẫn giữ chất lượng dịch? V1 chỉ thay đổi 5 câu trên test. V6 thay đổi 55 câu và đạt mức tăng nhỏ trên cả hai thước đo. Chưa có bằng chứng chắc chắn rằng V6 dịch tốt hơn E1 trên dữ liệu mới.
 
+Bản bàn giao dùng mã [Baseline_1](../../../metrics/e3_knowledge_v2/Baseline_1/test.json) cho V6. Xem [đối chiếu với Hải và Minh](COMPARISON.md) để so sánh ba cách dùng Knowledge trên cùng tập test.
+
+[Nghiên cứu V7](V7.md) mở rộng thí nghiệm sang bước chọn lại bản dịch từ 5 ứng viên. Phần dưới giữ kết quả V1–V6 làm mốc.
+
 ## So sánh trên SN08 v1
 
-Cùng checkpoint E1 Baseline 3, beam 5, 510 câu dev và 510 câu test. Mỗi điểm là điểm toàn tập. Chênh lệch tính từ giá trị chưa làm tròn so với E1, đơn vị điểm.
+Bảng dùng kết quả [Kaggle Version 1](https://www.kaggle.com/code/nggiaan/sn08-e3-baseline-1-gia-an?scriptVersionId=384841953) ngày 19/12/2026 trên Tesla T4. Các phương án dùng chung checkpoint E1 Baseline 3, beam 5, 510 câu dev và 510 câu test. Mỗi điểm là điểm toàn tập. Chênh lệch tính từ giá trị chưa làm tròn so với E1, đơn vị điểm.
 
 | Cấu hình | BLEU dev | BLEU test | Δ BLEU test | chrF++ test | Câu test đổi |
 |---|---:|---:|---:|---:|---:|
-| E1 chạy lại | 36,3113 | 36,1926 | — | 54,2585 | 0 |
+| E1 Baseline 3 | 36,3113 | 36,1926 | — | 54,2585 | 0 |
 | V1 · sửa một âm có mốc | 36,3582 | 36,2127 | +0,0201 | 54,2607 | 5 |
 | V2 · tần suất cụm lân cận | 36,3424 | — | — | — | — |
 | V3 · thực thể theo mẫu | 36,4345 | 36,1792 | −0,0134 | 54,2379 | 10 |
@@ -16,7 +20,7 @@ Cùng checkpoint E1 Baseline 3, beam 5, 510 câu dev và 510 câu test. Mỗi đ
 | V5 · độ tự tin khi sửa một âm | 36,3946 | **36,2356** | +0,0430 | 54,2644 | 25 |
 | **V6 · kết hợp, chọn trên dev** | **36,5474** | 36,2270 | +0,0344 | **54,2720** | 55 |
 
-V2 là phép thử trước đó trên dev, dừng vì chưa vượt V1. Với V3–V6, chọn riêng một cấu hình cho mỗi hướng theo SacreBLEU dev, sau đó chrF++ rồi ưu tiên ít thay đổi. So sánh bốn cấu hình đó với V1 trên dev. [Quyết định chọn V6](../../../metrics/e3_knowledge_v2/baseline_1_research/dev_selection.json) được lưu trong commit `dd5a78c` trước lần chấm test V3–V6. V5 có BLEU test cao nhất trong các biến thể của Baseline_1 nhưng không dùng kết quả đó để đổi lựa chọn.
+V2 dừng ở dev vì BLEU thấp hơn V1. Với V3–V6, chọn riêng một cấu hình cho mỗi hướng theo SacreBLEU dev, sau đó chrF++ rồi ưu tiên ít thay đổi. So sánh bốn cấu hình đó với V1 trên dev. [Quyết định chọn V6](../../../metrics/e3_knowledge_v2/baseline_1_research/dev_selection.json) được notebook lưu vào `dev_selection.json` và kiểm tra bằng SHA-256 trước khi tải tham chiếu test. V5 có BLEU test cao nhất trong các biến thể của Baseline_1 nhưng không dùng kết quả đó để đổi lựa chọn.
 
 ## Từ câu nguồn đến bản dịch
 
@@ -42,21 +46,12 @@ V3 dùng danh sách họ và hậu tố thủ công nên có thể nhận nhầm
 
 Khi lần lượt hoàn tác từng thay đổi và giữ đủ 510 câu, mức tăng nhỏ nhất còn lại của V6 là +0,0008 BLEU, của V5 là +0,0139. Với V1, mức thấp nhất là −0,0090. V5 và V6 ít phụ thuộc vào một thay đổi duy nhất hơn V1 theo kiểm tra này.
 
-Trong các bản dịch riêng tư của V6, `test_000109` khôi phục một địa danh khớp tham chiếu, `test_000383` bổ sung một âm trong tên cơ quan. Ngược lại, `test_000158` vốn trùng tham chiếu nhưng bị thay sai một âm và `test_000157` có một âm thừa. Đây là kiểm tra ví dụ, chưa thay cho đánh giá thủ công toàn bộ. Tập test này đã được xem khi phân tích V1, vì vậy kết quả là thực nghiệm tiếp nối trên cùng dữ liệu. Cần dữ liệu độc lập để kiểm tra khả năng tổng quát.
+Trong các bản dịch riêng tư của V6, `test_000109` khôi phục một địa danh khớp tham chiếu, `test_000383` bổ sung một âm trong tên cơ quan. Ngược lại, `test_000158` vốn trùng tham chiếu nhưng bị thay sai một âm và `test_000157` có một âm thừa. Đây là kiểm tra ví dụ, chưa thay cho đánh giá thủ công toàn bộ. V1 và V3–V6 dùng chung tập test đã được xem khi phân tích V1. Cần một tập dữ liệu độc lập để kiểm tra khả năng tổng quát.
 
-## Chạy lại
+## Tái lập và kiểm tra trên Kaggle
 
-Dùng [môi trường và dữ liệu V1](README.md#tái-lập-từ-thư-mục-gốc-repo). Chạy `generate.py` và `run.py` của V1 trước để có đầu ra E1, từ điển V1 và predictions cho phép đo độ ổn định. Từ thư mục gốc, trong môi trường Python 3.10 đã kích hoạt và có `SN08_DATASET_ROOT`:
+Chạy toàn bộ [notebook](E3_Baseline_1.ipynb) theo [hướng dẫn Kaggle](README.md#chạy-trên-kaggle). Các bước 5–7 trong notebook cho phép kiểm tra kết quả theo thứ tự sau.
 
-```bash
-B=code/E3/Baseline_1
-python -m unittest discover -s "$B"
-python "$B/context_dev.py"
-python "$B/research.py" dev
-python "$B/research.py" test
-python "$B/stability.py"
-```
-
-- [9 cấu hình V2](../../../metrics/e3_knowledge_v2/baseline_1_research/context_dev.json) và [34 cấu hình V3–V6](../../../metrics/e3_knowledge_v2/baseline_1_research/dev_selection.json) có điểm từng lần chạy. Script kiểm tra mã nguồn so với bản đã khóa và dừng nếu kết quả dev thay đổi.
-- [Bảng test](../../../metrics/e3_knowledge_v2/baseline_1_research/test_comparison.json) ghi bốn cấu hình đã chọn. Mỗi run có tệp riêng tại `metrics/e3_knowledge_v2/baseline_1_v{3,4,5,6}/test.json`.
-- Câu gốc, ứng viên, xác suất và lịch sử sửa nằm ở `artifacts/e3_an/research/` và `predictions/e3_knowledge_v2/`. Giữ riêng trong nhóm. Dùng chung checkpoint E1 đã xác minh. Tạo lại bảng cụm từ train và Knowledge khi chạy.
+1. **Chọn trên dev.** Bước 5 đánh giá [24 cấu hình V1](../../../metrics/e3_knowledge_v2/baseline_1_v1/selection.json), [9 cấu hình V2](../../../metrics/e3_knowledge_v2/baseline_1_research/context_dev.json) và [34 cấu hình V3–V6](../../../metrics/e3_knowledge_v2/baseline_1_research/dev_selection.json). Trường `chosen` có giá trị `v6`.
+2. **Chấm test.** Bước 6 kiểm tra lựa chọn đã lưu, chấm E1, V1 và bốn phương án V3–V6. Trong cùng thư mục Output, mã `dev_lock` của `run.json` phải khớp `lock_sha256` trong `metrics/e3_knowledge_v2/baseline_1_research/test_comparison.json`. Mã nguồn để đối chiếu nằm trong `code/` của phiên đó.
+3. **Đọc kết quả.** Bước 7 hiển thị bảng so sánh và biểu đồ chênh lệch BLEU. Mở `comparison.csv` trong [Output](https://www.kaggle.com/code/nggiaan/sn08-e3-baseline-1-gia-an/output?scriptVersionId=384841953) và đối chiếu với các tệp `metrics/*/*/test.json`. Giữ riêng các tệp trong `predictions/` vì chúng chứa câu nguồn và tham chiếu.

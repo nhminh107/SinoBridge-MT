@@ -1,0 +1,38 @@
+{
+  "seed": 42,
+  "paired_resamples": 5000,
+  "results": {
+    "baseline_1_v8": {
+      "changed": 150,
+      "reverted": 109,
+      "bleu_delta_vs_v7_95": [
+        -0.08570554674914987,
+        0.3328553510330754
+      ]
+    },
+    "baseline_1_v8_strict": {
+      "changed": 175,
+      "reverted": 84,
+      "bleu_delta_vs_v7_95": [
+        -0.04765666363617225,
+        0.3950581888478238
+      ]
+    },
+    "baseline_1_v8_100": {
+      "changed": 100,
+      "reverted": 159,
+      "bleu_delta_vs_v7_95": [
+        -0.10089374526903275,
+        0.38674997167281316
+      ]
+    },
+    "baseline_1_v8_coverage": {
+      "changed": 150,
+      "reverted": 109,
+      "bleu_delta_vs_v7_95": [
+        -0.04779255495255528,
+        0.4185732398266715
+      ]
+    }
+  }
+}

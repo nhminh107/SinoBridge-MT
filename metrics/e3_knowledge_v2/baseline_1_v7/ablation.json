@@ -1,0 +1,39 @@
+{
+  "dev_lock": "06ec4bb2550a788eebb12bf5ab946da3b194973e2781f4c89e64fe2fb1cf588a",
+  "inputs": {
+    "beam_sha256": "1e23b3be7e012220223de1cc25d5c6e4700e825ea0c362fe78f7f3ca2882fbb1",
+    "edits_sha256": "db13884333ce027b03b654ad1da7bbbddb364541797e5bb41a7a3409229749be"
+  },
+  "results": {
+    "baseline_1_v7": {
+      "policy": {
+        "consensus": 5,
+        "coverage": 3,
+        "edits": 3
+      },
+      "changed": 259,
+      "sacrebleu": 36.27626368805812,
+      "chrfpp": 54.403216403261744
+    },
+    "baseline_1_v7_no_edits": {
+      "policy": {
+        "consensus": 5,
+        "coverage": 3,
+        "edits": 0
+      },
+      "changed": 233,
+      "sacrebleu": 36.255661013165025,
+      "chrfpp": 54.42355798924473
+    },
+    "baseline_1_v7_one_edit": {
+      "policy": {
+        "consensus": 5,
+        "coverage": 3,
+        "edits": 1
+      },
+      "changed": 259,
+      "sacrebleu": 36.293377142879635,
+      "chrfpp": 54.43292125996574
+    }
+  }
+}
