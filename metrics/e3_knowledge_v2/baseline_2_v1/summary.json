@@ -1,0 +1,17 @@
+{
+  "covered": 509,
+  "scores": {
+    "baseline3_replay": {
+      "sacrebleu": 36.192613317657425,
+      "chrfpp": 54.25854243921542,
+      "strength": 0,
+      "changed": 0
+    },
+    "baseline_2_v1": {
+      "sacrebleu": 36.37176374274327,
+      "chrfpp": 54.41381063212286,
+      "strength": 0.8,
+      "changed": 106
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "config": {
+    "experiment_id": "e3_knowledge_v2",
+    "run_id": "baseline_2_v1",
+    "baseline_model": "transformer_iwslt_de_en",
+    "baseline_checkpoint": "https://drive.google.com/file/d/1TOV7AvER9sgU6EfAJwKXazxjArFi2v30/view",
+    "dataset_revision": "24cba0747463a7a47f7ce3e1a0a6314a5a8e1e8f",
+    "knowledge": {
+      "min_confidence": 0.8,
+      "min_support": 2,
+      "min_ratio": 0.35,
+      "max_target_words": 3
+    },
+    "decoding": {
+      "seed": 42,
+      "beam": 5,
+      "batch_size": 16,
+      "max_len_a": 0,
+      "max_len_b": 200,
+      "len_penalty": 1.0
+    },
+    "lambdas": [
+      0,
+      0.025,
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.8
+    ]
+  },
+  "generation": {
+    "device": "Tesla T4",
+    "versions": {
+      "torch": "2.11.0+cu130",
+      "fairseq": "0.12.2",
+      "sentencepiece": "0.2.1"
+    },
+    "decoding": {
+      "seed": 42,
+      "beam": 5,
+      "batch_size": 16,
+      "max_len_a": 0,
+      "max_len_b": 200,
+      "len_penalty": 1.0
+    },
+    "inputs": {
+      "checkpoint_best.pt": "0a6367d28a1a40e755e8afe69ce28be35ef5763a63d0aaf4e631712dede39f29",
+      "dict.shared.txt": "6d87d8b5d92c9aa30a026e96ff5f6517ef10607ed250b922a47773ecbb88bbc4",
+      "spm.model": "a620323d5351b716352e284762255014808d5e1e8a720c343d645ea8c5e71ae4"
+    }
+  },
+  "fit": {
+    "knowledge_sha256": "68dc862354581cd2559f771cfb881aa198addb6195aeb45cb756203bb91127d1",
+    "train_sha256": "d416bd12ae7eebbd61895569e92051aeea6f07079c76693673cca5174f17ec44",
+    "train_count": 17622,
+    "cues_sha256": "56541c3995caf85c4935b8aa2a0dd5766a66cbfa2d051b47c07320b39362ea7a",
+    "single": 2457,
+    "pair": 7948
+  },
+  "dev": [
+    {
+      "sacrebleu": 36.31128316360399,
+      "chrfpp": 55.221537650887385,
+      "strength": 0,
+      "changed": 0
+    },
+    {
+      "sacrebleu": 36.38465906763564,
+      "chrfpp": 55.27221469201723,
+      "strength": 0.025,
+      "changed": 5
+    },
+    {
+      "sacrebleu": 36.43201476750792,
+      "chrfpp": 55.307256835300564,
+      "strength": 0.05,
+      "changed": 14
+    },
+    {
+      "sacrebleu": 36.55479782489221,
+      "chrfpp": 55.40724840526522,
+      "strength": 0.1,
+      "changed": 26
+    },
+    {
+      "sacrebleu": 36.709932490917154,
+      "chrfpp": 55.569881312887624,
+      "strength": 0.2,
+      "changed": 50
+    },
+    {
+      "sacrebleu": 36.777980900818264,
+      "chrfpp": 55.6548545879442,
+      "strength": 0.4,
+      "changed": 82
+    },
+    {
+      "sacrebleu": 36.82203801193318,
+      "chrfpp": 55.700244824054835,
+      "strength": 0.8,
+      "changed": 116
+    }
+  ],
+  "selected": 0.8,
+  "best_positive": 0.8,
+  "versions": {
+    "normalization": "none",
+    "sacrebleu_version": "2.6.0",
+    "bleu": {
+      "configuration": {
+        "tokenize": "none",
+        "lowercase": false,
+        "smooth_method": "exp",
+        "effective_order": false,
+        "max_ngram_order": 4
+      },
+      "signature": "nrefs:1|case:mixed|eff:no|tok:none|smooth:exp|version:2.6.0"
+    },
+    "moses": {
+      "implementation": "sacremoses.MosesTokenizer",
+      "version": "0.1.1",
+      "lang": "vi",
+      "configuration": {
+        "aggressive_dash_splits": false,
+        "escape": false,
+        "return_str": true
+      }
+    },
+    "chrfpp": {
+      "configuration": {
+        "char_order": 6,
+        "word_order": 2,
+        "beta": 2,
+        "lowercase": false,
+        "whitespace": false,
+        "eps_smoothing": false
+      },
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0"
+    }
+  },
+  "candidate_checksums": {
+    "dev": "4141c55f1332c7aecad0cc4076fe6dd76a0bc7fd230eaacdbfeb3e48712e15f1",
+    "test": "3366a5e8caaa22ef43caba3f35f32074c1dc33c7a7aa07c990414708bf075598"
+  },
+  "source_checksums": {
+    "test_rerank.py": "83c9884701476a4a651ff6e697a4bedb85cfe22fc95be9cdfb160a33d0a75815",
+    "rerank.py": "1c77f6a34e80ee6c7a88b904ec4d15eab413bd98a0336ac64962f77d608cbe12",
+    "common.py": "aaa69d5489c5601b2b841401ded019db3263d2501d5a57536eaf3e900fad24eb",
+    "generate.py": "f095cb565e231dee28e8e6f62f9836d71ac559cdd35df504b73888994a1f418b",
+    "evaluate_e3.py": "e1c03ed4356fa6ae45792c39d3eb423e4223260f514b3c8f49236bfedecaf97d"
+  }
+}

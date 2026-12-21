@@ -1,6 +1,6 @@
 # E3 Baseline_2 · Xếp hạng lại bản dịch bằng Knowledge_v2
 
-**Hải · ngochai06** · [Phân công E3](https://github.com/nhminh107/SinoBridge-MT/issues/9) · Đề xuất ngày 17/12/2026
+**Hải · ngochai06** · [Phân công E3](https://github.com/nhminh107/SinoBridge-MT/issues/9) · Đã hoàn tất thực nghiệm trên SN08 v1
 
 ## Câu hỏi thực nghiệm
 
@@ -31,17 +31,43 @@ S(y | x) = điểm Fairseq(y | x) + λ × K(y | x)
 
 Chọn ứng viên có S lớn nhất. Khi bằng điểm, giữ thứ tự Fairseq. Thử λ trên **dev** gồm cả 0 để có đối chứng. Chọn SacreBLEU cao nhất, sau đó chrF++ cao nhất, sau cùng ưu tiên λ nhỏ hơn. Khóa cấu hình trước khi chấm test. Nếu λ bằng 0 thắng, báo cáo trung thực và ghi riêng kết quả của cấu hình có sử dụng kiến thức tốt nhất trên dev.
 
-## Đánh giá và giới hạn
+## Kết quả trên SN08 v1
 
-Đối chiếu trên cùng 510 câu test v1 bằng [bộ chấm chung](../../evaluation/evaluate.py), SacreBLEU với Moses tiếng Việt và chrF++. Tham chiếu test chỉ dùng sau khi đã chọn xong bản dịch. Đo mức chênh với chính top-1 cùng lần sinh để tách tác động của xếp hạng lại. Đối chiếu thêm với [kết quả E1 đã công bố](../../../metrics/e1_fairseq/baseline3/test.json).
+Trên 510 câu test, **E3 tăng 0,1792 điểm SacreBLEU và 0,1553 điểm chrF++** so với lựa chọn đầu tiên của Fairseq. Cả 510 bản dịch khi chạy lại E1 đều trùng với [đầu ra E1 gốc](../../fairseq/output/baseline3.vi). Các lần chấm dùng cùng câu tham chiếu và [bộ đánh giá chung](../../evaluation/evaluate.py). Không có bản dịch rỗng.
 
-| Cấu hình | SacreBLEU | chrF++ |
-| --- | ---: | ---: |
-| E1 Baseline 3 đã công bố | 36,1926 | 54,2585 |
-| E1 top-1 cùng lần sinh | Chưa chấm | Chưa chấm |
-| E3 Baseline_2 | Chưa chấm | Chưa chấm |
+| Hệ thống | λ | SacreBLEU | chrF++ |
+| --- | ---: | ---: | ---: |
+| [E1 Baseline 3 đã công bố](../../../metrics/e1_fairseq/baseline3/test.json) | — | 36,1926 | 54,2585 |
+| [E1 top-1 cùng lần sinh](../../../metrics/e1_fairseq/baseline3_replay/test.json) | 0 | 36,1926 | 54,2585 |
+| [E3 Baseline_2](../../../metrics/e3_knowledge_v2/baseline_2_v1/test.json) | 0,8 | **36,3718** | **54,4138** |
 
-Chỉ số bổ sung gồm số câu có gợi ý và số câu thay đổi so với top-1. Nếu cả năm ứng viên đều thiếu cách dịch đúng, bước xếp hạng không thể bổ sung bản dịch mới. Nhiều cách đọc trong từ điển có thể không phù hợp văn cảnh Hán cổ.
+Từ 17.622 cặp train, bộ lọc giữ lại 10.405 gợi ý, gồm 2.457 gợi ý chữ đơn và 7.948 gợi ý hai chữ. Trong [kết quả test](../../../metrics/e3_knowledge_v2/baseline_2_v1/summary.json), 509/510 câu có gợi ý (99,80%). Xếp hạng lại làm thay đổi 106 bản dịch (20,78%). Số câu thay đổi chỉ cho biết hệ thống đã chọn một bản dịch khác. Để xác định bao nhiêu câu dịch tốt hơn cần đánh giá từng câu.
+
+### Cách chọn λ
+
+Thử bảy giá trị trên 510 câu dev. [Nhật ký lựa chọn](../../../metrics/e3_knowledge_v2/baseline_2_v1/selection.json) ghi nhận **λ = 0,8** dẫn đầu trên cả hai chỉ số. Đây là giá trị cao nhất đã thử. Cấu hình được cố định trước khi chấm test.
+
+| λ trên dev | SacreBLEU | chrF++ | Số câu đổi so với top-1 |
+| ---: | ---: | ---: | ---: |
+| [0](../../../metrics/e3_knowledge_v2/baseline_2_v1_dev_0/dev.json) | 36,3113 | 55,2215 | 0 |
+| [0,025](../../../metrics/e3_knowledge_v2/baseline_2_v1_dev_1/dev.json) | 36,3847 | 55,2722 | 5 |
+| [0,05](../../../metrics/e3_knowledge_v2/baseline_2_v1_dev_2/dev.json) | 36,4320 | 55,3073 | 14 |
+| [0,1](../../../metrics/e3_knowledge_v2/baseline_2_v1_dev_3/dev.json) | 36,5548 | 55,4072 | 26 |
+| [0,2](../../../metrics/e3_knowledge_v2/baseline_2_v1_dev_4/dev.json) | 36,7099 | 55,5699 | 50 |
+| [0,4](../../../metrics/e3_knowledge_v2/baseline_2_v1_dev_5/dev.json) | 36,7780 | 55,6549 | 82 |
+| [0,8](../../../metrics/e3_knowledge_v2/baseline_2_v1_dev_6/dev.json) | **36,8220** | **55,7002** | 116 |
+
+### Độ tin cậy và giới hạn
+
+Để ước lượng độ bất định của chênh lệch E3 trừ E1, lấy mẫu có hoàn lại 510 ID test, dùng cùng các ID cho hai hệ thống và tính lại điểm toàn tập. Lặp 5.000 lần với `numpy.random.default_rng(42)`. [Khoảng tin cậy bootstrap 95%](../../../metrics/e3_knowledge_v2/baseline_2_v1/bootstrap.json) theo phân vị 2,5% và 97,5% là **[−0,1235, +0,4703]** cho SacreBLEU và **[−0,0589, +0,3616]** cho chrF++. Cả hai khoảng đều chứa 0. Mức tăng quan sát được trên test v1 còn nhỏ và chưa đủ bằng chứng để kết luận phương pháp cải thiện ổn định.
+
+Bước xếp hạng chỉ có thể chọn trong năm ứng viên. Nếu cả năm đều thiếu cách dịch phù hợp, kiến thức không thể bổ sung cách dịch mới. Nhiều âm đọc trong từ điển cũng có thể không phù hợp với văn cảnh Hán cổ.
+
+### Cấu hình và bằng chứng
+
+- [Cấu hình thực nghiệm](../../../configs/e3_knowledge_v2/Baseline_2.yaml) ghi checkpoint E1, revision dữ liệu, checksum và môi trường Kaggle Tesla T4. [Cấu hình đầu vào](config.json) giữ nguyên danh sách λ để tái lập bước chọn trên dev.
+- [Bảng đối chiếu](../../../metrics/e3_knowledge_v2/baseline_2_v1/comparison.csv) được kiểm tra bằng cách chấm lại chín tệp dự đoán của Kaggle. SacreBLEU 2.6.0 dùng Moses tiếng Việt từ sacremoses 0.1.1. chrF++ tính trên văn bản trước bước Moses. Mỗi tệp metrics có cấu hình và signature tương ứng.
+- Các đường dẫn `predictions/` trong metrics tính từ thư mục `E3_Baseline_2/` trong Output riêng tư. Output chỉ có bản dịch được chọn và checksum của danh sách ứng viên. Để lấy lại cả năm ứng viên, chạy bước sinh với checkpoint và cấu hình đã ghi.
 
 ## Chạy trên Kaggle
 
