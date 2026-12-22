@@ -1,20 +1,37 @@
 \chapter{Giới thiệu}
+\begingroup
+\setstretch{1.08}
+\setlength{\intextsep}{8pt}
+\setlength{\parskip}{1pt}
 
-Đề tài SN08 nghiên cứu bài toán dịch \textit{Đại Việt sử ký toàn thư} từ
-Hán cổ sang tiếng Việt. Trong sử liệu, chỉ cần dịch sai một chức tước
-hay niên hiệu, người đọc có thể nhầm người tham gia sự kiện hoặc thời điểm
-sự kiện diễn ra.
+Đề tài SN08 nghiên cứu cách dịch \textit{Đại Việt sử ký toàn thư} từ Hán cổ
+sang tiếng Việt. Dịch sai chức tước hoặc niên hiệu có thể khiến người đọc
+nhầm nhân vật hoặc thời điểm xảy ra sự kiện.
 
-Nhóm so sánh mô hình dịch Fairseq (E1) với Qwen3-8B được tinh chỉnh trên
-ngữ liệu lịch sử (E2). Ở E3, nhóm thử dùng tri thức Hán--Việt từ
-Knowledge V2 để chọn giữa các bản dịch của E1 hoặc để điều chỉnh xác suất
-sinh từng token. Nhóm đánh giá các cấu hình trên cùng 510 câu kiểm thử
-bằng SacreBLEU và chrF++.
+Nhóm so sánh Fairseq (E1), Qwen3-8B tinh chỉnh trên sử liệu (E2) và
+Fairseq kết hợp Knowledge V2 (E3) bằng SacreBLEU và chrF++ trên 510 câu kiểm thử.
+
+\begin{table}[htbp]
+  \centering\small\setstretch{1}
+  \captionsetup{skip=4pt}\caption{Phân công công việc trong nhóm.}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}Xc@{}}
+    \toprule
+    \textbf{Thành viên} & \textbf{MSSV} & \textbf{Công việc} & \textbf{Hoàn thành} \\
+    \midrule
+    Ngô Hoàng Minh & 24120381 & Huấn luyện Fairseq, làm Baseline 3 (E3), gán nhãn lỗi 100 câu E3 và tổng hợp báo cáo. & 100\% \\
+    \addlinespace
+    Đỗ Ngọc Hải & 24120300 & Tinh chỉnh Qwen3-8B, xây dựng công cụ gán nhãn và Baseline 2 (E3), gán nhãn lỗi 100 câu E2. & 100\% \\
+    \addlinespace
+    Ngô Gia An & 23120205 & Xử lý dữ liệu, xây dựng Baseline 1 (E3) và gán nhãn lỗi 100 câu E1. & 100\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 % Chỉ chương dữ liệu nối tiếp phần giới thiệu trên cùng trang.
 \begingroup
   \let\clearpage\relax
-  \titlespacing*{\chapter}{0pt}{1.2em}{0.6em}
+  \titlespacing*{\chapter}{0pt}{0.7em}{0.4em}
   \chapter{Xử lý dữ liệu}
 \endgroup
 
@@ -53,6 +70,7 @@ từng dấu hiệu trên chưa đủ để kết luận hai câu bị ghép sai
 \textbf{Chuẩn bị đầu vào.} E1 học bộ tách token trên 17.622 cặp huấn luyện.
 E2 dùng cùng dữ liệu để tạo mẫu chỉ dẫn và câu trả lời. E3 chỉ lọc gợi ý
 và xây kho FAISS trên tập huấn luyện. Hai tập còn lại giữ nguyên nội dung và thứ tự.
+\par\endgroup
 
 \chapter{Baseline E1}
 
@@ -166,52 +184,57 @@ trên tập phát triển. Bộ trọng số LoRA và tokenizer được lưu t�
 \section{Mục tiêu và thiết kế thực nghiệm}
 Khi dịch một tên người, Fairseq có thể đưa ra đúng âm đọc nhưng xếp
 bản dịch đó sau một phương án khác. Cũng có khi cả năm phương án đều
-thiếu âm đọc cần tìm. Nhóm thử đưa tri thức Hán--Việt vào hai thời điểm
-khác nhau để khảo sát hai trường hợp này.
+thiếu âm đọc cần tìm. Nhóm khảo sát ba cách dùng Knowledge V2 để xử lý
+những trường hợp này (Hình~\ref{fig:e3-overview}).
 
 \begin{figure}[htbp]
   \centering
   \input{images/e3-overview}
-  \caption{Thời điểm sử dụng Knowledge V2 trong hai phương pháp của E3.}
+  \caption{Ba cách tích hợp tri thức Hán--Việt. Ô màu xanh lá đánh dấu
+  bước sử dụng Knowledge V2.}
   \label{fig:e3-overview}
 \end{figure}
 
-\textbf{E3-Rerank} giữ nguyên năm bản dịch do Fairseq sinh ra và dùng
-các gợi ý về âm đọc, nghĩa của chữ Hán để xếp hạng lại. \textbf{E3-kNN}
-kết hợp các gợi ý này với ví dụ dịch có ngữ cảnh tương tự để điều chỉnh
-xác suất của token tiếp theo ngay trong quá trình giải mã.
+Cả ba phương pháp giữ nguyên trọng số của checkpoint B3 ở E1, dùng chung
+bộ tách SentencePiece BPE, từ điển và độ rộng tìm kiếm bằng 5. Nhóm chọn
+tham số trên 510 câu phát triển trước khi chấm 510 câu kiểm thử.
 
-Cả hai phương pháp đều giữ nguyên trọng số của checkpoint B3 ở E1,
-dùng lại SentencePiece BPE, từ điển chung và beam search với độ rộng 5.
-Nhóm chọn tham số trên 510 câu phát triển trước khi chấm tập kiểm thử.
+\section{Baseline 1. Chọn và hiệu chỉnh bản dịch (V8)}
+\textbf{Chọn bản dịch để hiệu chỉnh.} Với mỗi câu nguồn, Fairseq sinh năm
+bản dịch. Nhóm xét điểm của mô hình, mức độ đồng thuận giữa các bản dịch
+và độ phủ từ vựng. Độ phủ cho biết bản dịch thể hiện được bao nhiêu thông tin
+từ câu nguồn, dựa trên các cặp từ Hán--Việt quan sát được trong tập huấn luyện.
 
-\section{E3-Rerank. Xếp hạng lại các bản dịch}
-\textbf{Lọc gợi ý từ Knowledge V2.} Với một chữ Hán, nhóm tra các âm đọc
-và các mục từ tiếng Việt dài tối đa ba từ có độ tin cậy từ 0,8 trở lên.
-Với hai chữ liền nhau, nhóm xét các cặp âm đọc theo đúng thứ tự hai chữ.
+\textbf{Kiểm tra âm đọc.} Nhóm đối chiếu âm đọc trong Knowledge V2 với
+17.622 cặp câu huấn luyện để tìm gợi ý cho các cụm từ hai đến bốn chữ Hán.
+Từ đó, hệ thống có thể sửa một phần tên riêng ngay cả khi cả năm bản dịch
+đều thiếu cách đọc phù hợp.
 
-Trong các cặp câu huấn luyện có chứa chuỗi chữ Hán đang xét, nhóm đếm
-số bản dịch chứa từng gợi ý. Nhóm giữ gợi ý xuất hiện nhiều nhất nếu
-gợi ý đó có mặt trong ít nhất hai bản dịch và đạt tỉ lệ từ 35\% trở lên.
-Nếu có nhiều gợi ý cùng đứng đầu, nhóm bỏ qua chuỗi chữ Hán đó.
-
-Từ 17.622 cặp câu, nhóm thu được 2.457 gợi ý cho chữ đơn và 7.948 gợi ý
-cho cụm hai chữ. Khi tra cứu từ trái sang phải, nhóm ưu tiên cụm hai chữ
-rồi mới xét từng chữ riêng lẻ.
+\textbf{Quyết định giữ hay sửa.} V8 ưu tiên các câu có chỉnh sửa dựa trên
+Knowledge V2, sau đó xét mức độ phù hợp với câu nguồn của các từ được thêm
+và bị bỏ. Từ năm mức giới hạn thử trên tập phát triển, nhóm chọn thay đổi
+tối đa 150 trong 510 câu. Các câu còn lại giữ bản dịch đứng đầu của Fairseq.
 
 \clearpage
 \thispagestyle{reportplain}
-\textbf{Tính điểm từng bản dịch.} Theo hướng xếp hạng lại danh sách
-ứng viên~\cite{lee2021}, nhóm bổ sung điểm bao phủ các gợi ý Hán--Việt
-vào điểm của Fairseq. Gọi $G(x)$ là tập gợi ý tiếng Việt
-tra được cho câu nguồn $x$. Mỗi gợi ý $t_i$ có trọng số $w_i$ bằng số
-chữ Hán trong chuỗi nguồn nhân với tỉ lệ đồng xuất hiện trên tập huấn luyện.
-Nếu nhiều chuỗi cùng gợi ra một cách dịch, nhóm chỉ giữ trọng số lớn nhất.
+\begingroup
+\setstretch{1.2}
+\section{Baseline 2. Xếp hạng lại các bản dịch}
+Baseline 2 chọn lại một trong năm bản dịch của Fairseq theo mức độ bao phủ
+các gợi ý Hán--Việt~\cite{lee2021}. Nếu cả năm câu đều thiếu một tên riêng,
+bước này không thể bổ sung tên đó.
 
-Với mỗi bản dịch $y$, nhóm tính tỉ lệ tổng trọng số của các gợi ý xuất hiện
-trọn vẹn trong $y$ trên tổng trọng số của tất cả gợi ý trong $G(x)$.
-Gọi $m_i(y)$ bằng 1 nếu $y$ chứa cụm từ $t_i$ và bằng 0 nếu không chứa.
-Điểm bao phủ tri thức và điểm xếp hạng lần lượt là
+\textbf{Lọc gợi ý.} Với chữ đơn, nhóm lấy âm đọc và các mục từ tiếng Việt
+dài tối đa ba từ có độ tin cậy từ 0,8. Với hai chữ liên tiếp, nhóm ghép
+âm đọc theo thứ tự nguồn. Trong các câu huấn luyện chứa chuỗi chữ Hán đang xét,
+nhóm giữ gợi ý phổ biến nhất nếu có ít nhất hai bản dịch chứa gợi ý đó và
+tỉ lệ đạt từ 35\%. Nhóm bỏ các trường hợp đồng hạng. Khi tra cứu, hệ thống
+ưu tiên 7.948 gợi ý cho cụm hai chữ rồi mới xét 2.457 gợi ý cho chữ đơn.
+
+\textbf{Xếp hạng.} Mỗi gợi ý $t_i$ trong tập $G(x)$ của câu nguồn $x$ có
+trọng số $w_i$ bằng số chữ Hán nhân với tỉ lệ đồng xuất hiện trên tập huấn
+luyện. Với gợi ý trùng nhau, nhóm giữ trọng số lớn nhất. Đặt $m_i(y)=1$
+nếu bản dịch $y$ chứa trọn cụm $t_i$, ngược lại đặt $m_i(y)=0$. Khi đó,
 \[
   K(y\mid x)=\frac{\sum_{t_i\in G(x)} w_i\,m_i(y)}{\sum_{t_i\in G(x)} w_i},
   \qquad S(y\mid x)=S_{\mathrm{Fairseq}}(y\mid x)+\lambda K(y\mid x).
@@ -220,9 +243,8 @@ Nếu không tra được gợi ý, nhóm đặt $K(y\mid x)=0$. Điểm Fairseq
 được chuẩn hóa theo độ dài. Nhóm chọn bản dịch có điểm $S$ cao nhất
 và giữ thứ tự của Fairseq khi bằng điểm.
 
-\textbf{Ảnh hưởng của hệ số $\lambda$.} Nhóm dùng lại cùng một danh sách
-năm ứng viên cho mỗi câu khi thử bảy giá trị của $\lambda$. Với
-$\lambda=0$, nhóm lấy bản dịch đứng đầu theo điểm Fairseq làm đối chứng.
+\textbf{Chọn $\lambda$.} Nhóm giữ cố định năm ứng viên của mỗi câu khi
+thử bảy giá trị. Với $\lambda=0$, thứ tự của Fairseq được giữ nguyên.
 
 \begin{table}[htbp]
   \centering\small
@@ -244,24 +266,17 @@ $\lambda=0$, nhóm lấy bản dịch đứng đầu theo điểm Fairseq làm �
   \end{tabular*}
 \end{table}
 
-Cả hai chỉ số đều tăng theo $\lambda$ trong phạm vi khảo sát. Khi tăng
-$\lambda$ từ 0,4 lên 0,8, số câu có lựa chọn khác Fairseq tăng từ 82 lên
-116, nhưng SacreBLEU chỉ tăng thêm 0,0440 điểm. Nhóm chọn $\lambda=0{,}8$
-vì giá trị này cho điểm cao nhất trên cả hai chỉ số. Đây cũng là giá trị
-lớn nhất đã thử nên chưa rõ điểm số có tiếp tục tăng hay không.
-
-Nếu cả năm ứng viên đều thiếu cách dịch phù hợp, xếp hạng lại không thể
-bổ sung cách dịch đó. Dựa trên phương pháp kNN-MT~\cite{khandelwal2020},
-nhóm điều chỉnh xác suất từng token trước khi
-beam search chọn các giả thuyết cho bước tiếp theo.
+Nhóm chọn $\lambda=0{,}8$ vì cả hai chỉ số đều cao nhất trong phạm vi khảo sát.
+Khi tăng $\lambda$ từ 0,4 lên 0,8, số câu thay đổi tăng từ 82 lên 116 nhưng
+SacreBLEU chỉ tăng thêm 0,0440 điểm.
 
 \clearpage
 \thispagestyle{reportplain}
-\section{E3-kNN. Điều chỉnh xác suất khi giải mã}
+\section{Baseline 3. Điều chỉnh xác suất khi giải mã}
 \begin{figure}[htbp]
   \centering
   \input{images/e3-baseline}
-  \caption{Cách E3-kNN chọn token tiếp theo cho mỗi giả thuyết trong beam search.}
+  \caption{Baseline 3 chọn token tiếp theo dựa trên kNN-MT~\cite{khandelwal2020}.}
   \label{fig:e3-baseline}
 \end{figure}
 
@@ -293,11 +308,18 @@ với phần cuối của bản dịch đã sinh. Các trường hợp còn lạ
 Trên tập phát triển, nhóm chọn $T=0{,}05$ và $\beta=1$. Trọng số của mỗi
 láng giềng khớp được nhân đôi trước khi chuẩn hóa. Khi giải mã, nhóm dùng
 \[
-  P_{\text{E3-kNN}}(w)=0{,}8\,P_{\mathrm{B3}}(w)+0{,}2\,P_{\mathrm{kNN}}(w).
+  P_{\text{Baseline 3}}(w)=0{,}8\,P_{\mathrm{B3}}(w)+0{,}2\,P_{\mathrm{kNN}}(w).
 \]
+
+\textbf{Vai trò của Knowledge V2.} Khi giữ nguyên bốn láng giềng,
+nhiệt độ và hệ số nội suy, cấu hình kNN thuần ($\beta=0$) đạt 36,2056
+SacreBLEU và 53,9571 chrF++ trên tập kiểm thử. Với $\beta=1$, hai chỉ số
+tăng lần lượt 0,3152 và 0,3070 điểm so với kNN thuần. Trên tập phát triển,
+SacreBLEU lại giảm từ 37,1658 xuống 37,0201 khi bật cơ chế này.
 
 \clearpage
 \thispagestyle{reportplain}
+\endgroup
 \section{Kết quả thực nghiệm và thảo luận}
 \begin{table}[htbp]
   \centering\small
@@ -309,44 +331,46 @@ láng giềng khớp được nhân đôi trước khi chuẩn hóa. Khi giải 
     \textbf{Cấu hình} & \textbf{SacreBLEU} & $\Delta$BLEU & \textbf{chrF++} & $\Delta$chrF++ & \textbf{Câu thay đổi} \\
     \midrule
     E1 (B3) & 36,1926 & --- & 54,2585 & --- & 0 \\
-    E3-Rerank & 36,3718 & +0,1792 & \textbf{54,4138} & +0,1553 & 106 \\
-    E3-kNN & \textbf{36,5208} & +0,3282 & 54,2640 & +0,0055 & 311 \\
+    Baseline 1 (V8) & 36,3817 & +0,1891 & \textbf{54,4842} & +0,2257 & 150 \\
+    Baseline 2 & 36,3718 & +0,1792 & 54,4138 & +0,1553 & 106 \\
+    Baseline 3 & \textbf{36,5208} & +0,3282 & 54,2640 & +0,0055 & 311 \\
     \bottomrule
   \end{tabular*}
 \end{table}
 
-\textbf{So sánh hai phương pháp.} E3-Rerank tra được gợi ý cho 509 câu
-nhưng chỉ chọn bản dịch khác E1 ở 106 câu (20,78\%).
-Chẳng hạn, nếu cả năm ứng viên đều chứa cùng các gợi ý, điểm cộng cho
-mỗi ứng viên bằng nhau và thứ tự ban đầu được giữ nguyên.
+\textbf{So sánh ba phương pháp.} Baseline 3 đạt SacreBLEU cao nhất khi
+điều chỉnh xác suất từng token, hơn Baseline 1 và Baseline 2 lần lượt
+0,1391 và 0,1491 điểm. Với chrF++, Baseline 1 dẫn đầu, hơn Baseline 2
+0,0704 điểm và Baseline 3 tới 0,2202 điểm.
 
-Ở E3-kNN, việc
-điều chỉnh xác suất từng token làm thay đổi 311 bản dịch (60,98\%).
-Số câu thay đổi cho biết mức độ tác động của từng phương pháp. Muốn biết
-một thay đổi có giúp dịch sát hơn hay không, cần đối chiếu với câu tham chiếu.
-
-E3-kNN đạt SacreBLEU cao nhất trong ba cấu hình, tăng 0,3282 điểm so với
-E1. Tuy nhiên, chrF++ chỉ tăng 0,0055 điểm. E3-Rerank thay đổi ít câu hơn
-nhưng đạt chrF++ cao nhất, tăng 0,1553 điểm so với E1.
+Baseline 2 chỉ chọn lại trong năm ứng viên nên giữ nguyên nhiều bản dịch
+nhất, với 106 câu thay đổi (20,78\%). Baseline 1 cho phép sửa thêm âm đọc
+và thay đổi 150 câu (29,41\%). Baseline 3 thay đổi 311 câu (60,98\%).
+Các ví dụ dưới đây cho thấy một thay đổi có thể cải thiện bản dịch hoặc
+làm sai một câu vốn đã đúng.
 
 \textbf{Đối chiếu bản dịch.} Số câu khớp hoàn toàn với bản tham chiếu
-tăng từ 48 ở E1 lên 51 ở E3-kNN. Ở câu 72, E1 dịch “mùa xuân
-\textit{xây} đài động linh”, còn E3-kNN dùng từ \textit{đắp} đúng như
+tăng từ 48 ở E1 lên 51 ở Baseline 3. Ở câu 72, E1 dịch “mùa xuân
+\textit{xây} đài động linh”, còn Baseline 3 dùng từ \textit{đắp} đúng như
 bản tham chiếu. Ngược lại, ở câu 185, E1 đã dịch đúng toàn bộ câu,
-nhưng E3-kNN lại thêm từ \textit{điều} vào cụm “đắp đê ở phường cơ xá”,
+nhưng Baseline 3 lại thêm từ \textit{điều} vào cụm “đắp đê ở phường cơ xá”,
 tạo thành “đắp đê điều ở phường cơ xá”.
 
-\textbf{Độ tin cậy của kết quả.} Với E3-Rerank, nhóm lấy mẫu có hoàn lại
-510 mã câu kiểm thử, dùng cùng các mã câu cho E1 và E3-Rerank rồi tính lại
+\textbf{Độ tin cậy của kết quả.} Với Baseline 2, nhóm lấy mẫu có hoàn lại
+510 mã câu kiểm thử, dùng cùng các mã câu cho E1 và Baseline 2 rồi tính lại
 chênh lệch điểm trên toàn bộ mẫu. Sau 5.000 lần lặp (\textit{paired bootstrap}~\cite{koehn2004}),
 khoảng tin cậy 95\% của chênh lệch SacreBLEU là
 $[-0{,}1235;\,+0{,}4703]$ và của chrF++ là $[-0{,}0589;\,+0{,}3616]$.
-Cả hai khoảng đều chứa 0 nên chưa đủ bằng chứng để kết luận E3-Rerank
+Cả hai khoảng đều chứa 0 nên chưa đủ bằng chứng để kết luận Baseline 2
 cải thiện ổn định so với E1.
 
-Với E3-kNN, mức tăng phản ánh tác động chung của các ví dụ truy hồi
-và Knowledge V2. Từ kết quả này, nhóm chưa xác định được phần đóng góp
-riêng của tri thức Hán--Việt.
+Phép kiểm định trên chỉ so sánh Baseline 2 với E1. Nhóm chưa kiểm định
+trực tiếp chênh lệch giữa ba phương pháp E3.
+
+\textbf{Phạm vi so sánh.} Nhóm chọn V8 để đại diện cho Baseline 1 vì phiên
+bản này đạt điểm cao nhất trên cả hai chỉ số trong các phiên bản đã báo cáo.
+Nhóm chấm V8 từ các ứng viên đã lưu trên tập kiểm thử từng dùng qua nhiều
+vòng thử nghiệm. V8 chưa có lần chạy độc lập trên Kaggle.
 
 \chapter{Đánh giá}
 
@@ -367,59 +391,184 @@ bằng Moses, xét chuỗi dài đến sáu ký tự hoặc hai từ. Nhóm dùn
 \section{So sánh các hệ thống}
 \begin{table}[htbp]
   \centering\small
-  \caption{So sánh E1, E2 và hai phương pháp của E3 trên tập kiểm thử.}
+  \caption{So sánh E1, E2 và ba phương pháp của E3 trên tập kiểm thử.}
   \begin{tabular*}{0.96\linewidth}{@{\extracolsep{\fill}}llrr@{}}
     \toprule
     \textbf{Thí nghiệm} & \textbf{Cấu hình} & \textbf{SacreBLEU} & \textbf{chrF++} \\
     \midrule
     E1 & Fairseq B3 & 36,1926 & 54,2585 \\
     E2 & Qwen3-8B tinh chỉnh bằng QLoRA & \textbf{42,0324} & \textbf{59,4538} \\
-    E3-Rerank & B3 + xếp hạng lại bằng Knowledge V2 & 36,3718 & 54,4138 \\
-    E3-kNN & B3 + kNN + Knowledge V2 & 36,5208 & 54,2640 \\
+    E3 & Baseline 1 (V8) -- Chọn và hiệu chỉnh bản dịch & 36,3817 & 54,4842 \\
+    E3 & Baseline 2 -- Xếp hạng lại bản dịch & 36,3718 & 54,4138 \\
+    E3 & Baseline 3 -- Điều chỉnh xác suất khi giải mã & 36,5208 & 54,2640 \\
     \bottomrule
   \end{tabular*}
 \end{table}
 
-Qwen3-8B sau tinh chỉnh dẫn đầu, hơn E3-kNN 5,51 điểm SacreBLEU
-và hơn E3-Rerank 5,04 điểm chrF++. So với chính Qwen3-8B ở chế độ zero-shot, mức tăng
+Qwen3-8B sau tinh chỉnh dẫn đầu, hơn Baseline 3 5,51 điểm SacreBLEU
+và hơn Baseline 1 (V8) 4,97 điểm chrF++. So với chính Qwen3-8B ở chế độ zero-shot, mức tăng
 là 36,44 điểm SacreBLEU.
 
 \section{Đối chiếu bản dịch theo từng câu}
-Theo chrF++ từng câu, E3-kNN cao hơn E1 ở 166 câu, thấp hơn ở 143 câu
+Theo chrF++ từng câu, Baseline 3 cao hơn E1 ở 166 câu, thấp hơn ở 143 câu
 và bằng điểm ở 201 câu, trong đó 199 bản dịch giống hệt nhau. Nhóm tính
 chrF++ toàn tập từ số lần khớp của các chuỗi trên cả tập.
 
-Nhóm chưa hoàn tất gán nhãn 100 câu nên chưa thể kết luận hệ thống nào
-ít mắc lỗi về tên riêng, số liệu hoặc thời gian hơn.
+Để xem những khác biệt về từ ngữ ảnh hưởng thế nào đến nghĩa của câu,
+nhóm đối chiếu thủ công 100 cặp bản dịch trong chương tiếp theo.
+
+\chapter{Phân tích lỗi dịch}
+
+Nhóm xây dựng công cụ gán nhãn lỗi để đối chiếu từng bản dịch với câu
+nguồn và bản dịch tham chiếu. Từ 510 câu kiểm thử, nhóm chọn ngẫu nhiên
+100 câu không trùng lặp với \texttt{seed = 42} để có thể tái lập mẫu.
+Nhóm dùng chung 100 câu này cho ba baseline của E1, E2 và E3, thu được
+300 bản dịch cần đánh giá. Mỗi thành viên phụ trách gán nhãn 100 bản dịch
+của một baseline. Phần dưới đây trình bày kết quả của Baseline 3 trong
+hai thí nghiệm E1 và E3.
+
+\section{Phân bố lỗi trên 100 câu}
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=2.1cm,y=0.052cm,font=\sffamily\footnotesize,
+    every node/.style={text=HCMUSDark,inner sep=2pt}]
+    \node[anchor=west] at (-0.5,75) {\textbf{Số câu}};
+    \foreach \x/\colorname/\system in {5/HCMUSBlue/E1,5.85/FormulaGreen/E3}{
+      \fill[\colorname] (\x,73) rectangle ++(0.12,5);
+      \node[anchor=west] at (\x+0.15,75.5) {\system};
+    }
+    \foreach \tick in {0,20,40,60}{
+      \draw[HCMUSDark!18] (-0.5,\tick) -- (6.5,\tick);
+      \node[anchor=east] at (-0.52,\tick) {\tick};
+    }
+    \foreach \x/\one/\three/\category in {
+      0/26/24/{Dịch\\đúng},
+      1/63/57/{Dịch sai\\nghĩa},
+      2/39/30/{Bỏ sót\\thông tin},
+      3/18/11/{Thêm ý\\thiếu căn cứ},
+      4/22/12/{Sai\\thực thể},
+      5/11/9/{Sai số liệu\\hoặc thời gian},
+      6/12/12/{Lỗi khác}}{
+      \fill[HCMUSBlue] (\x-0.29,0) rectangle (\x-0.025,\one);
+      \fill[FormulaGreen] (\x+0.025,0) rectangle (\x+0.29,\three);
+      \node[above] at (\x-0.1575,\one) {\one};
+      \node[above] at (\x+0.1575,\three) {\three};
+      \node[below,align=center,font=\sffamily\scriptsize\linespread{1}\selectfont]
+        at (\x,-1) {\category};
+    }
+  \end{tikzpicture}
+  \caption{Số câu mang từng nhãn trong cùng mẫu 100 câu của E1 và E3.}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Chênh lệch số câu theo từng nhãn giữa E3 và E1.}
+  \label{tab:error-labels}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+    \toprule
+    \textbf{Đánh giá} & \textbf{Nhãn} & \textbf{E1} & \textbf{E3} & \textbf{E3 $-$ E1} \\
+    \midrule
+    Dịch đúng & \texttt{CORRECT} & 26 & 24 & $-2$ \\
+    \midrule
+    Dịch sai nghĩa & \texttt{MISTRANSLATION} & 63 & 57 & $-6$ \\
+    Bỏ sót thông tin & \texttt{OMISSION} & 39 & 30 & $-9$ \\
+    Thêm ý thiếu căn cứ & \texttt{UNSUPPORTED\_ADDITION} & 18 & 11 & $-7$ \\
+    Sai thực thể & \texttt{ENTITY\_ERROR} & 22 & 12 & $-10$ \\
+    Sai số liệu hoặc thời gian & \texttt{NUMBER\_OR\_TIME\_ERROR} & 11 & 9 & $-2$ \\
+    Lỗi khác & \texttt{OTHER} & 12 & 12 & $0$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\clearpage
+\thispagestyle{reportplain}
+\textbf{Dịch sai nghĩa và bỏ sót thông tin} là hai lỗi phổ biến nhất ở cả
+hai hệ thống. Chênh lệch lớn nhất thuộc về lỗi thực thể, với 22 câu ở E1
+và 12 câu ở E3. Lỗi số liệu hoặc thời gian xuất hiện ở 11 câu E1 và 9 câu E3.
+
+\textbf{Vì sao E3 có ít nhãn lỗi hơn nhưng cũng ít câu đúng hơn?}
+Ở E1, 51 câu mang từ hai nhãn lỗi trở lên, trong khi ở E3 có 36 câu
+như vậy. Một bản dịch khôi phục được tên người nhưng vẫn bỏ sót hành động
+thì vẫn là câu có lỗi. Tổng cộng, người đánh giá ghi nhận ít nhất một lỗi
+ở 74 câu E1 và 76 câu E3.
+
+\section{Đối chiếu từng cặp bản dịch}
+Trong 100 câu đã chọn, 70 câu có bản dịch khác nhau. Ở 70 cặp này,
+cả hai bản dịch cùng được đánh giá đúng ở 4 câu, chỉ E1 đúng ở 4 câu,
+chỉ E3 đúng ở 3 câu và cả hai cùng có lỗi ở 59 câu. Ba ví dụ dưới đây
+minh họa cách người đánh giá xem xét nghĩa của câu và cách đọc tên riêng.
+
+\textbf{Câu 72. Hai cách diễn đạt cùng được chấp nhận.}
+E1 dịch “mùa xuân xây đài động linh”, còn E3 dịch “mùa xuân đắp đài
+động linh”. E3 trùng với tham chiếu. Cả hai người đánh giá đều chấp nhận
+bản dịch mình đọc vì “xây” và “đắp” đều diễn đạt việc dựng đài trong
+ngữ cảnh này.
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Câu 275. Đối chiếu thời điểm và chủ thể của hiện tượng thiên văn.}
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    \textbf{Bản dịch} & \textbf{Nội dung} \\
+    \midrule
+    Tham chiếu & ngày nhâm tý hai mươi mốt \textbf{ban đêm mặt trăng} phạm vào sao tuế \\
+    E1 & ngày nhâm tý hai mươi mốt \textbf{có sao tuế} phạm vào sao tuế \\
+    E3 & ngày hai mươi mốt nhâm tý \textbf{đêm mặt trăng} phạm vào sao tuế \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Câu 275. Khôi phục chủ thể và thời điểm.}
+E1 giữ đúng ngày và can chi nhưng bỏ mất “ban đêm” và thay “mặt trăng”
+bằng “sao tuế”. Vì vậy, cùng một câu nhận cả nhãn sai thực thể và sai
+thời gian. E3 đổi vị trí của “nhâm tý” nhưng giữ đủ hai chi tiết trên
+và được đánh giá đúng.
+
+\textbf{Câu 434. Tên riêng cần đối chiếu thêm.}
+Tham chiếu ghi “nguyễn ngô”, E1 ghi “nguyễn ngôn”, còn E3 ghi “nguyễn viết”.
+Người đánh giá E1 chấp nhận âm “ngôn” vì có căn cứ trong Knowledge V2.
+Người đánh giá E3 đánh dấu lỗi thực thể. Để xác nhận tên nhân vật, nhóm
+cần đối chiếu thêm các lần xuất hiện của tên này trong sử liệu.
 
 \chapter{Kết luận và hướng phát triển}
 
 \section{Kết luận}
-Trên 510 câu kiểm thử của \textit{Đại Việt sử ký toàn thư}, Qwen3-8B
-sau khi tinh chỉnh bằng QLoRA đạt 42,0324 điểm SacreBLEU và 59,4538 điểm
-chrF++, cao nhất trong các cấu hình nhóm đã thử. Trong ba cấu hình
-Fairseq huấn luyện từ đầu, B3 cho kết quả tốt nhất và được dùng làm mốc
-để khảo sát hai cách tích hợp tri thức Hán--Việt.
+Trên 510 câu kiểm thử của \textit{Đại Việt sử ký toàn thư}, nhóm ghi nhận
+mức cải thiện lớn nhất khi tinh chỉnh Qwen3-8B bằng QLoRA trên 17.622 cặp
+câu Hán--Việt. So với chế độ zero-shot, điểm SacreBLEU của Qwen3-8B tăng
+từ 5,60 lên 42,03 và chrF++ tăng từ 28,29 lên 59,45. Sau tinh chỉnh,
+mô hình này vượt cấu hình Fairseq tốt nhất của E1 (B3) lần lượt
+5,84 và 5,20 điểm.
 
-Khi giữ nguyên trọng số B3, nhóm thu được mức tăng SacreBLEU lớn hơn
-khi điều chỉnh xác suất từng token và mức tăng chrF++ lớn hơn khi xếp
-hạng lại bản dịch. Mức tăng trên cả hai chỉ số đều dưới 0,33 điểm.
-Nhóm cần đối chiếu thêm các trường hợp dịch sai tên riêng và niên hiệu
-để đánh giá tác dụng của từng cách tra cứu đối với văn bản lịch sử.
+Khi giữ nguyên trọng số của B3, cả ba cách tích hợp Knowledge V2 trong
+E3 đều cải thiện hai chỉ số trên tập kiểm thử, nhưng mức tăng đều dưới
+0,33 điểm. Baseline 3 đạt SacreBLEU cao nhất trong E3 (36,52) khi điều
+chỉnh xác suất từng token. Baseline 1 (V8) đạt chrF++ cao nhất (54,48)
+khi chọn và hiệu chỉnh bản dịch. Baseline 2 chỉ chọn lại trong năm ứng
+viên có sẵn nhưng đạt 36,37 điểm SacreBLEU, sát với mức 36,38 của V8.
+
+Trên 100 câu chấm thủ công, E1 có 22 bản dịch mang nhãn sai thực thể,
+còn Baseline 3 của E3 có 12. Tuy vậy, số câu được đánh giá đúng lần lượt
+là 26 và 24. Ở cả hai hệ thống, lỗi phổ biến nhất vẫn là dịch
+sai nghĩa. Ngay cả khi chọn đúng âm đọc của tên người, mô hình vẫn có
+thể bỏ sót hành động hoặc nhầm vai trò của nhân vật trong câu.
 
 \section{Hướng phát triển}
-Trước hết, nhóm dự kiến hoàn tất gán nhãn lỗi trên 100 câu kiểm thử.
-Với mỗi câu, nhóm sẽ đối chiếu cùng một tên người, địa danh hoặc mốc
-thời gian giữa bản tham chiếu và bản dịch của từng hệ thống.
+\textbf{Đối chiếu cả ba hệ thống trên cùng mẫu.} Nhóm sẽ bổ sung kết quả
+gán nhãn của E2 trên 100 câu đã chọn để xem mức tăng điểm tự động có
+đi kèm với ít lỗi dịch sai nghĩa và bỏ sót hơn hay không. Nhóm cũng sẽ
+thống nhất cách xử lý tên riêng có nhiều âm đọc, ẩn tên hệ thống và
+giao một phần mẫu cho hai thành viên đánh giá độc lập.
 
-Với E3-kNN, nhóm sẽ giữ nguyên kho ngữ cảnh và đặt $\beta=0$ để các
-láng giềng chỉ được chấm theo độ tương đồng. So sánh cấu hình này với
-$\beta=1$ sẽ giúp xác định tác động của việc tăng trọng số theo Knowledge V2.
+\textbf{Kiểm tra tác động của ngữ cảnh.} Nhóm sẽ cho Qwen3-8B dịch cùng
+một câu khi có và khi không có câu liền trước. Nhóm sẽ kiểm tra độ nhất
+quán của tên người, chức danh và các trường hợp mô hình đưa nhầm thông tin
+từ câu trước vào bản dịch.
 
-Với E3-Rerank, nhóm dự kiến thử thêm các giá trị $\lambda$ lớn hơn 0,8
-trên tập phát triển. Nhóm cũng có thể xếp hạng lại năm bản dịch do E3-kNN
-sinh ra để kiểm tra liệu hai cách sử dụng tri thức có bổ sung cho nhau
-hay không.
+\textbf{Lọc gợi ý Hán--Việt.} Nhóm sẽ đối chiếu hai cấu hình $\beta=0$
+và $\beta=1$ của Baseline 3 để tìm các trường hợp tăng trọng số theo
+Knowledge V2 dẫn đến sai âm đọc. Nhóm sẽ thử áp dụng cách lọc theo tần suất
+đồng xuất hiện của Baseline 2 và chọn ngưỡng trên tập phát triển.
 
 \cleardoublepage
 \phantomsection
