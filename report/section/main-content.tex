@@ -428,42 +428,30 @@ của một baseline. Phần dưới đây trình bày kết quả của Baselin
 hai thí nghiệm E1 và E3.
 
 \section{Phân bố lỗi trên 100 câu}
-\begin{figure}[htbp]
-  \centering
-  \begin{tikzpicture}[x=2.1cm,y=0.052cm,font=\sffamily\footnotesize,
-    every node/.style={text=HCMUSDark,inner sep=2pt}]
-    \node[anchor=west] at (-0.5,75) {\textbf{Số câu}};
-    \foreach \x/\colorname/\system in {5/HCMUSBlue/E1,5.85/FormulaGreen/E3}{
-      \fill[\colorname] (\x,73) rectangle ++(0.12,5);
-      \node[anchor=west] at (\x+0.15,75.5) {\system};
-    }
-    \foreach \tick in {0,20,40,60}{
-      \draw[HCMUSDark!18] (-0.5,\tick) -- (6.5,\tick);
-      \node[anchor=east] at (-0.52,\tick) {\tick};
-    }
-    \foreach \x/\one/\three/\category in {
-      0/26/24/{Dịch\\đúng},
-      1/63/57/{Dịch sai\\nghĩa},
-      2/39/30/{Bỏ sót\\thông tin},
-      3/18/11/{Thêm ý\\thiếu căn cứ},
-      4/22/12/{Sai\\thực thể},
-      5/11/9/{Sai số liệu\\hoặc thời gian},
-      6/12/12/{Lỗi khác}}{
-      \fill[HCMUSBlue] (\x-0.29,0) rectangle (\x-0.025,\one);
-      \fill[FormulaGreen] (\x+0.025,0) rectangle (\x+0.29,\three);
-      \node[above] at (\x-0.1575,\one) {\one};
-      \node[above] at (\x+0.1575,\three) {\three};
-      \node[below,align=center,font=\sffamily\scriptsize\linespread{1}\selectfont]
-        at (\x,-1) {\category};
-    }
-  \end{tikzpicture}
-  \caption{Số câu mang từng nhãn trong cùng mẫu 100 câu của E1 và E3.}
-\end{figure}
+\begin{table}[htbp]
+  \centering\small
+  \caption{Số bản dịch mang từng nhãn trên cùng 100 câu nguồn.
+    Mỗi đơn vị tương ứng một điểm phần trăm trong từng cột hệ thống.}
+  \label{tab:error-labels}
+  \begin{tabular*}{0.95\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+    \toprule
+    \textbf{Đánh giá} & \textbf{E1} & \textbf{E2} & \textbf{E3} \\
+    \midrule
+    Dịch đúng & 26 & 55 & 24  \\
+    \midrule
+    Dịch sai nghĩa & 63 & 31 & 57  \\
+    Bỏ sót thông tin & 39 & 19 & 30  \\
+    Thêm ý thiếu căn cứ & 18 & 9 & 11  \\
+    Sai thực thể & 22 & 14 & 12  \\
+    Sai số liệu hoặc thời gian & 11 & 5 & 9  \\
+    Lỗi khác & 12 & 0 & 12 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
 
 \begin{table}[htbp]
   \centering\small
   \caption{Chênh lệch số câu theo từng nhãn giữa E3 và E1.}
-  \label{tab:error-labels}
   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
     \toprule
     \textbf{Đánh giá} & \textbf{Nhãn} & \textbf{E1} & \textbf{E3} & \textbf{E3 $-$ E1} \\
@@ -480,55 +468,96 @@ hai thí nghiệm E1 và E3.
   \end{tabular*}
 \end{table}
 
-\clearpage
-\thispagestyle{reportplain}
-\textbf{Dịch sai nghĩa và bỏ sót thông tin} là hai lỗi phổ biến nhất ở cả
-hai hệ thống. Chênh lệch lớn nhất thuộc về lỗi thực thể, với 22 câu ở E1
-và 12 câu ở E3. Lỗi số liệu hoặc thời gian xuất hiện ở 11 câu E1 và 9 câu E3.
-
-\textbf{Vì sao E3 có ít nhãn lỗi hơn nhưng cũng ít câu đúng hơn?}
-Ở E1, 51 câu mang từ hai nhãn lỗi trở lên, trong khi ở E3 có 36 câu
-như vậy. Một bản dịch khôi phục được tên người nhưng vẫn bỏ sót hành động
-thì vẫn là câu có lỗi. Tổng cộng, người đánh giá ghi nhận ít nhất một lỗi
-ở 74 câu E1 và 76 câu E3.
-
-\section{Đối chiếu từng cặp bản dịch}
-Trong 100 câu đã chọn, 70 câu có bản dịch khác nhau. Ở 70 cặp này,
-cả hai bản dịch cùng được đánh giá đúng ở 4 câu, chỉ E1 đúng ở 4 câu,
-chỉ E3 đúng ở 3 câu và cả hai cùng có lỗi ở 59 câu. Ba ví dụ dưới đây
-minh họa cách người đánh giá xem xét nghĩa của câu và cách đọc tên riêng.
-
-\textbf{Câu 72. Hai cách diễn đạt cùng được chấp nhận.}
-E1 dịch “mùa xuân xây đài động linh”, còn E3 dịch “mùa xuân đắp đài
-động linh”. E3 trùng với tham chiếu. Cả hai người đánh giá đều chấp nhận
-bản dịch mình đọc vì “xây” và “đắp” đều diễn đạt việc dựng đài trong
-ngữ cảnh này.
+\begin{table}[htbp]
+  \centering\small
+  \caption{Chênh lệch số câu theo từng nhãn giữa E2 và E1.}
+  \label{tab:error-labels-e2-e1}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+    \toprule
+    \textbf{Đánh giá} & \textbf{Nhãn} & \textbf{E1} & \textbf{E2} & \textbf{E2 $-$ E1} \\
+    \midrule
+    Dịch đúng & \texttt{CORRECT} & 26 & 55 & $+29$ \\
+    \midrule
+    Dịch sai nghĩa & \texttt{MISTRANSLATION} & 63 & 31 & $-32$ \\
+    Bỏ sót thông tin & \texttt{OMISSION} & 39 & 19 & $-20$ \\
+    Thêm ý thiếu căn cứ & \texttt{UNSUPPORTED\_ADDITION} & 18 & 9 & $-9$ \\
+    Sai thực thể & \texttt{ENTITY\_ERROR} & 22 & 14 & $-8$ \\
+    Sai số liệu hoặc thời gian & \texttt{NUMBER\_OR\_TIME\_ERROR} & 11 & 5 & $-6$ \\
+    Lỗi khác & \texttt{OTHER} & 12 & 0 & $-12$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
 
 \begin{table}[htbp]
   \centering\small
-  \caption{Câu 275. Đối chiếu thời điểm và chủ thể của hiện tượng thiên văn.}
-  \begin{tabularx}{\linewidth}{@{}lX@{}}
+  \caption{Chênh lệch số câu theo từng nhãn giữa E2 và E3.}
+  \label{tab:error-labels-e2-e3}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
     \toprule
-    \textbf{Bản dịch} & \textbf{Nội dung} \\
+    \textbf{Đánh giá} & \textbf{Nhãn} & \textbf{E3} & \textbf{E2} & \textbf{E2 $-$ E3} \\
     \midrule
-    Tham chiếu & ngày nhâm tý hai mươi mốt \textbf{ban đêm mặt trăng} phạm vào sao tuế \\
-    E1 & ngày nhâm tý hai mươi mốt \textbf{có sao tuế} phạm vào sao tuế \\
-    E3 & ngày hai mươi mốt nhâm tý \textbf{đêm mặt trăng} phạm vào sao tuế \\
+    Dịch đúng & \texttt{CORRECT} & 24 & 55 & $+31$ \\
+    \midrule
+    Dịch sai nghĩa & \texttt{MISTRANSLATION} & 57 & 31 & $-26$ \\
+    Bỏ sót thông tin & \texttt{OMISSION} & 30 & 19 & $-11$ \\
+    Thêm ý thiếu căn cứ & \texttt{UNSUPPORTED\_ADDITION} & 11 & 9 & $-2$ \\
+    Sai thực thể & \texttt{ENTITY\_ERROR} & 12 & 14 & $+2$ \\
+    Sai số liệu hoặc thời gian & \texttt{NUMBER\_OR\_TIME\_ERROR} & 9 & 5 & $-4$ \\
+    Lỗi khác & \texttt{OTHER} & 12 & 0 & $-12$ \\
     \bottomrule
-  \end{tabularx}
+  \end{tabular*}
 \end{table}
 
-\textbf{Câu 275. Khôi phục chủ thể và thời điểm.}
-E1 giữ đúng ngày và can chi nhưng bỏ mất “ban đêm” và thay “mặt trăng”
-bằng “sao tuế”. Vì vậy, cùng một câu nhận cả nhãn sai thực thể và sai
-thời gian. E3 đổi vị trí của “nhâm tý” nhưng giữ đủ hai chi tiết trên
-và được đánh giá đúng.
 
-\textbf{Câu 434. Tên riêng cần đối chiếu thêm.}
-Tham chiếu ghi “nguyễn ngô”, E1 ghi “nguyễn ngôn”, còn E3 ghi “nguyễn viết”.
-Người đánh giá E1 chấp nhận âm “ngôn” vì có căn cứ trong Knowledge V2.
-Người đánh giá E3 đánh dấu lỗi thực thể. Để xác nhận tên nhân vật, nhóm
-cần đối chiếu thêm các lần xuất hiện của tên này trong sử liệu.
+\clearpage
+\thispagestyle{reportplain}
+\textbf{Dịch sai nghĩa và bỏ sót thông tin.} Đây là hai loại lỗi
+phổ biến nhất ở cả ba hệ thống. E2 có 31 câu sai nghĩa, ít hơn E1
+32 câu và ít hơn E3 26 câu. Với lỗi bỏ sót thông tin, E2 có 19 câu,
+ít hơn E1 20 câu và ít hơn E3 11 câu.
+
+\textbf{Sai thực thể và sai số liệu hoặc thời gian.} E3 có ít câu
+sai thực thể nhất (12 câu), tiếp đến là E2 (14 câu) và E1 (22 câu).
+Đây là loại lỗi có chênh lệch lớn nhất giữa E1 và E3. Trường hợp
+ở câu 434 cho thấy cách người đánh giá xử lý tên riêng có thể ảnh hưởng
+đến số câu được gán nhãn này. Với lỗi sai số liệu hoặc thời gian,
+E2 có ít câu mắc lỗi nhất (5 câu), tiếp đến là E3 (9 câu) và E1 (11 câu).
+
+\textbf{Số câu có lỗi và số lượt gán nhãn.} Trong 45 bản dịch E2 có lỗi,
+20 câu mang một nhãn lỗi, 17 câu mang hai nhãn và 8 câu mang ba nhãn.
+Do một câu có thể mắc nhiều lỗi, nhóm ghi nhận tổng cộng 78 lượt
+gán nhãn lỗi trên 45 câu này.
+
+
+\section{Đối chiếu từng cặp bản dịch}
+\textbf{Câu 275. Giữ đúng chủ thể và thời điểm.}
+E1 lặp lại “sao tuế” ở vị trí chủ thể và bỏ mất “ban đêm”.
+E2 giữ được cả “ban đêm” và “mặt trăng”, trùng với bản tham chiếu.
+E3 cũng giữ đúng hai chi tiết này dù sắp xếp ngày và can chi theo
+thứ tự khác.
+
+\textbf{Câu 175. Sai địa danh.}
+E2 giữ được ngày ba mươi và thời gian đóng quân một tháng, nhưng
+dịch tên sông thành “sông Hâu” trong khi tham chiếu ghi “sông Cù”.
+Lỗi này làm thay đổi địa điểm trên đường hành quân.
+
+\textbf{Câu 50. Phân biệt dịch sai nghĩa với tự thêm thông tin.}
+Theo bản tham chiếu, mười người tham gia truy bắt được trao chức.
+E2 dịch thành “bắt được mười tên”, chuyển người tham gia truy bắt
+thành người bị bắt. Đây là lỗi sai nghĩa. E2 còn thêm cụm “bảy trăm
+tám mươi lăm” dù câu nguồn không có con số này. Chi tiết đó được
+gắn cả nhãn thêm ý thiếu căn cứ và nhãn sai số liệu hoặc thời gian.
+
+\textbf{Câu 434. Ảnh hưởng của tiêu chí chấm.}
+E1 và E2 cùng ghi “Nguyễn Ngôn” ở vị trí mà tham chiếu ghi
+“Nguyễn Ngô”. Người chấm E1 chấp nhận cách đọc này, còn người chấm
+E2 đánh dấu lỗi thực thể. Nhóm cần xác minh tên nhân vật và thống nhất
+cách xử lý các trường hợp tương tự. Do mỗi hệ thống do một người
+khác nhau đánh giá, chênh lệch tỷ lệ dịch đúng có thể phản ánh cả
+khác biệt trong cách chấm.
+
 
 \chapter{Kết luận và hướng phát triển}
 
@@ -547,18 +576,19 @@ chỉnh xác suất từng token. Baseline 1 (V8) đạt chrF++ cao nhất (54,4
 khi chọn và hiệu chỉnh bản dịch. Baseline 2 chỉ chọn lại trong năm ứng
 viên có sẵn nhưng đạt 36,37 điểm SacreBLEU, sát với mức 36,38 của V8.
 
-Trên 100 câu chấm thủ công, E1 có 22 bản dịch mang nhãn sai thực thể,
-còn Baseline 3 của E3 có 12. Tuy vậy, số câu được đánh giá đúng lần lượt
-là 26 và 24. Ở cả hai hệ thống, lỗi phổ biến nhất vẫn là dịch
-sai nghĩa. Ngay cả khi chọn đúng âm đọc của tên người, mô hình vẫn có
-thể bỏ sót hành động hoặc nhầm vai trò của nhân vật trong câu.
+Trên mẫu 100 câu, số bản dịch được đánh giá đúng của E1, E2 và E3
+lần lượt là 26, 55 và 24. E2 đạt điểm tự động cao nhất trên 510 câu
+kiểm thử và có nhiều bản dịch được đánh giá đúng nhất trên mẫu.
+Tuy nhiên, E2 vẫn có thể nhầm vai trò của nhân vật hoặc đưa thêm
+số liệu không có trong câu nguồn. Các con số trên mô tả mẫu đã chấm
+và cần được diễn giải cùng với khác biệt giữa những người đánh giá.
+
 
 \section{Hướng phát triển}
-\textbf{Đối chiếu cả ba hệ thống trên cùng mẫu.} Nhóm sẽ bổ sung kết quả
-gán nhãn của E2 trên 100 câu đã chọn để xem mức tăng điểm tự động có
-đi kèm với ít lỗi dịch sai nghĩa và bỏ sót hơn hay không. Nhóm cũng sẽ
-thống nhất cách xử lý tên riêng có nhiều âm đọc, ẩn tên hệ thống và
-giao một phần mẫu cho hai thành viên đánh giá độc lập.
+\textbf{Đối chiếu cả ba hệ thống trên cùng mẫu.} Nhóm đề xuất ẩn tên hệ thống và giao cùng một tập bản dịch cho
+ít nhất hai thành viên chấm độc lập. Nhóm sẽ đối chiếu các trường
+hợp bất đồng, đặc biệt là tên người có nhiều cách đọc, rồi thống nhất
+tiêu chí trước khi rà soát lại những câu bị ảnh hưởng.
 
 \textbf{Kiểm tra tác động của ngữ cảnh.} Nhóm sẽ cho Qwen3-8B dịch cùng
 một câu khi có và khi không có câu liền trước. Nhóm sẽ kiểm tra độ nhất
